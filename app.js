@@ -1,0 +1,1377 @@
+(function () {
+  "use strict";
+
+  // =========================================================
+  // 1. 유니코드 기반 한글 처리 유틸 (NFC 정규화 + 복합 자모 분해/결합)
+  // =========================================================
+  const HANGUL_BASE = 0xac00;
+  const HANGUL_END = 0xd7a3;
+
+  const CHO_LIST = [
+    "ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ",
+    "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"
+  ];
+  const JUNG_TABLE = [
+    "ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅘ",
+    "ㅙ", "ㅚ", "ㅛ", "ㅜ", "ㅝ", "ㅞ", "ㅟ", "ㅠ", "ㅡ", "ㅢ", "ㅣ"
+  ];
+  const JONG_LIST = [
+    "", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ",
+    "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ",
+    "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"
+  ];
+
+  // 복합모음 / 쌍자음 / 겹받침 분해·결합 테이블
+  const SPLIT_VOWEL_MAP = {
+    "ㅘ": ["ㅗ", "ㅏ"],
+    "ㅙ": ["ㅗ", "ㅐ"],
+    "ㅚ": ["ㅗ", "ㅣ"],
+    "ㅝ": ["ㅜ", "ㅓ"],
+    "ㅞ": ["ㅜ", "ㅔ"],
+    "ㅟ": ["ㅜ", "ㅣ"],
+    "ㅢ": ["ㅡ", "ㅣ"]
+  };
+  const SPLIT_CONSONANT_MAP = {
+    "ㄲ": ["ㄱ", "ㄱ"],
+    "ㄸ": ["ㄷ", "ㄷ"],
+    "ㅃ": ["ㅂ", "ㅂ"],
+    "ㅆ": ["ㅅ", "ㅅ"],
+    "ㅉ": ["ㅈ", "ㅈ"],
+    "ㄳ": ["ㄱ", "ㅅ"],
+    "ㄵ": ["ㄴ", "ㅈ"],
+    "ㄶ": ["ㄴ", "ㅎ"],
+    "ㄺ": ["ㄹ", "ㄱ"],
+    "ㄻ": ["ㄹ", "ㅁ"],
+    "ㄼ": ["ㄹ", "ㅂ"],
+    "ㄽ": ["ㄹ", "ㅅ"],
+    "ㄾ": ["ㄹ", "ㅌ"],
+    "ㄿ": ["ㄹ", "ㅍ"],
+    "ㅀ": ["ㄹ", "ㅎ"],
+    "ㅄ": ["ㅂ", "ㅅ"]
+  };
+
+  const MERGE_VOWEL_MAP = {
+    "ㅗㅏ": "ㅘ",
+    "ㅗㅐ": "ㅙ",
+    "ㅗㅣ": "ㅚ",
+    "ㅜㅓ": "ㅝ",
+    "ㅜㅔ": "ㅞ",
+    "ㅜㅣ": "ㅟ",
+    "ㅡㅣ": "ㅢ"
+  };
+  const MERGE_DOUBLE_CHO_MAP = {
+    "ㄱㄱ": "ㄲ",
+    "ㄷㄷ": "ㄸ",
+    "ㅂㅂ": "ㅃ",
+    "ㅅㅅ": "ㅆ",
+    "ㅈㅈ": "ㅉ"
+  };
+  const MERGE_JONG_MAP = {
+    "ㄱㄱ": "ㄲ",
+    "ㄱㅅ": "ㄳ",
+    "ㄴㅈ": "ㄵ",
+    "ㄴㅎ": "ㄶ",
+    "ㄹㄱ": "ㄺ",
+    "ㄹㅁ": "ㄻ",
+    "ㄹㅂ": "ㄼ",
+    "ㄹㅅ": "ㄽ",
+    "ㄹㅌ": "ㄾ",
+    "ㄹㅍ": "ㄿ",
+    "ㄹㅎ": "ㅀ",
+    "ㅂㅅ": "ㅄ",
+    "ㅅㅅ": "ㅆ"
+  };
+  const SPLIT_COMPOUND_JONG_MAP = {
+    "ㄳ": ["ㄱ", "ㅅ"],
+    "ㄵ": ["ㄴ", "ㅈ"],
+    "ㄶ": ["ㄴ", "ㅎ"],
+    "ㄺ": ["ㄹ", "ㄱ"],
+    "ㄻ": ["ㄹ", "ㅁ"],
+    "ㄼ": ["ㄹ", "ㅂ"],
+    "ㄽ": ["ㄹ", "ㅅ"],
+    "ㄾ": ["ㄹ", "ㅌ"],
+    "ㄿ": ["ㄹ", "ㅍ"],
+    "ㅀ": ["ㄹ", "ㅎ"],
+    "ㅄ": ["ㅂ", "ㅅ"]
+  };
+
+  const HangulUtil = {
+    normalize(str) {
+      return String(str || "").normalize("NFC").trim();
+    },
+
+    isSyllable(ch) {
+      if (!ch) return false;
+      const code = ch.charCodeAt(0);
+      return code >= HANGUL_BASE && code <= HANGUL_END;
+    },
+
+    extractChosung(text) {
+      const normalized = HangulUtil.normalize(text);
+      return Array.from(normalized)
+        .map((ch) => {
+          if (!HangulUtil.isSyllable(ch)) return ch;
+          const idx = Math.floor((ch.charCodeAt(0) - HANGUL_BASE) / 588);
+          return CHO_LIST[idx] || ch;
+        })
+        .join("");
+    },
+
+    // 기본 자모 단위로 분해 (ㅘ→ㅗ,ㅏ / ㄲ→ㄱ,ㄱ / ㄳ→ㄱ,ㅅ)
+    decomposeToJamo(text) {
+      const normalized = HangulUtil.normalize(text);
+      const result = [];
+      const pushConsonant = (c) => {
+        if (SPLIT_CONSONANT_MAP[c]) result.push(...SPLIT_CONSONANT_MAP[c]);
+        else result.push(c);
+      };
+      const pushVowel = (v) => {
+        if (SPLIT_VOWEL_MAP[v]) result.push(...SPLIT_VOWEL_MAP[v]);
+        else result.push(v);
+      };
+
+      for (const ch of normalized) {
+        if (HangulUtil.isSyllable(ch)) {
+          const offset = ch.charCodeAt(0) - HANGUL_BASE;
+          const choIdx = Math.floor(offset / 588);
+          const jungIdx = Math.floor((offset % 588) / 28);
+          const jongIdx = offset % 28;
+          pushConsonant(CHO_LIST[choIdx]);
+          pushVowel(JUNG_TABLE[jungIdx]);
+          if (jongIdx > 0) {
+            pushConsonant(JONG_LIST[jongIdx]);
+          }
+        } else {
+          result.push(ch);
+        }
+      }
+      return result;
+    },
+
+    // 복합모음(ㅗ+ㅏ→ㅘ), 쌍자음(ㄱ+ㄱ→ㄲ), 겹받침(ㄱ+ㅅ→ㄳ) 결합 지원 조합기
+    composeJamoList(jamoList) {
+      let output = "";
+      let cho = -1;
+      let jung = -1;
+      let jong = 0;
+
+      const flush = () => {
+        if (cho !== -1 && jung !== -1) {
+          output += String.fromCharCode(HANGUL_BASE + cho * 588 + jung * 28 + jong);
+        } else if (cho !== -1) {
+          output += CHO_LIST[cho];
+        } else if (jung !== -1) {
+          output += JUNG_TABLE[jung];
+        }
+        cho = -1;
+        jung = -1;
+        jong = 0;
+      };
+
+      for (const ch of jamoList) {
+        const choIdx = CHO_LIST.indexOf(ch);
+        const jungIdx = JUNG_TABLE.indexOf(ch);
+        const jongIdx = JONG_LIST.indexOf(ch);
+
+        if (jungIdx !== -1) {
+          if (cho !== -1 && jung === -1) {
+            jung = jungIdx;
+          } else if (cho !== -1 && jung !== -1) {
+            if (jong > 0) {
+              const jongChar = JONG_LIST[jong];
+              const splitPair = SPLIT_COMPOUND_JONG_MAP[jongChar];
+              if (splitPair) {
+                jong = JONG_LIST.indexOf(splitPair[0]);
+                flush();
+                cho = CHO_LIST.indexOf(splitPair[1]);
+                jung = jungIdx;
+                continue;
+              }
+              const carryCho = CHO_LIST.indexOf(jongChar);
+              if (carryCho !== -1) {
+                jong = 0;
+                flush();
+                cho = carryCho;
+                jung = jungIdx;
+                continue;
+              }
+            }
+            // 종성이 없을 때 복합모음 결합 시도 (ㅗ + ㅏ → ㅘ)
+            const mergedVowel = MERGE_VOWEL_MAP[JUNG_TABLE[jung] + ch];
+            if (mergedVowel) {
+              jung = JUNG_TABLE.indexOf(mergedVowel);
+              continue;
+            }
+            flush();
+            jung = jungIdx;
+          } else if (cho === -1 && jung !== -1) {
+            const mergedVowel = MERGE_VOWEL_MAP[JUNG_TABLE[jung] + ch];
+            if (mergedVowel) {
+              jung = JUNG_TABLE.indexOf(mergedVowel);
+              continue;
+            }
+            flush();
+            jung = jungIdx;
+          } else {
+            flush();
+            jung = jungIdx;
+          }
+        } else if (choIdx !== -1 || jongIdx > 0) {
+          if (cho !== -1 && jung === -1) {
+            // 초성 위치에서 쌍자음 결합 시도 (ㄱ + ㄱ → ㄲ)
+            const mergedCho = MERGE_DOUBLE_CHO_MAP[CHO_LIST[cho] + ch];
+            if (mergedCho) {
+              cho = CHO_LIST.indexOf(mergedCho);
+              continue;
+            }
+            flush();
+            if (choIdx !== -1) cho = choIdx;
+            else output += ch;
+          } else if (cho !== -1 && jung !== -1 && jong === 0 && jongIdx > 0) {
+            jong = jongIdx;
+          } else if (cho !== -1 && jung !== -1 && jong > 0) {
+            // 종성 위치에서 쌍자음/겹받침 결합 시도 (ㄱ+ㄱ→ㄲ, ㄱ+ㅅ→ㄳ)
+            const mergedJong = MERGE_JONG_MAP[JONG_LIST[jong] + ch];
+            if (mergedJong) {
+              jong = JONG_LIST.indexOf(mergedJong);
+              continue;
+            }
+            flush();
+            if (choIdx !== -1) cho = choIdx;
+            else output += ch;
+          } else if (cho === -1 && jung === -1 && choIdx !== -1) {
+            cho = choIdx;
+          } else {
+            flush();
+            if (choIdx !== -1) cho = choIdx;
+            else output += ch;
+          }
+        } else {
+          flush();
+          output += ch;
+        }
+      }
+
+      flush();
+      return output.normalize("NFC");
+    }
+  };
+
+  // =========================================================
+  // 2. 상태 및 localStorage 관리
+  // =========================================================
+  const DATA = window.PUZZLE_DATA;
+  const STORAGE_KEY_STATS = "kr_layers_stats_v3";
+  const STORAGE_KEY_DAILY_PREFIX = "kr_layers_daily_v3_";
+  const MINIGAME_ORDER = ["jamoMix", "chosung", "crossword", "commonChar"];
+  const MINIGAME_LABELS = {
+    jamoMix: "① 자모 섞기",
+    chosung: "② 초성 퀴즈",
+    crossword: "③ 가로세로",
+    commonChar: "④ 공통 글자"
+  };
+
+  function getTodayKey() {
+    return STORAGE_KEY_DAILY_PREFIX + (DATA && DATA.date ? DATA.date : "default");
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function getAllBoardWords() {
+    return DATA.finalBoard.groups.flatMap((g) => g.words.map((w) => HangulUtil.normalize(w)));
+  }
+
+  function getWordToMinigameMap() {
+    const map = {};
+    MINIGAME_ORDER.forEach((key) => {
+      map[HangulUtil.normalize(DATA.minigames[key].unlockWord)] = key;
+    });
+    return map;
+  }
+
+  function createDefaultStats() {
+    return { streak: 0, clears: 0, lastClearedDate: null };
+  }
+
+  function loadStats() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_STATS);
+      if (!raw) return createDefaultStats();
+      return Object.assign(createDefaultStats(), JSON.parse(raw));
+    } catch (_) {
+      return createDefaultStats();
+    }
+  }
+
+  function saveStats() {
+    try {
+      localStorage.setItem(STORAGE_KEY_STATS, JSON.stringify(state.stats));
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  function createDefaultDaily() {
+    return {
+      date: DATA.date,
+      unlocked: {
+        jamoMix: false,
+        chosung: false,
+        crossword: false,
+        commonChar: false
+      },
+      progress: {
+        jamoMix: 0,
+        chosung: 0,
+        commonChar: 0
+      },
+      crosswordSolvedIds: [],
+      final: {
+        solvedGroupIndices: [],
+        mistakes: 0,
+        status: "playing",
+        wordOrder: [],
+        recordedClear: false
+      }
+    };
+  }
+
+  function loadDaily() {
+    const fallback = createDefaultDaily();
+    try {
+      const raw = localStorage.getItem(getTodayKey());
+      if (!raw) {
+        fallback.final.wordOrder = shuffleArray(getAllBoardWords());
+        return fallback;
+      }
+      const parsed = JSON.parse(raw);
+      const merged = {
+        date: DATA.date,
+        unlocked: Object.assign(fallback.unlocked, parsed.unlocked || {}),
+        progress: Object.assign(fallback.progress, parsed.progress || {}),
+        crosswordSolvedIds: Array.isArray(parsed.crosswordSolvedIds) ? parsed.crosswordSolvedIds : [],
+        final: Object.assign(fallback.final, parsed.final || {})
+      };
+      if (!Array.isArray(merged.final.wordOrder) || merged.final.wordOrder.length !== 16) {
+        merged.final.wordOrder = shuffleArray(getAllBoardWords());
+      }
+      return merged;
+    } catch (_) {
+      fallback.final.wordOrder = shuffleArray(getAllBoardWords());
+      return fallback;
+    }
+  }
+
+  function saveDaily() {
+    try {
+      localStorage.setItem(getTodayKey(), JSON.stringify(state.daily));
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  function getPrevDateString(dateStr) {
+    const d = new Date(dateStr + "T00:00:00");
+    if (Number.isNaN(d.getTime())) return null;
+    d.setDate(d.getDate() - 1);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function recordDailyClear() {
+    if (state.daily.final.recordedClear) return;
+    state.daily.final.recordedClear = true;
+    const prevDate = getPrevDateString(DATA.date);
+    if (state.stats.lastClearedDate === DATA.date) {
+      // already recorded today
+    } else if (state.stats.lastClearedDate === prevDate) {
+      state.stats.streak += 1;
+      state.stats.clears += 1;
+      state.stats.lastClearedDate = DATA.date;
+    } else {
+      state.stats.streak = 1;
+      state.stats.clears += 1;
+      state.stats.lastClearedDate = DATA.date;
+    }
+    saveStats();
+    saveDaily();
+    renderHeaderStats();
+  }
+
+  const state = {
+    stats: loadStats(),
+    daily: null,
+    activeModalGame: null,
+    wordToMinigame: {},
+    jamo: {
+      roundLoaded: -1,
+      pool: [],
+      selectedIndices: []
+    },
+    cw: {
+      activeClueId: null,
+      gridCells: []
+    },
+    selectedWords: []
+  };
+
+  // =========================================================
+  // 3. DOM 헬퍼 및 IME 안전 처리
+  // =========================================================
+  const $ = (id) => document.getElementById(id);
+
+  function setFeedback(elId, message, type) {
+    const el = $(elId);
+    if (!el) return;
+    el.textContent = message;
+    el.className = "feedback";
+    if (message) {
+      el.classList.add("is-visible");
+      if (type) el.classList.add(type);
+    }
+  }
+
+  function renderRoundDots(containerId, total, currentIdx, isAllDone) {
+    const wrap = $(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    if (total <= 1) return;
+    for (let i = 0; i < total; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = "round-dot";
+      if (isAllDone || i < currentIdx) {
+        dot.classList.add("is-done");
+      } else if (i === currentIdx) {
+        dot.classList.add("is-current");
+      }
+      wrap.appendChild(dot);
+    }
+  }
+
+  function attachImeSafeEnter(inputEl, onSubmit) {
+    let isComposing = false;
+    inputEl.addEventListener("compositionstart", () => {
+      isComposing = true;
+    });
+    inputEl.addEventListener("compositionend", () => {
+      isComposing = false;
+    });
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (isComposing || e.isComposing || e.keyCode === 229)) {
+        e.preventDefault();
+      }
+    });
+    if (inputEl.form) {
+      inputEl.form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (isComposing) return;
+        onSubmit();
+      });
+    }
+  }
+
+  function getUnlockedCount() {
+    return MINIGAME_ORDER.filter((key) => state.daily.unlocked[key]).length;
+  }
+
+  function renderHeaderStats() {
+    $("puzzle-date").textContent = `${DATA.date} · 일일 퍼즐`;
+    $("stat-unlocked").textContent = `${getUnlockedCount()} / 4`;
+    $("stat-streak").textContent = `${state.stats.streak}일`;
+    $("stat-clears").textContent = `${state.stats.clears}회`;
+  }
+
+  // =========================================================
+  // 4. 모달 제어
+  // =========================================================
+  function updateModalHeader(gameKey) {
+    const cfg = DATA.minigames[gameKey];
+    $("modal-game-badge").textContent = MINIGAME_LABELS[gameKey];
+
+    if (gameKey === "crossword") {
+      const verticalClues = cfg.clues.filter((c) => c.direction === "down");
+      const solvedVerticals = verticalClues.filter((c) =>
+        state.daily.crosswordSolvedIds.includes(c.id)
+      ).length;
+      const doneAll = state.daily.unlocked.crossword;
+      $("modal-progress").textContent = doneAll
+        ? "완료"
+        : `세로 ${solvedVerticals} / ${verticalClues.length}`;
+    } else {
+      const total = cfg.rounds.length;
+      const solved = state.daily.unlocked[gameKey];
+      const cur = Math.min(state.daily.progress[gameKey] + 1, total);
+      $("modal-progress").textContent = solved ? `완료 (${total}/${total})` : `문제 ${cur} / ${total}`;
+    }
+
+    $("modal-unlocked-footer").classList.toggle("hidden", !state.daily.unlocked[gameKey]);
+  }
+
+  function openMinigameModal(gameKey) {
+    state.activeModalGame = gameKey;
+    MINIGAME_ORDER.forEach((key) => {
+      $(`game-${key}`).classList.toggle("hidden", key !== gameKey);
+    });
+    $("minigame-modal").classList.remove("hidden");
+    updateModalHeader(gameKey);
+
+    if (gameKey === "jamoMix") {
+      ensureJamoPoolForRound();
+      renderJamoGame();
+      if (!state.daily.unlocked.jamoMix) $("jamo-input").focus();
+    } else if (gameKey === "chosung") {
+      renderChosungGame();
+      if (!state.daily.unlocked.chosung) $("chosung-input").focus();
+    } else if (gameKey === "crossword") {
+      renderCrosswordGame();
+      if (!state.daily.unlocked.crossword && !$("cw-input").disabled) $("cw-input").focus();
+    } else if (gameKey === "commonChar") {
+      renderCommonCharGame();
+      if (!state.daily.unlocked.commonChar) $("common-input").focus();
+    }
+  }
+
+  function closeMinigameModal() {
+    state.activeModalGame = null;
+    $("minigame-modal").classList.add("hidden");
+    renderFinalBoard();
+  }
+
+  function markMinigameUnlocked(key) {
+    state.daily.unlocked[key] = true;
+    saveDaily();
+    renderHeaderStats();
+    updateModalHeader(key);
+    renderFinalBoard();
+  }
+
+  // =========================================================
+  // 5. ① 자모 섞기 (힌트 없음 + 복합모음/쌍자음/겹받침 분해·결합)
+  // =========================================================
+  function getJamoRound() {
+    const rounds = DATA.minigames.jamoMix.rounds;
+    const idx = Math.min(state.daily.progress.jamoMix, rounds.length - 1);
+    return { idx, total: rounds.length, data: rounds[idx] };
+  }
+
+  function initJamoPool(word) {
+    const jamos = HangulUtil.decomposeToJamo(word);
+    let shuffled = shuffleArray(jamos);
+    if (shuffled.length > 1 && shuffled.join("") === jamos.join("")) {
+      shuffled = shuffleArray(jamos);
+    }
+    state.jamo.pool = shuffled;
+    state.jamo.selectedIndices = [];
+  }
+
+  function ensureJamoPoolForRound() {
+    const { idx, data } = getJamoRound();
+    if (state.jamo.roundLoaded !== idx) {
+      state.jamo.roundLoaded = idx;
+      initJamoPool(data.answer);
+      $("jamo-input").value = "";
+      setFeedback("jamo-feedback", "", "");
+    }
+  }
+
+  function renderJamoGame() {
+    const cfg = DATA.minigames.jamoMix;
+    const solved = state.daily.unlocked.jamoMix;
+    const { idx, total } = getJamoRound();
+
+    $("jamo-subtitle").textContent = cfg.subtitle;
+    $("jamo-solved-pill").classList.toggle("hidden", !solved);
+    $("jamo-input").disabled = solved;
+    $("jamo-submit-btn").disabled = solved;
+    $("jamo-clear-btn").disabled = solved;
+    $("jamo-shuffle-btn").disabled = solved;
+
+    renderRoundDots("jamo-round-dots", total, idx, solved);
+
+    const selectedJamos = state.jamo.selectedIndices.map((i) => state.jamo.pool[i]);
+    const composed = HangulUtil.composeJamoList(selectedJamos);
+    $("jamo-composed").textContent = solved ? cfg.unlockWord : (composed || "-");
+
+    const chipsWrap = $("jamo-selected-chips");
+    chipsWrap.innerHTML = "";
+    if (!solved) {
+      state.jamo.selectedIndices.forEach((poolIdx, orderIdx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "jamo-selected-chip";
+        chip.textContent = state.jamo.pool[poolIdx];
+        chip.title = "클릭하여 제거";
+        chip.addEventListener("click", () => {
+          state.jamo.selectedIndices.splice(orderIdx, 1);
+          const nextJamos = state.jamo.selectedIndices.map((i) => state.jamo.pool[i]);
+          $("jamo-input").value = HangulUtil.composeJamoList(nextJamos);
+          renderJamoGame();
+        });
+        chipsWrap.appendChild(chip);
+      });
+    }
+
+    const poolWrap = $("jamo-pool");
+    poolWrap.innerHTML = "";
+    state.jamo.pool.forEach((jamo, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const used = state.jamo.selectedIndices.includes(i);
+      btn.className = `jamo-tile${used ? " is-used" : ""}`;
+      btn.textContent = jamo;
+      btn.disabled = solved || used;
+      btn.addEventListener("click", () => {
+        state.jamo.selectedIndices.push(i);
+        const nextJamos = state.jamo.selectedIndices.map((k) => state.jamo.pool[k]);
+        $("jamo-input").value = HangulUtil.composeJamoList(nextJamos);
+        setFeedback("jamo-feedback", "", "");
+        renderJamoGame();
+      });
+      poolWrap.appendChild(btn);
+    });
+
+    if (solved) {
+      $("jamo-input").value = cfg.unlockWord;
+      setFeedback("jamo-feedback", `완료! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+    }
+  }
+
+  function submitJamo() {
+    if (state.daily.unlocked.jamoMix) return;
+    const cfg = DATA.minigames.jamoMix;
+    const { idx, total, data } = getJamoRound();
+    const typed = HangulUtil.normalize($("jamo-input").value);
+    const composed = HangulUtil.composeJamoList(
+      state.jamo.selectedIndices.map((i) => state.jamo.pool[i])
+    );
+    const candidate = typed || composed;
+
+    if (!candidate) {
+      setFeedback("jamo-feedback", "자모를 조합하거나 단어를 입력해 주세요.", "warning");
+      return;
+    }
+
+    if (candidate === HangulUtil.normalize(data.answer)) {
+      if (idx + 1 >= total) {
+        state.daily.progress.jamoMix = total;
+        markMinigameUnlocked("jamoMix");
+        renderJamoGame();
+      } else {
+        state.daily.progress.jamoMix = idx + 1;
+        saveDaily();
+        ensureJamoPoolForRound();
+        updateModalHeader("jamoMix");
+        setFeedback("jamo-feedback", `"${data.answer}" 정답! 다음 문제(${idx + 2}/${total})로 넘어갑니다.`, "success");
+        renderJamoGame();
+        $("jamo-input").focus();
+      }
+    } else {
+      setFeedback("jamo-feedback", `"${candidate}"은(는) 정답이 아닙니다. 다시 조합해 보세요!`, "error");
+    }
+  }
+
+  // =========================================================
+  // 6. ② 초성 퀴즈 (1문제 바로 해금)
+  // =========================================================
+  function getChosungRound() {
+    const rounds = DATA.minigames.chosung.rounds;
+    const idx = Math.min(state.daily.progress.chosung, rounds.length - 1);
+    return { idx, total: rounds.length, data: rounds[idx] };
+  }
+
+  function renderChosungGame() {
+    const cfg = DATA.minigames.chosung;
+    const solved = state.daily.unlocked.chosung;
+    const { idx, total, data } = getChosungRound();
+    const chosungStr = data.chosung || HangulUtil.extractChosung(data.answer);
+
+    $("chosung-subtitle").textContent = cfg.subtitle;
+    $("chosung-meaning").textContent = solved ? `해금된 핵심 단어: ${cfg.unlockWord}` : `힌트: ${data.hint}`;
+    $("chosung-solved-pill").classList.toggle("hidden", !solved);
+    $("chosung-input").disabled = solved;
+    $("chosung-submit-btn").disabled = solved;
+
+    renderRoundDots("chosung-round-dots", total, idx, solved);
+
+    const tilesWrap = $("chosung-tiles");
+    tilesWrap.innerHTML = "";
+    const chars = solved ? Array.from(cfg.unlockWord) : Array.from(chosungStr);
+    chars.forEach((ch) => {
+      const tile = document.createElement("span");
+      tile.className = "chosung-tile";
+      tile.textContent = ch;
+      tilesWrap.appendChild(tile);
+    });
+
+    if (solved) {
+      $("chosung-input").value = cfg.unlockWord;
+      setFeedback("chosung-feedback", `완료! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+    }
+  }
+
+  function submitChosung() {
+    if (state.daily.unlocked.chosung) return;
+    const cfg = DATA.minigames.chosung;
+    const { idx, total, data } = getChosungRound();
+    const guess = HangulUtil.normalize($("chosung-input").value);
+
+    if (!guess) {
+      setFeedback("chosung-feedback", "단어를 입력한 뒤 제출해 주세요.", "warning");
+      return;
+    }
+
+    if (guess === HangulUtil.normalize(data.answer)) {
+      $("chosung-input").value = "";
+      if (idx + 1 >= total) {
+        state.daily.progress.chosung = total;
+        markMinigameUnlocked("chosung");
+        renderChosungGame();
+      } else {
+        state.daily.progress.chosung = idx + 1;
+        saveDaily();
+        updateModalHeader("chosung");
+        renderChosungGame();
+        $("chosung-input").focus();
+      }
+    } else {
+      setFeedback("chosung-feedback", `"${guess}"은(는) 정답이 아닙니다. 다시 도전해 보세요!`, "error");
+    }
+  }
+
+  // =========================================================
+  // 7. ③ 미니 가로세로 (가로 1 + 교차 세로 여러 개, 세로 완료 시 가로 힌트 공개)
+  // =========================================================
+  function getClueCoords(clue) {
+    return Array.from(HangulUtil.normalize(clue.answer)).map((ch, idx) => ({
+      row: clue.direction === "across" ? clue.row : clue.row + idx,
+      col: clue.direction === "across" ? clue.col + idx : clue.col,
+      char: ch
+    }));
+  }
+
+  function getCrosswordDimensions() {
+    const cfg = DATA.minigames.crossword;
+    return {
+      rows: cfg.rows || cfg.size,
+      cols: cfg.cols || cfg.size
+    };
+  }
+
+  function areAllVerticalsSolved() {
+    const cfg = DATA.minigames.crossword;
+    return cfg.clues
+      .filter((c) => c.direction === "down")
+      .every((c) => state.daily.crosswordSolvedIds.includes(c.id));
+  }
+
+  function buildCrosswordGrid() {
+    const cfg = DATA.minigames.crossword;
+    const { rows, cols } = getCrosswordDimensions();
+    const grid = Array.from({ length: rows }, () =>
+      Array.from({ length: cols }, () => ({
+        isBlock: true,
+        answerChar: "",
+        number: null,
+        clueIds: [],
+        isUnlockTarget: false
+      }))
+    );
+
+    cfg.clues.forEach((clue) => {
+      getClueCoords(clue).forEach((pt, idx) => {
+        const cell = grid[pt.row][pt.col];
+        cell.isBlock = false;
+        cell.answerChar = pt.char;
+        if (!cell.clueIds.includes(clue.id)) {
+          cell.clueIds.push(clue.id);
+        }
+        if (idx === 0 && cell.number === null) {
+          cell.number = clue.number;
+        }
+        if (clue.isUnlockTarget) {
+          cell.isUnlockTarget = true;
+        }
+      });
+    });
+
+    state.cw.gridCells = grid;
+    // 초기 선택은 첫 번째 세로 단어로 시작
+    const firstVertical = cfg.clues.find((c) => c.direction === "down") || cfg.clues[0];
+    if (!state.cw.activeClueId && firstVertical) {
+      state.cw.activeClueId = firstVertical.id;
+    }
+  }
+
+  function getActiveClue() {
+    return DATA.minigames.crossword.clues.find((c) => c.id === state.cw.activeClueId) || null;
+  }
+
+  function isCellSolved(row, col) {
+    return state.cw.gridCells[row][col].clueIds.some((cid) =>
+      state.daily.crosswordSolvedIds.includes(cid)
+    );
+  }
+
+  function renderCrosswordGame() {
+    const cfg = DATA.minigames.crossword;
+    const solved = state.daily.unlocked.crossword;
+    const { rows, cols } = getCrosswordDimensions();
+    const verticalsDone = areAllVerticalsSolved();
+    const acrossLocked = Boolean(cfg.unlockAcrossHintAfterVerticals && !verticalsDone);
+    const activeClue = getActiveClue();
+    const activeCoords = activeClue ? getClueCoords(activeClue) : [];
+    const cellSize = window.innerWidth <= 680 ? 52 : 58;
+
+    $("cw-subtitle").textContent = cfg.subtitle;
+    $("cw-solved-pill").classList.toggle("hidden", !solved);
+    $("cw-rule-note").textContent = acrossLocked
+      ? "세로 단어 3개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다."
+      : `가로 힌트가 공개되었습니다! "${cfg.unlockWord}" 칸을 확인해 입력하세요.`;
+
+    const gridEl = $("cw-grid");
+    gridEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+    gridEl.innerHTML = "";
+
+    for (let r = 0; r < rows; r += 1) {
+      for (let c = 0; c < cols; c += 1) {
+        const cellData = state.cw.gridCells[r][c];
+        const cellEl = document.createElement("button");
+        cellEl.type = "button";
+        cellEl.className = "cw-cell";
+        cellEl.style.width = `${cellSize}px`;
+        cellEl.style.height = `${cellSize}px`;
+
+        if (cellData.isBlock) {
+          cellEl.classList.add("is-block");
+          cellEl.disabled = true;
+          cellEl.setAttribute("aria-hidden", "true");
+          gridEl.appendChild(cellEl);
+          continue;
+        }
+
+        const isActive = activeCoords.some((pt) => pt.row === r && pt.col === c);
+        const cellSolved = isCellSolved(r, c);
+
+        if (cellData.isUnlockTarget) cellEl.classList.add("is-unlock-target");
+        if (isActive) cellEl.classList.add("is-active-clue");
+        if (cellSolved) cellEl.classList.add("is-correct");
+
+        if (cellData.number !== null) {
+          const numSpan = document.createElement("span");
+          numSpan.className = "cw-cell-num";
+          numSpan.textContent = String(cellData.number);
+          cellEl.appendChild(numSpan);
+        }
+
+        const charSpan = document.createElement("span");
+        charSpan.textContent = cellSolved ? cellData.answerChar : "";
+        cellEl.appendChild(charSpan);
+
+        cellEl.addEventListener("click", () => {
+          const ids = cellData.clueIds;
+          if (ids.length === 1) {
+            state.cw.activeClueId = ids[0];
+          } else {
+            const curIdx = ids.indexOf(state.cw.activeClueId);
+            state.cw.activeClueId = ids[(curIdx + 1) % ids.length];
+          }
+          setFeedback("cw-feedback", "", "");
+          renderCrosswordGame();
+          if (!$("cw-input").disabled) $("cw-input").focus();
+        });
+
+        gridEl.appendChild(cellEl);
+      }
+    }
+
+    const clueListEl = $("cw-clue-list");
+    clueListEl.innerHTML = "";
+    const verticalCount = cfg.clues.filter((c) => c.direction === "down").length;
+    const verticalSolvedCount = cfg.clues.filter(
+      (c) => c.direction === "down" && state.daily.crosswordSolvedIds.includes(c.id)
+    ).length;
+
+    cfg.clues.forEach((clue) => {
+      const clueSolved = state.daily.crosswordSolvedIds.includes(clue.id);
+      const isHintLocked = clue.isUnlockTarget && acrossLocked;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cw-clue-item";
+      if (clue.id === state.cw.activeClueId) btn.classList.add("is-active");
+      if (clue.isUnlockTarget) btn.classList.add("is-target");
+      if (clueSolved) btn.classList.add("is-solved");
+
+      const badge = document.createElement("span");
+      badge.className = `cw-dir-badge${clue.isUnlockTarget ? " target" : ""}`;
+      const dirLabel = clue.direction === "across" ? "가로" : "세로";
+      badge.textContent = `${clue.number} ${dirLabel}${clue.isUnlockTarget ? " ★" : ""}`;
+
+      const text = document.createElement("span");
+      const len = Array.from(clue.answer).length;
+      if (isHintLocked) {
+        text.textContent = `🔒 세로 완료 후 힌트 공개 (${verticalSolvedCount}/${verticalCount})`;
+      } else {
+        text.textContent = `${clue.hint} (${len}글자)${clueSolved ? " — " + clue.answer : ""}`;
+      }
+
+      btn.appendChild(badge);
+      btn.appendChild(text);
+      btn.addEventListener("click", () => {
+        state.cw.activeClueId = clue.id;
+        setFeedback("cw-feedback", "", "");
+        renderCrosswordGame();
+        if (!$("cw-input").disabled) $("cw-input").focus();
+      });
+
+      clueListEl.appendChild(btn);
+    });
+
+    if (activeClue) {
+      const dirLabel = activeClue.direction === "across" ? "가로" : "세로";
+      const len = Array.from(activeClue.answer).length;
+      const clueSolved = state.daily.crosswordSolvedIds.includes(activeClue.id);
+      const isHintLocked = activeClue.isUnlockTarget && acrossLocked;
+
+      if (isHintLocked) {
+        $("cw-active-hint").textContent = `[가로 해금 단어] 세로 단어(${verticalSolvedCount}/${verticalCount})를 모두 맞히면 힌트가 공개됩니다.`;
+        $("cw-input").disabled = true;
+        $("cw-submit-btn").disabled = true;
+        $("cw-input").value = "";
+      } else {
+        $("cw-active-hint").textContent = `[${activeClue.number}번 ${dirLabel}${activeClue.isUnlockTarget ? " · 해금 단어" : ""}] ${activeClue.hint} (${len}글자)`;
+        $("cw-input").disabled = clueSolved;
+        $("cw-submit-btn").disabled = clueSolved;
+        $("cw-input").value = clueSolved ? activeClue.answer : "";
+      }
+    }
+
+    if (solved && $("cw-feedback").textContent === "") {
+      setFeedback("cw-feedback", `완료! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+    }
+  }
+
+  function submitCrossword() {
+    const cfg = DATA.minigames.crossword;
+    const activeClue = getActiveClue();
+    if (!activeClue) return;
+    if (state.daily.crosswordSolvedIds.includes(activeClue.id)) return;
+    if (activeClue.isUnlockTarget && cfg.unlockAcrossHintAfterVerticals && !areAllVerticalsSolved()) {
+      setFeedback("cw-feedback", "먼저 세로 단어를 모두 완성해 주세요.", "warning");
+      return;
+    }
+
+    const guess = HangulUtil.normalize($("cw-input").value);
+    if (!guess) {
+      setFeedback("cw-feedback", "단어를 입력해 주세요.", "warning");
+      return;
+    }
+
+    if (guess === HangulUtil.normalize(activeClue.answer)) {
+      state.daily.crosswordSolvedIds.push(activeClue.id);
+      saveDaily();
+      updateModalHeader("crossword");
+
+      if (activeClue.isUnlockTarget && !state.daily.unlocked.crossword) {
+        markMinigameUnlocked("crossword");
+        setFeedback("cw-feedback", `정답! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+      } else {
+        const nextVertical = cfg.clues.find(
+          (c) => c.direction === "down" && !state.daily.crosswordSolvedIds.includes(c.id)
+        );
+        if (nextVertical) {
+          state.cw.activeClueId = nextVertical.id;
+          setFeedback("cw-feedback", `"${activeClue.answer}" 정답! 다음 세로 단어로 이동합니다.`, "success");
+        } else {
+          const acrossClue = cfg.clues.find((c) => c.isUnlockTarget);
+          if (acrossClue) state.cw.activeClueId = acrossClue.id;
+          setFeedback("cw-feedback", "세로 단어 완료! 이제 가로(해금 단어) 힌트가 공개되었습니다.", "success");
+        }
+      }
+      renderCrosswordGame();
+      if (!state.daily.unlocked.crossword && !$("cw-input").disabled) $("cw-input").focus();
+    } else {
+      setFeedback("cw-feedback", `"${guess}"은(는) 맞지 않습니다. 힌트를 다시 확인해 보세요.`, "error");
+    }
+  }
+
+  // =========================================================
+  // 8. ④ 공통 글자 추리 (공통 글자의 합 = 해금 단어)
+  // =========================================================
+  function getCommonRound() {
+    const rounds = DATA.minigames.commonChar.rounds;
+    const idx = Math.min(state.daily.progress.commonChar, rounds.length - 1);
+    return { idx, total: rounds.length, data: rounds[idx] };
+  }
+
+  function renderCommonCharGame() {
+    const cfg = DATA.minigames.commonChar;
+    const solved = state.daily.unlocked.commonChar;
+    const { idx, total, data } = getCommonRound();
+
+    $("common-subtitle").textContent = cfg.subtitle;
+    $("common-hint-text").textContent = solved
+      ? `해금된 핵심 단어: ${cfg.unlockWord}`
+      : `${data.hint} — 제시어 ${data.words.length}개에 공통으로 들어갈 한 글자를 입력하세요.`;
+    $("common-solved-pill").classList.toggle("hidden", !solved);
+    $("common-input").disabled = solved;
+    $("common-submit-btn").disabled = solved;
+
+    renderRoundDots("common-round-dots", total, idx, solved);
+
+    // 조합 중인 해금 단어 슬롯 표시 ([마] [술] [?])
+    const assembledWrap = $("common-assembled");
+    assembledWrap.innerHTML = "";
+    cfg.rounds.forEach((r, rIdx) => {
+      const slot = document.createElement("span");
+      slot.className = "common-assembled-slot";
+      const isFilled = solved || rIdx < idx;
+      if (isFilled) {
+        slot.classList.add("is-filled");
+        slot.textContent = r.common;
+      } else if (rIdx === idx) {
+        slot.classList.add("is-current");
+        slot.textContent = "?";
+      } else {
+        slot.textContent = "·";
+      }
+      assembledWrap.appendChild(slot);
+    });
+
+    const cardsWrap = $("common-cards");
+    cardsWrap.innerHTML = "";
+    data.words.forEach((pattern) => {
+      const card = document.createElement("div");
+      card.className = "common-word-card";
+      const parts = pattern.split("□");
+      parts.forEach((part, partIdx) => {
+        if (part) card.appendChild(document.createTextNode(part));
+        if (partIdx < parts.length - 1) {
+          const blank = document.createElement("span");
+          blank.className = `common-blank${solved ? " is-filled" : ""}`;
+          blank.textContent = solved ? data.common : "□";
+          card.appendChild(blank);
+        }
+      });
+      cardsWrap.appendChild(card);
+    });
+
+    if (solved) {
+      $("common-input").value = cfg.unlockWord;
+      setFeedback("common-feedback", `완료! 공통 글자를 모아 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+    }
+  }
+
+  function submitCommonChar() {
+    if (state.daily.unlocked.commonChar) return;
+    const cfg = DATA.minigames.commonChar;
+    const { idx, total, data } = getCommonRound();
+    const guess = HangulUtil.normalize($("common-input").value);
+
+    if (!guess) {
+      setFeedback("common-feedback", "빈칸에 들어갈 한 글자를 입력해 주세요.", "warning");
+      return;
+    }
+    if (Array.from(guess).length !== 1) {
+      setFeedback("common-feedback", "공통으로 들어갈 한 글자만 입력해 주세요.", "warning");
+      return;
+    }
+
+    if (guess === HangulUtil.normalize(data.common)) {
+      $("common-input").value = "";
+      if (idx + 1 >= total) {
+        state.daily.progress.commonChar = total;
+        markMinigameUnlocked("commonChar");
+        renderCommonCharGame();
+      } else {
+        state.daily.progress.commonChar = idx + 1;
+        saveDaily();
+        updateModalHeader("commonChar");
+        setFeedback("common-feedback", `"${data.common}" 확보! 다음 글자(${idx + 2}/${total})를 찾으세요.`, "success");
+        renderCommonCharGame();
+        $("common-input").focus();
+      }
+    } else {
+      setFeedback("common-feedback", `"${guess}"은(는) 모든 단어와 어울리지 않습니다.`, "error");
+    }
+  }
+
+  // =========================================================
+  // 9. 메인 화면: 4x4 Final Board
+  // =========================================================
+  function renderFinalBoard() {
+    const groups = DATA.finalBoard.groups;
+    const maxMistakes = DATA.finalBoard.maxMistakes || 4;
+    const finalState = state.daily.final;
+
+    const dotsWrap = $("mistakes-dots");
+    dotsWrap.innerHTML = "";
+    for (let i = 0; i < maxMistakes; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = `mistake-dot${i < finalState.mistakes ? " is-used" : ""}`;
+      dotsWrap.appendChild(dot);
+    }
+
+    const solvedWrap = $("solved-groups");
+    solvedWrap.innerHTML = "";
+    const displayIndices = finalState.status === "lost"
+      ? groups.map((_, idx) => idx)
+      : finalState.solvedGroupIndices;
+
+    const solvedWords = new Set();
+    displayIndices.forEach((groupIdx) => {
+      const group = groups[groupIdx];
+      group.words.forEach((w) => solvedWords.add(HangulUtil.normalize(w)));
+      const banner = document.createElement("div");
+      banner.className = `solved-group-banner ${group.color}`;
+      const title = document.createElement("h4");
+      title.textContent = group.theme;
+      const wordsLine = document.createElement("p");
+      wordsLine.textContent = group.words.join(" · ");
+      banner.appendChild(title);
+      banner.appendChild(wordsLine);
+      solvedWrap.appendChild(banner);
+    });
+
+    const gridEl = $("board-grid");
+    gridEl.innerHTML = "";
+    const remainingWords = finalState.wordOrder.filter((w) => !solvedWords.has(w));
+    const isGameOver = finalState.status !== "playing";
+
+    remainingWords.forEach((word) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "board-tile";
+      const miniKey = state.wordToMinigame[word];
+      const isLocked = Boolean(miniKey && !state.daily.unlocked[miniKey]);
+      const isSelected = state.selectedWords.includes(word);
+
+      if (isLocked) {
+        btn.classList.add("is-locked");
+        btn.innerHTML = `<span class="tile-lock-icon" aria-hidden="true">🔒</span><span class="tile-lock-label">${MINIGAME_LABELS[miniKey]}</span><span class="tile-lock-sub">클릭해서 해금</span>`;
+        btn.disabled = isGameOver;
+        btn.addEventListener("click", () => {
+          openMinigameModal(miniKey);
+        });
+      } else {
+        btn.textContent = word;
+        if (miniKey) {
+          btn.classList.add("is-unlocked-accent");
+          btn.title = `${MINIGAME_LABELS[miniKey]}으로 해금한 단어`;
+        }
+        if (isSelected) btn.classList.add("is-selected");
+        btn.disabled = isGameOver;
+        btn.addEventListener("click", () => {
+          toggleWordSelection(word);
+        });
+      }
+
+      gridEl.appendChild(btn);
+    });
+
+    $("board-controls").classList.toggle("hidden", isGameOver);
+    $("board-shuffle-btn").disabled = isGameOver;
+    $("board-deselect-btn").disabled = isGameOver || state.selectedWords.length === 0;
+    const submitBtn = $("board-submit-btn");
+    submitBtn.disabled = isGameOver || state.selectedWords.length !== 4;
+    submitBtn.textContent = `제출 (${state.selectedWords.length}/4)`;
+
+    const resultPanel = $("final-result-panel");
+    resultPanel.classList.toggle("hidden", !isGameOver);
+    if (finalState.status === "won") {
+      $("final-result-title").textContent = "축하합니다! 오늘의 Layers를 클리어했습니다!";
+      $("final-result-desc").textContent = `오답 ${finalState.mistakes}회 · 현재 연승 ${state.stats.streak}일 · 누적 클리어 ${state.stats.clears}회`;
+    } else if (finalState.status === "lost") {
+      $("final-result-title").textContent = "아쉽습니다! 오답 기회를 모두 사용했습니다.";
+      $("final-result-desc").textContent = "위에 공개된 정답 그룹을 확인하고 다시 도전해 보세요.";
+    }
+  }
+
+  function toggleWordSelection(word) {
+    const idx = state.selectedWords.indexOf(word);
+    if (idx !== -1) {
+      state.selectedWords.splice(idx, 1);
+    } else if (state.selectedWords.length < 4) {
+      state.selectedWords.push(word);
+    } else {
+      setFeedback("board-feedback", "한 번에 4개 단어까지만 선택할 수 있습니다.", "warning");
+      return;
+    }
+    setFeedback("board-feedback", "", "");
+    renderFinalBoard();
+  }
+
+  function submitBoardGuess() {
+    if (state.selectedWords.length !== 4) return;
+    if (state.daily.final.status !== "playing") return;
+
+    const groups = DATA.finalBoard.groups;
+    const maxMistakes = DATA.finalBoard.maxMistakes || 4;
+    const selectedSet = new Set(state.selectedWords);
+
+    let matchedIdx = -1;
+    let bestOverlap = 0;
+
+    groups.forEach((group, idx) => {
+      if (state.daily.final.solvedGroupIndices.includes(idx)) return;
+      const overlap = group.words.filter((w) => selectedSet.has(HangulUtil.normalize(w))).length;
+      if (overlap === 4) matchedIdx = idx;
+      if (overlap > bestOverlap) bestOverlap = overlap;
+    });
+
+    if (matchedIdx !== -1) {
+      state.daily.final.solvedGroupIndices.push(matchedIdx);
+      state.selectedWords = [];
+      const theme = groups[matchedIdx].theme;
+
+      if (state.daily.final.solvedGroupIndices.length === groups.length) {
+        state.daily.final.status = "won";
+        recordDailyClear();
+        setFeedback("board-feedback", `정답! 모든 그룹("${theme}" 포함)을 완성했습니다!`, "success");
+      } else {
+        setFeedback("board-feedback", `정답! [${theme}] 그룹을 찾았습니다.`, "success");
+      }
+      saveDaily();
+      renderFinalBoard();
+      return;
+    }
+
+    state.daily.final.mistakes += 1;
+    const remaining = maxMistakes - state.daily.final.mistakes;
+    if (remaining <= 0) {
+      state.daily.final.status = "lost";
+      state.selectedWords = [];
+      setFeedback("board-feedback", "기회를 모두 사용했습니다. 정답 그룹이 공개되었습니다.", "error");
+    } else if (bestOverlap === 3) {
+      setFeedback("board-feedback", `아깝습니다! 한 단어만 달라요. (남은 기회 ${remaining}회)`, "warning");
+    } else {
+      setFeedback("board-feedback", `일치하는 그룹이 아닙니다. (남은 기회 ${remaining}회)`, "error");
+    }
+    saveDaily();
+    renderFinalBoard();
+  }
+
+  function resetTodayPuzzle() {
+    state.daily = createDefaultDaily();
+    state.daily.final.wordOrder = shuffleArray(getAllBoardWords());
+    state.selectedWords = [];
+    state.jamo.roundLoaded = -1;
+    const firstVertical = DATA.minigames.crossword.clues.find((c) => c.direction === "down");
+    state.cw.activeClueId = firstVertical ? firstVertical.id : DATA.minigames.crossword.clues[0].id;
+    saveDaily();
+
+    setFeedback("jamo-feedback", "", "");
+    setFeedback("chosung-feedback", "", "");
+    setFeedback("cw-feedback", "", "");
+    setFeedback("common-feedback", "", "");
+    setFeedback("board-feedback", "오늘 진행 상태가 초기화되었습니다.", "warning");
+
+    renderHeaderStats();
+    renderFinalBoard();
+  }
+
+  function resetAllData() {
+    try {
+      localStorage.removeItem(STORAGE_KEY_STATS);
+      localStorage.removeItem(getTodayKey());
+    } catch (_) {
+      // ignore
+    }
+    state.stats = createDefaultStats();
+    resetTodayPuzzle();
+    setFeedback("board-feedback", "연승·클리어 기록을 포함한 전체 데이터가 초기화되었습니다.", "warning");
+  }
+
+  function devUnlockAll() {
+    MINIGAME_ORDER.forEach((key) => {
+      state.daily.unlocked[key] = true;
+    });
+    saveDaily();
+    renderHeaderStats();
+    renderFinalBoard();
+    setFeedback("board-feedback", "[DEV] 4개 핵심 단어가 모두 해금되었습니다.", "success");
+  }
+
+  // =========================================================
+  // 10. 초기화 및 이벤트 바인딩
+  // =========================================================
+  function init() {
+    if (!DATA || !DATA.minigames || !DATA.finalBoard) return;
+
+    state.daily = loadDaily();
+    state.wordToMinigame = getWordToMinigameMap();
+    buildCrosswordGrid();
+
+    // 모달 닫기
+    $("modal-close-btn").addEventListener("click", closeMinigameModal);
+    $("modal-return-btn").addEventListener("click", closeMinigameModal);
+    $("minigame-modal").addEventListener("click", (e) => {
+      if (e.target === $("minigame-modal")) closeMinigameModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.activeModalGame) closeMinigameModal();
+    });
+
+    // ① 자모 섞기
+    $("jamo-shuffle-btn").addEventListener("click", () => {
+      const { data } = getJamoRound();
+      initJamoPool(data.answer);
+      $("jamo-input").value = "";
+      renderJamoGame();
+    });
+    $("jamo-clear-btn").addEventListener("click", () => {
+      state.jamo.selectedIndices = [];
+      $("jamo-input").value = "";
+      setFeedback("jamo-feedback", "", "");
+      renderJamoGame();
+    });
+    attachImeSafeEnter($("jamo-input"), submitJamo);
+
+    // ② 초성 퀴즈
+    attachImeSafeEnter($("chosung-input"), submitChosung);
+
+    // ③ 미니 가로세로
+    attachImeSafeEnter($("cw-input"), submitCrossword);
+
+    // ④ 공통 글자 추리
+    attachImeSafeEnter($("common-input"), submitCommonChar);
+
+    // Final Board 컨트롤
+    $("board-shuffle-btn").addEventListener("click", () => {
+      state.daily.final.wordOrder = shuffleArray(state.daily.final.wordOrder);
+      saveDaily();
+      renderFinalBoard();
+    });
+    $("board-deselect-btn").addEventListener("click", () => {
+      state.selectedWords = [];
+      setFeedback("board-feedback", "", "");
+      renderFinalBoard();
+    });
+    $("board-submit-btn").addEventListener("click", submitBoardGuess);
+    $("reset-today-btn").addEventListener("click", resetTodayPuzzle);
+
+    // 개발자 모드
+    $("dev-toggle-btn").addEventListener("click", () => {
+      $("dev-panel").classList.toggle("hidden");
+    });
+    $("dev-reset-today-btn").addEventListener("click", resetTodayPuzzle);
+    $("dev-reset-all-btn").addEventListener("click", resetAllData);
+    $("dev-unlock-all-btn").addEventListener("click", devUnlockAll);
+
+    // 초기 렌더링
+    renderHeaderStats();
+    renderFinalBoard();
+  }
+
+  init();
+})();

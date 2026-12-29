@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한국어판 Layers — 일일 단어 연결 퍼즐</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">L</div>
+        <div>
+          <h1 class="brand-title">Layers <span class="brand-sub">한국어판</span></h1>
+          <p class="brand-date" id="puzzle-date">-</p>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-chip">
+          <span class="stat-label">해금</span>
+          <strong class="stat-value" id="stat-unlocked">0 / 4</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">연승</span>
+          <strong class="stat-value" id="stat-streak">0일</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">클리어</span>
+          <strong class="stat-value" id="stat-clears">0회</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 화면: 4x4 Final Board 즉시 표시 -->
+    <main class="card final-card">
+      <div class="game-head">
+        <div>
+          <h2 class="game-title">4×4 단어 연결 보드</h2>
+          <p class="game-subtitle">잠긴 블럭을 클릭해 미니게임을 클리어하고, 16개 단어를 4개 그룹으로 묶어 보세요.</p>
+        </div>
+        <div class="mistakes-box" aria-live="polite">
+          <span class="mistakes-label">남은 기회</span>
+          <span class="mistakes-dots" id="mistakes-dots"></span>
+        </div>
+      </div>
+
+      <div id="solved-groups" class="solved-groups"></div>
+
+      <div id="board-grid" class="board-grid" role="group" aria-label="16개 단어 보드"></div>
+
+      <div class="feedback" id="board-feedback" role="status" aria-live="polite"></div>
+
+      <div class="board-controls" id="board-controls">
+        <button type="button" class="btn btn-ghost" id="board-shuffle-btn">섞기</button>
+        <button type="button" class="btn btn-ghost" id="board-deselect-btn">선택 해제</button>
+        <button type="button" class="btn btn-primary" id="board-submit-btn" disabled>제출 (0/4)</button>
+      </div>
+
+      <div class="result-panel hidden" id="final-result-panel">
+        <h3 id="final-result-title"></h3>
+        <p id="final-result-desc"></p>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" id="reset-today-btn">오늘 퍼즐 다시하기</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>한국어판 Layers · 잠긴 블럭을 눌러 숨겨진 단어를 해금하세요 · localStorage 자동 저장</span>
+      <button type="button" class="dev-toggle-btn" id="dev-toggle-btn">개발자 모드</button>
+    </footer>
+
+    <div id="dev-panel" class="dev-panel hidden" aria-label="개발자 모드 도구">
+      <span class="dev-label">DEV</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="dev-reset-today-btn">오늘 진행 초기화</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="dev-reset-all-btn">전체 기록(연승 포함) 초기화</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="dev-unlock-all-btn">4개 모두 해금</button>
+    </div>
+  </div>
+
+  <!-- 미니게임 모달 -->
+  <div id="minigame-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-topbar">
+        <div class="modal-meta">
+          <span class="modal-badge" id="modal-game-badge">미니게임</span>
+          <span class="modal-progress" id="modal-progress">1 / 3</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="모달 닫기">×</button>
+      </div>
+
+      <!-- ① 자모 섞기 -->
+      <article id="game-jamoMix" class="minigame-view hidden">
+        <div class="game-head">
+          <div>
+            <h2 class="game-title" id="modal-title">① 자모 섞기</h2>
+            <p class="game-subtitle" id="jamo-subtitle"></p>
+          </div>
+          <span class="solved-pill hidden" id="jamo-solved-pill">해금 완료</span>
+        </div>
+
+        <div class="round-dots" id="jamo-round-dots" aria-label="진행 단계"></div>
+
+        <div class="jamo-hint-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="jamo-shuffle-btn">자모 다시 섞기</button>
+        </div>
+
+        <div class="jamo-preview-box">
+          <span class="jamo-preview-label">조합 미리보기</span>
+          <div class="jamo-composed" id="jamo-composed">-</div>
+          <div class="jamo-selected-chips" id="jamo-selected-chips"></div>
+        </div>
+
+        <div class="jamo-pool" id="jamo-pool" aria-label="섞인 자모 버튼"></div>
+
+        <form class="inline-form" id="jamo-form" autocomplete="off">
+          <input type="text" id="jamo-input" class="text-input" placeholder="자모를 누르거나 단어를 직접 입력하세요" maxlength="12">
+          <button type="button" class="btn btn-secondary" id="jamo-clear-btn">초기화</button>
+          <button type="submit" class="btn btn-primary" id="jamo-submit-btn">제출</button>
+        </form>
+
+        <div class="feedback" id="jamo-feedback" role="status" aria-live="polite"></div>
+      </article>
+
+      <!-- ② 초성 퀴즈 -->
+      <article id="game-chosung" class="minigame-view hidden">
+        <div class="game-head">
+          <div>
+            <h2 class="game-title">② 초성 퀴즈</h2>
+            <p class="game-subtitle" id="chosung-subtitle"></p>
+          </div>
+          <span class="solved-pill hidden" id="chosung-solved-pill">해금 완료</span>
+        </div>
+
+        <div class="round-dots" id="chosung-round-dots" aria-label="진행 단계"></div>
+
+        <div class="chosung-stage">
+          <div class="chosung-tiles" id="chosung-tiles" aria-label="초성 힌트"></div>
+          <p class="chosung-meaning" id="chosung-meaning"></p>
+        </div>
+
+        <form class="inline-form" id="chosung-form" autocomplete="off">
+          <input type="text" id="chosung-input" class="text-input" placeholder="정답 단어를 입력하세요" maxlength="12">
+          <button type="submit" class="btn btn-primary" id="chosung-submit-btn">제출</button>
+        </form>
+
+        <div class="feedback" id="chosung-feedback" role="status" aria-live="polite"></div>
+      </article>
+
+      <!-- ③ 미니 가로세로 -->
+      <article id="game-crossword" class="minigame-view hidden">
+        <div class="game-head">
+          <div>
+            <h2 class="game-title">③ 미니 가로세로 (5×5)</h2>
+            <p class="game-subtitle" id="cw-subtitle"></p>
+          </div>
+          <span class="solved-pill hidden" id="cw-solved-pill">해금 완료</span>
+        </div>
+
+        <div class="cw-layout">
+          <div class="cw-grid-wrap">
+            <div class="cw-grid" id="cw-grid" role="grid" aria-label="5x5 십자말풀이"></div>
+            <p class="cw-rule-note" id="cw-rule-note"></p>
+          </div>
+
+          <div class="cw-clues-wrap">
+            <div class="cw-clue-list" id="cw-clue-list"></div>
+          </div>
+        </div>
+
+        <div class="cw-active-hint" id="cw-active-hint">칸이나 힌트를 클릭해 단어를 선택하세요.</div>
+
+        <form class="inline-form" id="cw-form" autocomplete="off">
+          <input type="text" id="cw-input" class="text-input" placeholder="선택한 줄의 단어를 입력하세요" maxlength="10">
+          <button type="submit" class="btn btn-primary" id="cw-submit-btn">채우기</button>
+        </form>
+
+        <div class="feedback" id="cw-feedback" role="status" aria-live="polite"></div>
+      </article>
+
+      <!-- ④ 공통 글자 추리 -->
+      <article id="game-commonChar" class="minigame-view hidden">
+        <div class="game-head">
+          <div>
+            <h2 class="game-title">④ 공통 글자 추리</h2>
+            <p class="game-subtitle" id="common-subtitle"></p>
+          </div>
+          <span class="solved-pill hidden" id="common-solved-pill">해금 완료</span>
+        </div>
+
+        <div class="round-dots" id="common-round-dots" aria-label="진행 단계"></div>
+
+        <div class="common-assembled" id="common-assembled" aria-label="모아진 해금 단어"></div>
+
+        <div class="common-cards" id="common-cards"></div>
+        <p class="common-hint-text" id="common-hint-text"></p>
+
+        <form class="inline-form" id="common-form" autocomplete="off">
+          <input type="text" id="common-input" class="text-input text-input-center" placeholder="공통 한 글자" maxlength="4">
+          <button type="submit" class="btn btn-primary" id="common-submit-btn">제출</button>
+        </form>
+
+        <div class="feedback" id="common-feedback" role="status" aria-live="polite"></div>
+      </article>
+
+      <div class="modal-footer hidden" id="modal-unlocked-footer">
+        <button type="button" class="btn btn-success" id="modal-return-btn">보드로 돌아가기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
