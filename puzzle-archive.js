@@ -3,6 +3,7 @@
 window.PUZZLE_ARCHIVE = [
   {
     "id": "gen_001",
+    "revision": "rev_c5e4db23",
     "date": "2026-12-30",
     "score": 31,
     "sharedTags": [
@@ -174,6 +175,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_002",
+    "revision": "rev_0b47b0b9",
     "date": "2026-12-31",
     "score": 28,
     "sharedTags": [
@@ -346,6 +348,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_003",
+    "revision": "rev_fd37a129",
     "date": "2027-01-01",
     "score": 23,
     "sharedTags": [
@@ -518,6 +521,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_005",
+    "revision": "rev_4d0ec292",
     "date": "2027-01-02",
     "score": 20,
     "sharedTags": [
@@ -689,6 +693,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_006",
+    "revision": "rev_ff4a8d26",
     "date": "2027-01-03",
     "score": 17,
     "sharedTags": [
@@ -861,6 +866,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_007",
+    "revision": "rev_b9211824",
     "date": "2027-01-04",
     "score": 17,
     "sharedTags": [
@@ -1031,6 +1037,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_008",
+    "revision": "rev_8dbd5128",
     "date": "2027-01-05",
     "score": 16,
     "sharedTags": [
@@ -1205,6 +1212,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_009",
+    "revision": "rev_f19dd769",
     "date": "2027-01-06",
     "score": 14,
     "sharedTags": [
@@ -1378,6 +1386,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_010",
+    "revision": "rev_0de32e8b",
     "date": "2027-01-07",
     "score": 14,
     "sharedTags": [
@@ -1551,6 +1560,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_004",
+    "revision": "rev_40d7cae6",
     "date": "2027-01-08",
     "score": 20,
     "sharedTags": [

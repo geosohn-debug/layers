@@ -3,6 +3,9 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **구 캐시 재발 방지 강화 (`revision` 해시 + 다중 무결성 검증):**
+  - `sync-puzzles.mjs`: 보드 16단어·그룹·미니게임 정답/힌트 기반 결정적 `revision` 해시(`rev_xxxxxxxx`)를 각 퍼즐에 자동 부여
+  - `app.js`: `loadDaily()`에서 ① `revision` 불일치 ② 16단어 집합 불일치 ③ 그룹 인덱스·가로세로 ID 범위 이상 시 구 캐시를 자동 폐기·초기화 (`resetStaleCache`)
 - **퍼즐 업데이트 후 예전 단어가 남던 `localStorage` 캐시 버그 수정 (`app.js`):**
   - `loadDaily()`가 저장된 `final.wordOrder` 길이(`16`)만 검사하던 문제를 수정해, 현재 퍼즐의 16단어 집합과 다르면 구 캐시를 자동 폐기하고 최신 단어로 초기화하도록 개선
 - **납득감 원칙 적용 (`spec.md`, `.agents/rules/project-rules.md`, `groups-pool.json`):**

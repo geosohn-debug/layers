@@ -214,8 +214,26 @@ function convertPuzzle(raw, index, templates) {
     String(baseDate.getDate()).padStart(2, "0")
   ].join("-");
 
+  // 퍼즐 내용(보드 16단어·그룹·미니게임 정답/힌트) 기반 결정적 리비전 해시
+  const revisionSource = JSON.stringify({
+    maxMistakes: raw.maxMistakes || 4,
+    groups: raw.groups.map((g) => ({ theme: g.theme, words: g.words.map(normalize) })),
+    jamoWord,
+    jamoHint,
+    chosungWord,
+    chosungHint,
+    cwWord,
+    cwClues: cwTpl.clues.map((c) => ({ id: c.id, answer: c.answer, hint: c.hint })),
+    commonWord,
+    commonRounds,
+    wsWord,
+    wsHint
+  });
+  const revision = `rev_${hashString(revisionSource).toString(16).padStart(8, "0")}`;
+
   return {
     id: raw.id,
+    revision,
     date: dateStr,
     score: raw.score ?? null,
     sharedTags: raw.sharedTags || [],

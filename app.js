@@ -332,6 +332,7 @@
   function createDefaultDaily() {
     return {
       date: DATA.date,
+      revision: DATA.revision || null,
       unlocked: {
         jamoMix: false,
         chosung: false,
@@ -365,13 +366,22 @@
         return fallback;
       }
       const parsed = JSON.parse(raw);
+
+      // 1) 퍼즐 리비전 해시 불일치 시(단어·힌트·정답 변경) 구 캐시 폐기
+      if (DATA.revision && parsed.revision !== DATA.revision) {
+        return resetStaleCache(fallback);
+      }
+
       const merged = {
         date: DATA.date,
+        revision: DATA.revision || null,
         unlocked: Object.assign(fallback.unlocked, parsed.unlocked || {}),
         progress: Object.assign(fallback.progress, parsed.progress || {}),
         crosswordSolvedIds: Array.isArray(parsed.crosswordSolvedIds) ? parsed.crosswordSolvedIds : [],
         final: Object.assign(fallback.final, parsed.final || {})
       };
+
+      // 2) 보드 16단어 집합 불일치 시 구 캐시 폐기
       const currentWords = getAllBoardWords();
       const currentSet = new Set(currentWords);
       const savedOrder = Array.isArray(merged.final.wordOrder) ? merged.final.wordOrder : [];
@@ -379,20 +389,33 @@
         savedOrder.length === currentWords.length &&
         savedOrder.every((w) => currentSet.has(HangulUtil.normalize(w)));
       if (!orderMatches) {
-        // 퍼즐 데이터가 갱신된 경우 이전 localStorage 캐시(예전 단어 목록)를 폐기하고 새로 시작
-        fallback.final.wordOrder = shuffleArray(currentWords);
-        try {
-          localStorage.setItem(getTodayKey(), JSON.stringify(fallback));
-        } catch (_) {
-          // ignore
-        }
-        return fallback;
+        return resetStaleCache(fallback);
       }
+
+      // 3) 그룹 인덱스·가로세로 ID 범위 무결성 방어
+      const groupCount = DATA.finalBoard.groups.length;
+      if (!Array.isArray(merged.final.solvedGroupIndices) ||
+          merged.final.solvedGroupIndices.some((i) => !Number.isInteger(i) || i < 0 || i >= groupCount)) {
+        return resetStaleCache(fallback);
+      }
+      const validClueIds = new Set((DATA.minigames.crossword?.clues || []).map((c) => c.id));
+      merged.crosswordSolvedIds = merged.crosswordSolvedIds.filter((id) => validClueIds.has(id));
+
       return merged;
     } catch (_) {
       fallback.final.wordOrder = shuffleArray(getAllBoardWords());
       return fallback;
     }
+  }
+
+  function resetStaleCache(fallback) {
+    fallback.final.wordOrder = shuffleArray(getAllBoardWords());
+    try {
+      localStorage.setItem(getTodayKey(), JSON.stringify(fallback));
+    } catch (_) {
+      // ignore
+    }
+    return fallback;
   }
 
   function saveDaily() {

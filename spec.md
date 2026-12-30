@@ -2,7 +2,7 @@
 
 ## 1. 기술 환경 및 배포
 - **실행 환경:** 별도 서버/npm/빌드 도구 없이 브라우저에서 바로 실행되는 순수 HTML / CSS / Vanilla JS (`index.html`, `style.css`, `app.js`, `data.js`, `puzzle-archive.js`)
-- **데이터 저장:** `localStorage`에 퍼즐별 진행 상태(`kr_layers_daily_v4_<id>`), 선택 퍼즐(`kr_layers_selected_puzzle`), 연승(`Streak`), 클리어 기록 저장
+- **데이터 저장:** `localStorage`에 퍼즐별 진행 상태(`kr_layers_daily_v4_<id>`), 퍼즐 리비전 해시(`revision`), 선택 퍼즐(`kr_layers_selected_puzzle`), 연승(`Streak`), 클리어 기록 저장. 리비전·16단어 집합·그룹 인덱스·가로세로 ID 중 하나라도 불일치하면 구 캐시를 자동 폐기하고 초기화한다.
 - **한글 처리:** 유니코드 기반 초성 추출 및 자모 분리/조합 유틸 함수를 별도 구현하고 `NFC` 정규화 유지
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 - **퍼즐 파이프라인:** `groups-pool.json` → `node build-word-labels.mjs` (`word-labels.json`) → `node generate-puzzles.mjs` → `generated-puzzles.json` → `node sync-puzzles.mjs` (+ `minigame-templates.json`) → `puzzle-archive.js`
