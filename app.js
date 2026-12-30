@@ -1243,6 +1243,12 @@
     $("ws-subtitle").textContent = cfg.subtitle;
     $("ws-solved-pill").classList.toggle("hidden", !solved);
     $("ws-length-badge").textContent = `찾을 단어: ${targetLen}글자`;
+    const meaningEl = $("ws-meaning");
+    if (meaningEl) {
+      meaningEl.textContent = solved
+        ? `해금된 핵심 단어: ${targetWord}`
+        : `힌트: ${cfg.hint || "의미를 떠올려 격자에서 직선으로 찾아보세요."}`;
+    }
     $("ws-hint-btn").disabled = solved || state.ws.hintShown;
     $("ws-clear-btn").disabled = solved || state.ws.selectedPath.length === 0;
 

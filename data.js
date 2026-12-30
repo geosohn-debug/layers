@@ -98,9 +98,10 @@
       },
       wordSearch: {
         title: "단어 찾기",
-        subtitle: "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        subtitle: "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
         gridSize: 5,
-        unlockWord: "열기구"
+        unlockWord: "열기구",
+        hint: "뜨거운 공기의 부력으로 하늘을 나는 기구"
       }
     },
     finalBoard: {

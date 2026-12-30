@@ -178,11 +178,15 @@ function convertPuzzle(raw, index, templates) {
     throw new Error(`${raw.id}: commonChar 조합 불일치`);
   }
 
-  // ⑤ 단어 찾기 (4×4 격자에서 인접한 글자를 이어 단어 완성)
+  // ⑤ 단어 찾기 (3글자 이상 단어 우선 배정 + 의미 힌트 포함)
   const usedForMinigames = new Set([jamoWord, chosungWord, cwWord, commonWord]);
   const wsWord = pickWordSearchTarget(allWords, usedForMinigames, raw.id);
   if (!wsWord) {
     throw new Error(`${raw.id}: wordSearch용 해금 단어를 찾을 수 없습니다.`);
+  }
+  const wsHint = templates.wordSearchHints?.[wsWord];
+  if (!wsHint) {
+    console.warn(`[경고] ${raw.id}: wordSearchHints["${wsWord}"] 없음 — 기본 힌트 사용`);
   }
 
   // 날짜는 오늘부터 순차 배정(생성 데이터 순서대로 1일 1퍼즐용 메타데이터)
@@ -229,9 +233,10 @@ function convertPuzzle(raw, index, templates) {
       },
       wordSearch: {
         title: "단어 찾기",
-        subtitle: "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        subtitle: "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
         gridSize: 5,
-        unlockWord: wsWord
+        unlockWord: wsWord,
+        hint: wsHint || "격자 안에 직선으로 숨어 있는 단어를 찾아보세요."
       }
     },
     finalBoard: {
@@ -251,7 +256,28 @@ function main() {
   const generated = JSON.parse(fs.readFileSync(GENERATED_PATH, "utf-8"));
   const templates = JSON.parse(fs.readFileSync(TEMPLATES_PATH, "utf-8"));
 
-  const archive = generated.puzzles.map((raw, idx) => convertPuzzle(raw, idx, templates));
+  const rawArchive = generated.puzzles.map((raw, idx) => convertPuzzle(raw, idx, templates));
+
+  // 단어 찾기 3글자 이상 퍼즐이 먼저 출제되도록 정렬 (동률 시 점수 내림차순)
+  rawArchive.sort((a, b) => {
+    const aLong = Array.from(a.minigames.wordSearch.unlockWord).length >= 3 ? 1 : 0;
+    const bLong = Array.from(b.minigames.wordSearch.unlockWord).length >= 3 ? 1 : 0;
+    if (bLong !== aLong) return bLong - aLong;
+    return (b.score || 0) - (a.score || 0);
+  });
+
+  // 정렬된 순서대로 날짜 재부여
+  const baseDate = new Date("2026-12-30T00:00:00");
+  const archive = rawArchive.map((p, idx) => {
+    const d = new Date(baseDate);
+    d.setDate(d.getDate() + idx);
+    const dateStr = [
+      d.getFullYear(),
+      String(d.getMonth() + 1).padStart(2, "0"),
+      String(d.getDate()).padStart(2, "0")
+    ].join("-");
+    return { ...p, date: dateStr };
+  });
 
   const fileContent =
     "// 자동 생성 파일 — node sync-puzzles.mjs 로 generated-puzzles.json 과 minigame-templates.json 에서 생성됩니다.\n" +
