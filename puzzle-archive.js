@@ -178,31 +178,32 @@ window.PUZZLE_ARCHIVE = [
   {
     "id": "gen_002",
     "date": "2026-12-31",
-    "score": 34,
+    "score": 33,
     "sharedTags": [
-      "다의어"
+      "다의어",
+      "신체"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "도깨비",
-        "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재",
+        "unlockWord": "싸움",
+        "hint": "의견이나 힘이 충돌해 서로 맞서 겨루는 일",
         "rounds": [
           {
-            "answer": "도깨비"
+            "answer": "싸움"
           }
         ]
       },
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "롯데",
+        "unlockWord": "시그널",
         "rounds": [
           {
-            "answer": "롯데",
-            "chosung": "ㄹㄷ",
-            "hint": "유통·식품·호텔 등으로 잘 알려진 국내 대기업"
+            "answer": "시그널",
+            "chosung": "ㅅㄱㄴ",
+            "hint": "어떤 상태나 변화를 알리는 신호"
           }
         ]
       },
@@ -287,8 +288,8 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "시그널",
-        "hint": "어떤 상태나 변화를 알리는 신호"
+        "unlockWord": "도깨비",
+        "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재"
       }
     },
     "finalBoard": {
@@ -331,15 +332,15 @@ window.PUZZLE_ARCHIVE = [
           ]
         },
         {
-          "groupId": "void_09",
+          "groupId": "void_03",
           "difficulty": 4,
-          "theme": "앞에 '개'를 붙여 다른 뜻이 되는 말",
+          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
           "color": "purple",
           "words": [
-            "나리",
-            "미",
-            "살구",
-            "발"
+            "사람",
+            "싸움",
+            "웃음",
+            "물"
           ]
         }
       ]

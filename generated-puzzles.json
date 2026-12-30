@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T07:06:37.903Z",
+  "generatedAt": "2026-12-30T07:22:37.112Z",
   "config": {
     "targetCount": 10,
     "maxGroupReuse": 2,
@@ -11,9 +11,9 @@
     "totalChecked": 20736,
     "rejectedDuplicate": 0,
     "rejectedRule": 2747,
-    "rejectedConflict": 1357,
+    "rejectedConflict": 1487,
     "rejectedMinigame": 0,
-    "qualifiedCandidates": 2296,
+    "qualifiedCandidates": 2167,
     "selectedCount": 10
   },
   "puzzles": [
@@ -124,48 +124,44 @@
     {
       "id": "gen_002",
       "maxMistakes": 3,
-      "score": 34,
+      "score": 33,
       "decoyHits": [
         {
           "word": "신세계",
           "from": "moss_04",
           "traps": "surf_07"
-        },
-        {
-          "word": "발",
-          "from": "void_09",
-          "traps": "amber_07"
         }
       ],
       "sharedTags": [
-        "다의어"
+        "다의어",
+        "신체"
       ],
       "swapCount": 0,
       "ruleChecks": [],
       "unlockWords": {
         "crossword": "신세계",
         "wordSearch": "도깨비",
-        "jamoMix": "시그널",
-        "chosung": "롯데",
+        "jamoMix": "싸움",
+        "chosung": "시그널",
         "commonChar": "현대"
       },
       "shuffledBoard": [
+        "싸움",
         "박",
-        "미",
+        "도깨비",
+        "웃음",
         "배",
-        "대구",
-        "살구",
         "강",
         "시그널",
-        "차",
-        "발",
         "태양",
-        "나리",
-        "현대",
-        "도깨비",
+        "대구",
+        "겨울",
+        "차",
         "신세계",
+        "현대",
+        "물",
         "롯데",
-        "겨울"
+        "사람"
       ],
       "groups": [
         {
@@ -211,16 +207,16 @@
           "swapped": []
         },
         {
-          "groupId": "void_09",
+          "groupId": "void_03",
           "difficulty": 4,
           "color": "void",
           "type": "fill_blank",
-          "theme": "앞에 '개'를 붙여 다른 뜻이 되는 말",
+          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
           "words": [
-            "나리",
-            "미",
-            "살구",
-            "발"
+            "사람",
+            "싸움",
+            "웃음",
+            "물"
           ],
           "swapped": []
         }

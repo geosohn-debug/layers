@@ -352,12 +352,13 @@ function assignUnlockWords(groups) {
   if (!chosungWord) return null;
   result.chosung = chosungWord;
 
-  // 5) commonChar (2~3글자)
+  // 5) commonChar (2~3글자, '롯' 같은 희귀 음절 단어 제외)
+  const RARE_COMMON_WORDS = new Set(["롯데"]);
   const commonWord = pickBest(
     allWords,
-    (w) => w.length >= 2 && w.length <= 3,
+    (w) => w.length >= 2 && w.length <= 3 && !RARE_COMMON_WORDS.has(w),
     (w) => (w.length === 2 ? 5 : 2)
-  );
+  ) || pickBest(allWords, (w) => w.length >= 2 && w.length <= 3, (w) => (w.length === 2 ? 5 : 2));
   if (!commonWord) return null;
   result.commonChar = commonWord;
 

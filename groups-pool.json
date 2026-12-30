@@ -612,7 +612,7 @@
       "backupWords": ["구리", "떡", "꿈"],
       "tags": ["빈칸", "다의어", "말장난"],
       "decoyCandidates": ["손", "눈", "입"],
-      "trueConflictWords": ["구리", "꿈", "떡"],
+      "trueConflictWords": ["강", "장", "구리", "꿈", "떡", "수", "살", "시", "판"],
       "reviewStatus": "approved"
     },
     {
