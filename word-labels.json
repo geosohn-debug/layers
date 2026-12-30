@@ -1,10 +1,10 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-30T12:28:05.340Z",
+  "generatedAt": "2026-12-30T14:02:48.244Z",
   "note": "groups-pool.json 기반 단어 단위 다중 분류 역인덱스. 수동으로 extraTags를 추가해 의미를 보강할 수 있으며, build-word-labels.mjs 재실행 시 extraTags는 보존됩니다.",
   "stats": {
-    "totalWords": 403,
-    "multiLabelCount": 40
+    "totalWords": 400,
+    "multiLabelCount": 41
   },
   "topMultiLabel": [
     {
@@ -510,18 +510,17 @@
       ]
     },
     "갤러리아": {
-      "groups": [],
-      "backupGroups": [],
-      "trueConflictGroups": [
+      "groups": [
         "moss_04"
       ],
+      "backupGroups": [],
+      "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "브랜드",
         "영화",
-        "유통",
-        "지역"
+        "유통"
       ]
     },
     "거리": {
@@ -586,19 +585,6 @@
         "moss_06"
       ],
       "tags": []
-    },
-    "겨울": {
-      "groups": [
-        "surf_07"
-      ],
-      "backupGroups": [],
-      "trueConflictGroups": [],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
-      ]
     },
     "결": {
       "groups": [
@@ -971,13 +957,14 @@
     },
     "광해": {
       "groups": [],
-      "backupGroups": [],
+      "backupGroups": [
+        "surf_01"
+      ],
       "trueConflictGroups": [
         "surf_01"
       ],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "문화",
         "영화"
       ]
@@ -1001,7 +988,6 @@
         "surf_07"
       ],
       "tags": [
-        "다의어",
         "문화",
         "영화"
       ]
@@ -1158,8 +1144,7 @@
         "다의어",
         "브랜드",
         "영화",
-        "유통",
-        "지역"
+        "유통"
       ]
     },
     "기념": {
@@ -1204,15 +1189,14 @@
     },
     "기생충": {
       "groups": [],
-      "backupGroups": [],
+      "backupGroups": [
+        "surf_01"
+      ],
       "trueConflictGroups": [
         "surf_01"
       ],
-      "decoyGroups": [
-        "surf_01"
-      ],
+      "decoyGroups": [],
       "tags": [
-        "다의어",
         "문화",
         "영화"
       ]
@@ -1579,7 +1563,6 @@
       ],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "드라마",
         "문화"
       ]
@@ -1693,9 +1676,7 @@
       ]
     },
     "대구": {
-      "groups": [
-        "moss_04"
-      ],
+      "groups": [],
       "backupGroups": [
         "moss_02",
         "moss_08"
@@ -1703,7 +1684,8 @@
       "trueConflictGroups": [
         "moss_01",
         "moss_02",
-        "moss_03"
+        "moss_03",
+        "moss_04"
       ],
       "decoyGroups": [],
       "tags": [
@@ -1773,7 +1755,6 @@
         "void_12"
       ],
       "tags": [
-        "다의어",
         "드라마",
         "문화"
       ]
@@ -1788,7 +1769,6 @@
       ],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "문화",
         "영화"
       ]
@@ -1850,8 +1830,7 @@
         "다의어",
         "브랜드",
         "영화",
-        "유통",
-        "지역"
+        "유통"
       ]
     },
     "동태": {
@@ -2007,8 +1986,7 @@
         "다의어",
         "브랜드",
         "영화",
-        "유통",
-        "지역"
+        "유통"
       ]
     },
     "마차": {
@@ -2122,16 +2100,13 @@
       "tags": []
     },
     "명량": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_01"
       ],
-      "trueConflictGroups": [
-        "surf_01"
-      ],
+      "backupGroups": [],
+      "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "문화",
         "영화"
       ]
@@ -2210,16 +2185,13 @@
       ]
     },
     "무빙": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_07"
       ],
-      "trueConflictGroups": [
-        "surf_07"
-      ],
+      "backupGroups": [],
+      "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "드라마",
         "문화"
       ]
@@ -2328,16 +2300,13 @@
       ]
     },
     "미생": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_07"
       ],
-      "trueConflictGroups": [
-        "surf_07"
-      ],
+      "backupGroups": [],
+      "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "드라마",
         "문화"
       ]
@@ -2652,16 +2621,13 @@
       ]
     },
     "베테랑": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_01"
       ],
-      "trueConflictGroups": [
-        "surf_01"
-      ],
+      "backupGroups": [],
+      "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "문화",
         "영화"
       ]
@@ -2806,7 +2772,8 @@
         "moss_02",
         "moss_04",
         "moss_08",
-        "moss_11"
+        "moss_11",
+        "surf_01"
       ],
       "tags": [
         "기차역",
@@ -3556,19 +3523,6 @@
         "유통"
       ]
     },
-    "슬기": {
-      "groups": [],
-      "backupGroups": [],
-      "trueConflictGroups": [
-        "surf_07"
-      ],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
-      ]
-    },
     "승무": {
       "groups": [],
       "backupGroups": [],
@@ -3616,7 +3570,6 @@
       "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "드라마",
         "문화"
       ]
@@ -3635,19 +3588,13 @@
       ]
     },
     "시장": {
-      "groups": [
-        "surf_01"
-      ],
+      "groups": [],
       "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [
         "surf_12"
       ],
-      "tags": [
-        "다의어",
-        "문화",
-        "영화"
-      ]
+      "tags": []
     },
     "식사": {
       "groups": [],
@@ -3689,7 +3636,9 @@
         "moss_04"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_01"
+      ],
       "decoyGroups": [
         "moss_09",
         "surf_01",
@@ -3697,10 +3646,10 @@
       ],
       "tags": [
         "다의어",
+        "문화",
         "브랜드",
         "영화",
-        "유통",
-        "지역"
+        "유통"
       ]
     },
     "신한": {
@@ -3838,16 +3787,13 @@
       ]
     },
     "암살": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_01"
       ],
-      "trueConflictGroups": [
-        "surf_01"
-      ],
+      "backupGroups": [],
+      "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "문화",
         "영화"
       ]
@@ -4500,21 +4446,6 @@
         "장소"
       ]
     },
-    "응답하라": {
-      "groups": [],
-      "backupGroups": [
-        "surf_07"
-      ],
-      "trueConflictGroups": [
-        "surf_07"
-      ],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
-      ]
-    },
     "의": {
       "groups": [],
       "backupGroups": [
@@ -4986,19 +4917,6 @@
         "생활"
       ]
     },
-    "직업": {
-      "groups": [
-        "surf_01"
-      ],
-      "backupGroups": [],
-      "trueConflictGroups": [],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "문화",
-        "영화"
-      ]
-    },
     "진": {
       "groups": [],
       "backupGroups": [],
@@ -5323,6 +5241,20 @@
         "한식"
       ]
     },
+    "추노": {
+      "groups": [],
+      "backupGroups": [
+        "surf_07"
+      ],
+      "trueConflictGroups": [
+        "surf_07"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "드라마",
+        "문화"
+      ]
+    },
     "치마": {
       "groups": [
         "void_08"
@@ -5403,13 +5335,14 @@
     },
     "킹덤": {
       "groups": [],
-      "backupGroups": [],
+      "backupGroups": [
+        "surf_07"
+      ],
       "trueConflictGroups": [
         "surf_07"
       ],
       "decoyGroups": [],
       "tags": [
-        "다의어",
         "드라마",
         "문화"
       ]
@@ -5427,19 +5360,6 @@
         "음식"
       ]
     },
-    "태양": {
-      "groups": [
-        "surf_07"
-      ],
-      "backupGroups": [],
-      "trueConflictGroups": [],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
-      ]
-    },
     "태평소": {
       "groups": [],
       "backupGroups": [
@@ -5451,19 +5371,6 @@
         "놀이",
         "음악",
         "전통"
-      ]
-    },
-    "택시": {
-      "groups": [
-        "surf_01"
-      ],
-      "backupGroups": [],
-      "trueConflictGroups": [],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "문화",
-        "영화"
       ]
     },
     "토마토": {
@@ -5536,6 +5443,20 @@
         "교통",
         "색깔",
         "서울"
+      ]
+    },
+    "파묘": {
+      "groups": [],
+      "backupGroups": [
+        "surf_01"
+      ],
+      "trueConflictGroups": [
+        "surf_01"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "문화",
+        "영화"
       ]
     },
     "판": {
@@ -5743,8 +5664,7 @@
         "다의어",
         "브랜드",
         "영화",
-        "유통",
-        "지역"
+        "유통"
       ]
     },
     "핫도그": {
@@ -5788,8 +5708,7 @@
         "다의어",
         "브랜드",
         "영화",
-        "유통",
-        "지역"
+        "유통"
       ]
     },
     "호떡": {
@@ -5865,6 +5784,20 @@
         "기기",
         "동작",
         "생활"
+      ]
+    },
+    "환혼": {
+      "groups": [],
+      "backupGroups": [
+        "surf_07"
+      ],
+      "trueConflictGroups": [
+        "surf_07"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "드라마",
+        "문화"
       ]
     },
     "황금": {

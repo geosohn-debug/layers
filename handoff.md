@@ -3,6 +3,11 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **납득감 원칙 적용 (`spec.md`, `.agents/rules/project-rules.md`, `groups-pool.json`):**
+  - `moss_04`(백화점): 지역 한정 `대구` → **`갤러리아`** 교체
+  - `surf_01`(천만 영화): 일부 차용(`직업`, `시장`, `택시`) → 단일 명사 제목 전체(**`괴물`, `명량`, `베테랑`, `암살`**)로 교체 + `신세계` 충돌 차단
+  - `surf_07`(유명 드라마): 일부 차용(`겨울`, `태양`) → 단일 명사 제목 전체(**`도깨비`, `시그널`, `미생`, `무빙`**)로 교체
+  - 전체 파이프라인(`build-word-labels.mjs` → `generate-puzzles.mjs` → `sync-puzzles.mjs`) 재실행 및 `육개장`, `갤러리아`, `화면` 힌트 보강
 - **클리어/종료 후 별점·한줄평 설문란 추가 (`#survey-box`):**
   - 별점(1~5점), 빠른 태그 6종(`재밌었어요`, `적당한 난이도`, `너무 어려워요`, `억지·납득 어려움`, `중복 정답 느낌`, `미니게임 굿`), 한줄평 입력란 추가 (`index.html`, `style.css`, `app.js`)
   - 서버 없이 `localStorage`(`kr_layers_survey_v1`) 자동 저장 + **`피드백 저장 및 복사`** 버튼으로 클립보드 공유
