@@ -17,7 +17,8 @@ const args = Object.fromEntries(
   })
 );
 const TARGET_COUNT = Number(args.count || 10);
-const MAX_GROUP_REUSE = Number(args.maxReuse || 3);
+const MAX_GROUP_REUSE = Number(args.maxReuse || 2);
+const MAX_GROUP_OVERLAP = args.maxOverlap !== undefined ? Number(args.maxOverlap) : 1;
 const ALLOW_BACKUP_SWAP = args.noSwap ? false : true;
 const MIN_DECOY_SCORE = Number(args.minScore || 6);
 
@@ -73,6 +74,17 @@ function hasHardJamo(word) {
   });
 }
 
+function isTwoCharAllJongO(word) {
+  if (!isHangulWord(word) || word.length !== 2) return false;
+  return [...word].every((ch) => decomposeChar(ch)?.jong === 21); // ㅇ 받침 인덱스 21
+}
+
+function isThreeCharSameEnds(word) {
+  if (!isHangulWord(word) || word.length !== 3) return false;
+  const chars = Array.from(word);
+  return chars[0] === chars[2];
+}
+
 // 규칙 기반 유일성 검증 레지스트리
 const RULE_VALIDATORS = {
   void_07: {
@@ -82,6 +94,14 @@ const RULE_VALIDATORS = {
   void_08: {
     label: "받침이 전혀 없는 두 글자 말",
     check: isTwoCharNoBatchim
+  },
+  void_11: {
+    label: "모든 글자의 받침이 'ㅇ'인 두 글자 말",
+    check: isTwoCharAllJongO
+  },
+  void_12: {
+    label: "첫 글자와 끝 글자가 같은 세 글자 말",
+    check: isThreeCharSameEnds
   }
 };
 
@@ -458,7 +478,7 @@ function main() {
       `기준(score≥${MIN_DECOY_SCORE}) 통과 ${candidates.length}개`
   );
 
-  // 그룹 재사용 횟수 제한으로 다양성 있게 상위 N세트 선택
+  // 그룹 재사용 횟수 제한 + 퍼즐 간 겹치는 그룹 수(MAX_GROUP_OVERLAP) 제한으로 다양성 확보
   const selected = [];
   const usageCount = new Map();
 
@@ -466,6 +486,14 @@ function main() {
     if (selected.length >= TARGET_COUNT) break;
     const canUse = c.groups.every((g) => (usageCount.get(g.groupId) || 0) < MAX_GROUP_REUSE);
     if (!canUse) continue;
+
+    // 이미 선택된 어떤 퍼즐과도 MAX_GROUP_OVERLAP 초과로 그룹이 겹치지 않도록 제한
+    const cIds = new Set(c.groups.map((g) => g.groupId));
+    const tooSimilar = selected.some((s) => {
+      const overlap = s.groups.filter((g) => cIds.has(g.groupId)).length;
+      return overlap > MAX_GROUP_OVERLAP;
+    });
+    if (tooSimilar) continue;
 
     for (const g of c.groups) {
       usageCount.set(g.groupId, (usageCount.get(g.groupId) || 0) + 1);
@@ -492,6 +520,7 @@ function main() {
     config: {
       targetCount: TARGET_COUNT,
       maxGroupReuse: MAX_GROUP_REUSE,
+      maxGroupOverlap: MAX_GROUP_OVERLAP,
       allowBackupSwap: ALLOW_BACKUP_SWAP,
       minDecoyScore: MIN_DECOY_SCORE
     },

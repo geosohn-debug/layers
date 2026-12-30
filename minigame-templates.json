@@ -23,7 +23,13 @@
     "김치": "채소를 소금에 절여 양념에 버무려 발효시킨 반찬",
     "파인애플": "껍질이 거칠고 단맛과 신맛이 강한 열대 과일",
     "회사": "일정한 목적 아래 여러 사람이 모여 일하는 사업체",
-    "싸움": "의견이나 힘이 충돌해 서로 맞서 겨루는 일"
+    "싸움": "의견이나 힘이 충돌해 서로 맞서 겨루는 일",
+    "시그널": "어떤 상태나 변화를 알리는 신호",
+    "도깨비": "방망이를 들고 장난을 치는 전래 동화 속 존재",
+    "라떼": "에스프레소에 따뜻한 우유를 섞어 만든 커피",
+    "광안리": "부산 수영구에 있는 유명한 바닷가 명소",
+    "씨유": "대한민국에서 널리 운영되는 편의점 이름",
+    "회계": "돈과 재산의 출입을 계산하고 기록하는 일"
   },
   "chosungHints": {
     "신세계": "완전히 새롭고 낯선 세상이나 경지",
@@ -36,7 +42,13 @@
     "배추": "잎이 겹겹이 모여 자라는 대표적인 잎채소",
     "시그널": "어떤 상태나 변화를 알리는 신호",
     "사자": "갈기가 멋지고 무리를 지어 사는 큰 고양이과 맹수",
-    "대전": "충청권의 중심이 되는 광역시"
+    "대전": "충청권의 중심이 되는 광역시",
+    "롯데": "유통·식품·호텔 등으로 잘 알려진 국내 대기업",
+    "미니스톱": "아이스크림과 즉석 먹거리로 알려진 편의점",
+    "부대": "군인들이 일정 규모로 모여 조직된 집단",
+    "대천": "충남 보령에 있는 유명한 서해 해수욕장 지역",
+    "네이버": "검색과 뉴스·지도로 잘 알려진 국내 포털 서비스",
+    "덕수궁": "서울 시청 인근에 자리한 조선 시대 궁궐"
   },
   "crosswords": {
     "도깨비": {
@@ -421,6 +433,241 @@
           "isUnlockTarget": false
         }
       ]
+    },
+    "신세계": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "신세계",
+          "hint": "완전히 새롭고 낯선 세상이나 경지",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "배신감",
+          "hint": "믿었던 사람에게 속아 상처받는 마음",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "전세금",
+          "hint": "집을 전세로 빌리며 맡기는 보증금",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "기계음",
+          "hint": "기계가 돌아가며 내는 소리",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "이마트": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "이마트",
+          "hint": "국내에서 널리 알려진 대형 마트 이름",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "종이컵",
+          "hint": "종이로 만들어 한 번 쓰고 버리는 컵",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "토마토",
+          "hint": "빨갛게 익는 둥근 열매 채소",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "노트북",
+          "hint": "들고 다닐 수 있는 휴대용 컴퓨터",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "해운대": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "해운대",
+          "hint": "부산에 있는 유명한 바닷가 명소",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "동해안",
+          "hint": "동해와 맞닿아 있는 해안 지역",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "행운아",
+          "hint": "좋은 일이 자꾸 생기는 복 많은 사람",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "기대감",
+          "hint": "좋은 일이 있을 것 같아 부푸는 마음",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "카카오": {
+      "rows": 4,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "카카오",
+          "hint": "초콜릿의 원료가 되는 열대 열매 이름",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "조카딸",
+          "hint": "형제나 자매의 딸을 이르는 말",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "마카롱",
+          "hint": "동그란 머랭 사이에 크림을 넣은 디저트",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 1,
+          "col": 2,
+          "answer": "오렌지",
+          "hint": "주황빛 껍질에 상큼한 즙이 풍부한 과일",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "경복궁": {
+      "rows": 4,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "경복궁",
+          "hint": "조선 시대에 세워진 서울의 대표적인 법궁",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "풍경화",
+          "hint": "자연의 모습을 그린 그림",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "행복감",
+          "hint": "마음이 기쁘고 만족스러운 느낌",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 1,
+          "col": 2,
+          "answer": "궁금증",
+          "hint": "알고 싶어서 자꾸 마음이 쓰이는 느낌",
+          "isUnlockTarget": false
+        }
+      ]
     }
   },
   "commonCharClues": {
@@ -442,7 +689,14 @@
     "김": ["□밥", "소□", "□장", "□가루", "물□"],
     "치": ["□즈", "참□", "가□", "위□", "□과"],
     "건": ["물□", "조□", "□강", "□물", "□설"],
-    "산": ["등□", "우□", "계□", "□책", "□소"]
+    "산": ["등□", "우□", "계□", "□책", "□소"],
+    "현": ["□실", "□장", "발□", "표□", "□상"],
+    "참": ["□치", "□여", "□석", "□고", "□외"],
+    "깨": ["□끗", "□소금", "□닫다", "들□", "□뜨리다"],
+    "모": ["□자", "□습", "□형", "이□", "규□"],
+    "카": ["□메라", "□페", "□드", "조□", "피□소"],
+    "미": ["□소", "□래", "□술", "의□", "취□"],
+    "용": ["사□", "내□", "허□", "이□", "□기"]
   },
   "wordSearchHints": {
     "너구리": "얼굴에 검은 무늬가 있는 야행성 포유류 동물",
@@ -459,6 +713,12 @@
     "열기구": "뜨거운 공기의 부력으로 하늘을 나는 기구",
     "신세계": "완전히 새롭고 낯선 세상이나 경지",
     "도깨비": "방망이를 들고 장난을 치는 전래 동화 속 존재",
-    "서울": "대한민국의 수도"
+    "서울": "대한민국의 수도",
+    "카푸치노": "우유 거품을 풍성하게 올린 커피 메뉴",
+    "김치": "채소를 소금에 절여 양념에 버무려 발효시킨 반찬",
+    "경포대": "강원도 강릉에 있는 유명한 동해 바닷가 명소",
+    "카카오": "초콜릿의 원료가 되는 열대 열매 이름",
+    "미니스톱": "아이스크림과 즉석 먹거리로 알려진 편의점",
+    "창덕궁": "유네스코 세계유산으로 지정된 서울의 조선 궁궐"
   }
 }
