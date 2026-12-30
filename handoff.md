@@ -3,6 +3,9 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **클리어/종료 후 별점·한줄평 설문란 추가 (`#survey-box`):**
+  - 별점(1~5점), 빠른 태그 6종(`재밌었어요`, `적당한 난이도`, `너무 어려워요`, `억지·납득 어려움`, `중복 정답 느낌`, `미니게임 굿`), 한줄평 입력란 추가 (`index.html`, `style.css`, `app.js`)
+  - 서버 없이 `localStorage`(`kr_layers_survey_v1`) 자동 저장 + **`피드백 저장 및 복사`** 버튼으로 클립보드 공유
 - **단어 단위 다중 분류 역인덱스(`word-labels.json`) 도입 — 이중 라벨링 구조 완성:**
   - `build-word-labels.mjs` 추가: `groups-pool.json` 전체(403개 단어, 2개 이상 그룹 연관 40개 단어)를 스캔해 단어별 `groups`, `backupGroups`, `trueConflictGroups`, `decoyGroups`, `tags` 역인덱스 생성 (수동 `extraTags` 보존)
   - `generate-puzzles.mjs`가 `word-labels.json`의 `trueConflictGroups`도 함께 참조해 중복 정답 하드 리젝트

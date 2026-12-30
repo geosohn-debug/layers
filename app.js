@@ -265,6 +265,7 @@
   const STORAGE_KEY_DAILY_PREFIX = "kr_layers_daily_v4_";
   const STORAGE_KEY_SELECTED_PUZZLE = window.PUZZLE_SELECTED_KEY || "kr_layers_selected_puzzle";
   const STORAGE_KEY_ONBOARDING = "kr_layers_onboarding_seen_v1";
+  const STORAGE_KEY_SURVEY = "kr_layers_survey_v1";
   const MINIGAME_ORDER = ["jamoMix", "chosung", "crossword", "commonChar", "wordSearch"];
   const MINIGAME_LABELS = {
     jamoMix: "① 자모 섞기",
@@ -1889,6 +1890,7 @@
     renderHeaderStats();
     renderPuzzleSwitcher();
     renderFinalBoard();
+    renderSurveyForCurrentPuzzle();
   }
 
   function bindPuzzleSwitcher() {
@@ -2026,6 +2028,113 @@
     if (!seen) open();
   }
 
+  let surveyState = { rating: 0, tags: [] };
+
+  function loadSurveyMap() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_SURVEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function renderSurveyForCurrentPuzzle() {
+    const starsWrap = $("survey-stars");
+    const tagsWrap = $("survey-tags");
+    const commentEl = $("survey-comment");
+    if (!starsWrap || !tagsWrap || !commentEl) return;
+
+    const map = loadSurveyMap();
+    const saved = map[DATA.id || DATA.date] || { rating: 0, tags: [], comment: "" };
+    surveyState = {
+      rating: Number(saved.rating) || 0,
+      tags: Array.isArray(saved.tags) ? saved.tags.slice() : []
+    };
+
+    Array.from(starsWrap.querySelectorAll(".star-btn")).forEach((btn) => {
+      const val = Number(btn.getAttribute("data-star"));
+      btn.classList.toggle("is-active", val <= surveyState.rating);
+    });
+    Array.from(tagsWrap.querySelectorAll(".survey-tag")).forEach((btn) => {
+      const tag = btn.getAttribute("data-tag");
+      btn.classList.toggle("is-active", surveyState.tags.includes(tag));
+    });
+    commentEl.value = saved.comment || "";
+    setFeedback("survey-feedback", "", "");
+  }
+
+  async function saveAndCopySurvey() {
+    const comment = HangulUtil.normalize($("survey-comment") ? $("survey-comment").value : "");
+    if (surveyState.rating === 0 && surveyState.tags.length === 0 && !comment) {
+      setFeedback("survey-feedback", "별점이나 태그, 한줄평 중 하나 이상을 입력해 주세요.", "warning");
+      return;
+    }
+
+    const key = DATA.id || DATA.date;
+    const map = loadSurveyMap();
+    map[key] = {
+      rating: surveyState.rating,
+      tags: surveyState.tags.slice(),
+      comment,
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY_SURVEY, JSON.stringify(map));
+    } catch (_) {
+      // ignore
+    }
+
+    const starsText = surveyState.rating > 0
+      ? "★".repeat(surveyState.rating) + "☆".repeat(5 - surveyState.rating) + ` (${surveyState.rating}/5)`
+      : "미선택";
+    const lines = [
+      `[Layers 한국어판 피드백]`,
+      `퍼즐: ${key}`,
+      `별점: ${starsText}`,
+      `태그: ${surveyState.tags.length > 0 ? surveyState.tags.join(", ") : "없음"}`,
+      `의견: ${comment || "없음"}`
+    ];
+    const text = lines.join("\n");
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      }
+      setFeedback("survey-feedback", "저장 및 복사 완료! 카톡/메시지에 붙여넣어 전달해 주세요.", "success");
+    } catch (_) {
+      setFeedback("survey-feedback", "이 기기에 저장되었습니다. (자동 복사는 브라우저 권한으로 차단됨)", "success");
+    }
+  }
+
+  function bindSurveyControls() {
+    const starsWrap = $("survey-stars");
+    const tagsWrap = $("survey-tags");
+    const copyBtn = $("survey-copy-btn");
+    if (!starsWrap || !tagsWrap || !copyBtn) return;
+
+    Array.from(starsWrap.querySelectorAll(".star-btn")).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        surveyState.rating = Number(btn.getAttribute("data-star"));
+        Array.from(starsWrap.querySelectorAll(".star-btn")).forEach((b) => {
+          b.classList.toggle("is-active", Number(b.getAttribute("data-star")) <= surveyState.rating);
+        });
+      });
+    });
+
+    Array.from(tagsWrap.querySelectorAll(".survey-tag")).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.getAttribute("data-tag");
+        const idx = surveyState.tags.indexOf(tag);
+        if (idx === -1) surveyState.tags.push(tag);
+        else surveyState.tags.splice(idx, 1);
+        btn.classList.toggle("is-active", idx === -1);
+      });
+    });
+
+    copyBtn.addEventListener("click", saveAndCopySurvey);
+  }
+
   // =========================================================
   // 10. 초기화 및 이벤트 바인딩
   // =========================================================
@@ -2128,9 +2237,11 @@
     $("dev-unlock-all-btn").addEventListener("click", devUnlockAll);
 
     // 초기 렌더링
+    bindSurveyControls();
     renderHeaderStats();
     renderPuzzleSwitcher();
     renderFinalBoard();
+    renderSurveyForCurrentPuzzle();
     setupOnboarding();
   }
 
