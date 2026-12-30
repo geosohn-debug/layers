@@ -238,7 +238,7 @@
       "backupWords": ["베테랑", "명량", "암살", "도둑들"],
       "tags": ["영화", "문화", "다의어"],
       "decoyCandidates": ["신세계", "기생충"],
-      "trueConflictWords": ["부산", "명량", "베테랑", "암살", "도둑들", "광해", "기생충"],
+      "trueConflictWords": ["부산", "바람", "명량", "베테랑", "암살", "도둑들", "광해", "기생충"],
       "reviewStatus": "pending"
     },
     {
