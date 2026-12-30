@@ -162,6 +162,27 @@ function checkRuleUniqueness(groups) {
 }
 
 // -----------------------------
+// 진짜 중복 정답(trueConflictWords) 교차 검증
+// -----------------------------
+function checkTrueConflictWords(groups) {
+  const conflicts = [];
+  for (let i = 0; i < groups.length; i++) {
+    for (let j = 0; j < groups.length; j++) {
+      if (i === j) continue;
+      const gA = groups[i];
+      const gB = groups[j];
+      const forbidden = new Set(gB.trueConflictWords || []);
+      for (const w of gA.words) {
+        if (forbidden.has(w)) {
+          conflicts.push(`${w}(${gA.id} ∈ ${gB.id}의 중복정답)`);
+        }
+      }
+    }
+  }
+  return { ok: conflicts.length === 0, conflicts };
+}
+
+// -----------------------------
 // 미끼(Red Herring) 점수화
 // -----------------------------
 function scoreCombo(groups) {
@@ -312,6 +333,7 @@ function main() {
   const candidates = [];
   let rejectedDuplicate = 0;
   let rejectedRule = 0;
+  let rejectedConflict = 0;
   let rejectedMinigame = 0;
   let totalChecked = 0;
 
@@ -329,6 +351,12 @@ function main() {
           const ruleRes = checkRuleUniqueness(resolved);
           if (!ruleRes.ok) {
             rejectedRule++;
+            continue;
+          }
+
+          const conflictRes = checkTrueConflictWords(resolved);
+          if (!conflictRes.ok) {
+            rejectedConflict++;
             continue;
           }
 
@@ -370,7 +398,7 @@ function main() {
 
   console.log(
     `[조합 통계] 전체 ${totalChecked}조합 탐색 → ` +
-      `중복 탈락 ${rejectedDuplicate}, 규칙 충돌 탈락 ${rejectedRule}, 미니게임 매핑 실패 ${rejectedMinigame}, ` +
+      `중복 탈락 ${rejectedDuplicate}, 규칙 충돌 탈락 ${rejectedRule}, 중복정답 탈락 ${rejectedConflict}, 미니게임 매핑 실패 ${rejectedMinigame}, ` +
       `기준(score≥${MIN_DECOY_SCORE}) 통과 ${candidates.length}개`
   );
 
@@ -415,6 +443,7 @@ function main() {
       totalChecked,
       rejectedDuplicate,
       rejectedRule,
+      rejectedConflict,
       rejectedMinigame,
       qualifiedCandidates: candidates.length,
       selectedCount: selected.length

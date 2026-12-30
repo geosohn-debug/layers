@@ -1,8 +1,14 @@
-# Handoff 메모장 (V7)
+# Handoff 메모장 (V8)
 
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **단어 라벨링 강화 및 중복 정답 원천 차단 (`trueConflictWords`):**
+  - `surf_07`(한국 드라마 핵심어)의 `오징어`를 **`시그널`**로 교체해 `amber_02`(라면 키워드, 오징어짬뽕)와의 중복 정답 제거
+  - `groups-pool.json`의 주요 그룹에 **`trueConflictWords`** 필드를 추가해 진짜 정답으로도 성립하는 타 그룹 단어(예: `오징어`, `부산`, `대구`, `제주`, `청주`, `인천`, `물수건`, `눈꽃`, `눈병`, `밤안개`, `밤바다` 등)를 명시
+  - `generate-puzzles.mjs`에 `checkTrueConflictWords()` 하드 리젝트 검증 추가 → 전체 4,096조합 중 **중복정답 위험 343조합 자동 탈락**
+  - `gen_001`~`gen_010` 재생성 및 `puzzle-archive.js` 동기화 완료
+- **⑤ 단어 찾기 직선 5×5 개편:** 중간에 꺾이지 않고 가로·세로·대각선 8방향 중 한 줄로만 배치·검증
 1. **공통 글자 추리 제시어 5개 → 3개 축소** (`sync-puzzles.mjs`, `data.js`, `puzzle-archive.js`)
 2. **미니 가로세로 자동 해금:** 세로 단어를 모두 맞혀 가로(해금 단어) 칸이 전부 채워지면 추가 입력 없이 즉시 해금되도록 개선 (`app.js`)
 3. **정답 후 Enter로 모달 닫기:** 미니게임이 해금된 상태에서 `Enter` 키를 누르면(IME 조합 중 제외) 즉시 보드로 복귀하도록 개선, 버튼에 `(Enter)` 안내 추가 (`app.js`, `index.html`)

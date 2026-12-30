@@ -4,511 +4,6 @@ window.PUZZLE_ARCHIVE = [
   {
     "id": "gen_001",
     "date": "2026-12-30",
-    "score": 33,
-    "sharedTags": [
-      "브랜드",
-      "지역",
-      "다의어",
-      "음식"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "참깨",
-        "rounds": [
-          {
-            "answer": "참깨"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "신세계",
-        "rounds": [
-          {
-            "answer": "신세계",
-            "chosung": "ㅅㅅㄱ",
-            "hint": "완전히 새롭고 낯선 세상이나 경지"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 4,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "도깨비",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "도깨비",
-            "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "도시락",
-            "hint": "싸 들고 다니며 밖에서 먹는 밥",
-            "isUnlockTarget": false
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 1,
-            "col": 1,
-            "answer": "깨소금",
-            "hint": "볶은 깨에 소금을 섞어 빻은 양념",
-            "isUnlockTarget": false
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "준비물",
-            "hint": "행사나 수업에 미리 챙겨야 하는 물건",
-            "isUnlockTarget": false
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "하늘",
-        "rounds": [
-          {
-            "words": [
-              "□늘",
-              "□루",
-              "□마"
-            ],
-            "common": "하",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "하□",
-              "오□",
-              "바□"
-            ],
-            "common": "늘",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "너구리"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_02",
-          "difficulty": 1,
-          "theme": "대표 라면 이름의 키워드",
-          "color": "yellow",
-          "words": [
-            "너구리",
-            "참깨",
-            "안성",
-            "육개장"
-          ]
-        },
-        {
-          "groupId": "moss_04",
-          "difficulty": 2,
-          "theme": "국내 주요 백화점 이름",
-          "color": "green",
-          "words": [
-            "신세계",
-            "롯데",
-            "현대",
-            "대구"
-          ]
-        },
-        {
-          "groupId": "surf_07",
-          "difficulty": 3,
-          "theme": "유명 한국 드라마 제목의 핵심어",
-          "color": "blue",
-          "words": [
-            "도깨비",
-            "오징어",
-            "겨울",
-            "태양"
-          ]
-        },
-        {
-          "groupId": "void_04",
-          "difficulty": 4,
-          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
-          "color": "purple",
-          "words": [
-            "하늘",
-            "송이",
-            "바람",
-            "양갱"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_002",
-    "date": "2026-12-31",
-    "score": 31,
-    "sharedTags": [
-      "브랜드",
-      "지역",
-      "다의어"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "참깨",
-        "rounds": [
-          {
-            "answer": "참깨"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "신세계",
-        "rounds": [
-          {
-            "answer": "신세계",
-            "chosung": "ㅅㅅㄱ",
-            "hint": "완전히 새롭고 낯선 세상이나 경지"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 4,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "도깨비",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "도깨비",
-            "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "도시락",
-            "hint": "싸 들고 다니며 밖에서 먹는 밥",
-            "isUnlockTarget": false
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 1,
-            "col": 1,
-            "answer": "깨소금",
-            "hint": "볶은 깨에 소금을 섞어 빻은 양념",
-            "isUnlockTarget": false
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "준비물",
-            "hint": "행사나 수업에 미리 챙겨야 하는 물건",
-            "isUnlockTarget": false
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "사람",
-        "rounds": [
-          {
-            "words": [
-              "의□",
-              "교□",
-              "□진"
-            ],
-            "common": "사",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "사□",
-              "바□",
-              "보□"
-            ],
-            "common": "람",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "너구리"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_02",
-          "difficulty": 1,
-          "theme": "대표 라면 이름의 키워드",
-          "color": "yellow",
-          "words": [
-            "너구리",
-            "참깨",
-            "안성",
-            "육개장"
-          ]
-        },
-        {
-          "groupId": "moss_04",
-          "difficulty": 2,
-          "theme": "국내 주요 백화점 이름",
-          "color": "green",
-          "words": [
-            "신세계",
-            "롯데",
-            "현대",
-            "대구"
-          ]
-        },
-        {
-          "groupId": "surf_07",
-          "difficulty": 3,
-          "theme": "유명 한국 드라마 제목의 핵심어",
-          "color": "blue",
-          "words": [
-            "도깨비",
-            "오징어",
-            "겨울",
-            "태양"
-          ]
-        },
-        {
-          "groupId": "void_03",
-          "difficulty": 4,
-          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
-          "color": "purple",
-          "words": [
-            "사람",
-            "싸움",
-            "웃음",
-            "물"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_003",
-    "date": "2027-01-01",
-    "score": 30,
-    "sharedTags": [
-      "브랜드",
-      "다의어",
-      "음식"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "참깨",
-        "rounds": [
-          {
-            "answer": "참깨"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "국민",
-        "rounds": [
-          {
-            "answer": "국민",
-            "chosung": "ㄱㅁ",
-            "hint": "나라를 이루는 사람들"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 4,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "도깨비",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "도깨비",
-            "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "도시락",
-            "hint": "싸 들고 다니며 밖에서 먹는 밥",
-            "isUnlockTarget": false
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 1,
-            "col": 1,
-            "answer": "깨소금",
-            "hint": "볶은 깨에 소금을 섞어 빻은 양념",
-            "isUnlockTarget": false
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "준비물",
-            "hint": "행사나 수업에 미리 챙겨야 하는 물건",
-            "isUnlockTarget": false
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "하늘",
-        "rounds": [
-          {
-            "words": [
-              "□늘",
-              "□루",
-              "□마"
-            ],
-            "common": "하",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "하□",
-              "오□",
-              "바□"
-            ],
-            "common": "늘",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "너구리"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_02",
-          "difficulty": 1,
-          "theme": "대표 라면 이름의 키워드",
-          "color": "yellow",
-          "words": [
-            "너구리",
-            "참깨",
-            "안성",
-            "육개장"
-          ]
-        },
-        {
-          "groupId": "moss_02",
-          "difficulty": 2,
-          "theme": "은행 이름에 들어가는 말",
-          "color": "green",
-          "words": [
-            "국민",
-            "기업",
-            "우리",
-            "하나"
-          ]
-        },
-        {
-          "groupId": "surf_07",
-          "difficulty": 3,
-          "theme": "유명 한국 드라마 제목의 핵심어",
-          "color": "blue",
-          "words": [
-            "도깨비",
-            "오징어",
-            "겨울",
-            "태양"
-          ]
-        },
-        {
-          "groupId": "void_04",
-          "difficulty": 4,
-          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
-          "color": "purple",
-          "words": [
-            "하늘",
-            "송이",
-            "바람",
-            "양갱"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_004",
-    "date": "2027-01-02",
     "score": 25,
     "sharedTags": [
       "다의어",
@@ -665,32 +160,36 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_005",
-    "date": "2027-01-03",
-    "score": 14,
+    "id": "gen_002",
+    "date": "2026-12-31",
+    "score": 25,
     "sharedTags": [
-      "다의어"
+      "브랜드",
+      "지역",
+      "다의어",
+      "음식",
+      "영화"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "괴물",
+        "unlockWord": "참깨",
         "rounds": [
           {
-            "answer": "괴물"
+            "answer": "참깨"
           }
         ]
       },
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "서울",
+        "unlockWord": "신세계",
         "rounds": [
           {
-            "answer": "서울",
-            "chosung": "ㅅㅇ",
-            "hint": "대한민국의 수도"
+            "answer": "신세계",
+            "chosung": "ㅅㅅㄱ",
+            "hint": "완전히 새롭고 낯선 세상이나 경지"
           }
         ]
       },
@@ -737,24 +236,24 @@ window.PUZZLE_ARCHIVE = [
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "사람",
+        "unlockWord": "하늘",
         "rounds": [
           {
             "words": [
-              "의□",
-              "교□",
-              "□진"
+              "□늘",
+              "□루",
+              "□마"
             ],
-            "common": "사",
+            "common": "하",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "사□",
-              "바□",
-              "보□"
+              "하□",
+              "오□",
+              "바□"
             ],
-            "common": "람",
+            "common": "늘",
             "hint": "2번째 글자"
           }
         ]
@@ -763,34 +262,34 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "국민"
+        "unlockWord": "너구리"
       }
     },
     "finalBoard": {
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_01",
+          "groupId": "amber_02",
           "difficulty": 1,
-          "theme": "김치 이름에 들어가는 말",
+          "theme": "대표 라면 이름의 키워드",
           "color": "yellow",
           "words": [
-            "배추",
-            "총각",
-            "부추",
-            "갓"
+            "너구리",
+            "참깨",
+            "안성",
+            "육개장"
           ]
         },
         {
-          "groupId": "moss_01",
+          "groupId": "moss_04",
           "difficulty": 2,
-          "theme": "대학교 이름에 들어가는 말",
+          "theme": "국내 주요 백화점 이름",
           "color": "green",
           "words": [
-            "서울",
-            "부산",
-            "국민",
-            "중앙"
+            "신세계",
+            "롯데",
+            "현대",
+            "대구"
           ]
         },
         {
@@ -806,47 +305,49 @@ window.PUZZLE_ARCHIVE = [
           ]
         },
         {
-          "groupId": "void_03",
+          "groupId": "void_04",
           "difficulty": 4,
-          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
           "color": "purple",
           "words": [
-            "사람",
-            "싸움",
-            "웃음",
-            "물"
+            "하늘",
+            "송이",
+            "바람",
+            "양갱"
           ]
         }
       ]
     }
   },
   {
-    "id": "gen_006",
-    "date": "2027-01-04",
-    "score": 14,
+    "id": "gen_003",
+    "date": "2027-01-01",
+    "score": 25,
     "sharedTags": [
-      "다의어"
+      "다의어",
+      "음식",
+      "영화"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "괴물",
+        "unlockWord": "된장",
         "rounds": [
           {
-            "answer": "괴물"
+            "answer": "된장"
           }
         ]
       },
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "국민",
+        "unlockWord": "신세계",
         "rounds": [
           {
-            "answer": "국민",
-            "chosung": "ㄱㅁ",
-            "hint": "나라를 이루는 사람들"
+            "answer": "신세계",
+            "chosung": "ㅅㅅㄱ",
+            "hint": "완전히 새롭고 낯선 세상이나 경지"
           }
         ]
       },
@@ -886,6 +387,173 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "졸업식",
             "hint": "학업을 마치고 학교를 떠나는 행사",
+            "isUnlockTarget": false
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "하늘",
+        "rounds": [
+          {
+            "words": [
+              "□늘",
+              "□루",
+              "□마"
+            ],
+            "common": "하",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "하□",
+              "오□",
+              "바□"
+            ],
+            "common": "늘",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "순두부"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_03",
+          "difficulty": 1,
+          "theme": "찌개 앞에 자주 붙는 말",
+          "color": "yellow",
+          "words": [
+            "김치",
+            "된장",
+            "부대",
+            "순두부"
+          ]
+        },
+        {
+          "groupId": "moss_04",
+          "difficulty": 2,
+          "theme": "국내 주요 백화점 이름",
+          "color": "green",
+          "words": [
+            "신세계",
+            "롯데",
+            "현대",
+            "대구"
+          ]
+        },
+        {
+          "groupId": "surf_01",
+          "difficulty": 3,
+          "theme": "천만 관객 한국 영화 제목의 일부",
+          "color": "blue",
+          "words": [
+            "직업",
+            "시장",
+            "괴물",
+            "택시"
+          ]
+        },
+        {
+          "groupId": "void_04",
+          "difficulty": 4,
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
+          "color": "purple",
+          "words": [
+            "하늘",
+            "송이",
+            "바람",
+            "양갱"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_004",
+    "date": "2027-01-02",
+    "score": 16,
+    "sharedTags": [
+      "브랜드",
+      "다의어"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "참깨",
+        "rounds": [
+          {
+            "answer": "참깨"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "국민",
+        "rounds": [
+          {
+            "answer": "국민",
+            "chosung": "ㄱㅁ",
+            "hint": "나라를 이루는 사람들"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 4,
+        "cols": 3,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "도깨비",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "도깨비",
+            "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "도시락",
+            "hint": "싸 들고 다니며 밖에서 먹는 밥",
+            "isUnlockTarget": false
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 1,
+            "col": 1,
+            "answer": "깨소금",
+            "hint": "볶은 깨에 소금을 섞어 빻은 양념",
+            "isUnlockTarget": false
+          },
+          {
+            "id": "down-3",
+            "direction": "down",
+            "number": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "준비물",
+            "hint": "행사나 수업에 미리 챙겨야 하는 물건",
             "isUnlockTarget": false
           }
         ]
@@ -919,7 +587,340 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "공무"
+        "unlockWord": "너구리"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_02",
+          "difficulty": 1,
+          "theme": "대표 라면 이름의 키워드",
+          "color": "yellow",
+          "words": [
+            "너구리",
+            "참깨",
+            "안성",
+            "육개장"
+          ]
+        },
+        {
+          "groupId": "moss_02",
+          "difficulty": 2,
+          "theme": "은행 이름에 들어가는 말",
+          "color": "green",
+          "words": [
+            "국민",
+            "기업",
+            "우리",
+            "하나"
+          ]
+        },
+        {
+          "groupId": "surf_07",
+          "difficulty": 3,
+          "theme": "유명 한국 드라마 제목의 핵심어",
+          "color": "blue",
+          "words": [
+            "도깨비",
+            "시그널",
+            "겨울",
+            "태양"
+          ]
+        },
+        {
+          "groupId": "void_05",
+          "difficulty": 4,
+          "theme": "뒤에 '원'을 붙이면 직업·직원이 되는 말",
+          "color": "purple",
+          "words": [
+            "회사",
+            "공무",
+            "은행",
+            "연구"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_005",
+    "date": "2027-01-03",
+    "score": 16,
+    "sharedTags": [
+      "동물",
+      "다의어"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "참깨",
+        "rounds": [
+          {
+            "answer": "참깨"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "호랑이",
+        "rounds": [
+          {
+            "answer": "호랑이",
+            "chosung": "ㅎㄹㅇ",
+            "hint": "줄무늬가 있는 사나운 큰 고양이과 동물"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 4,
+        "cols": 3,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "도깨비",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "도깨비",
+            "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "도시락",
+            "hint": "싸 들고 다니며 밖에서 먹는 밥",
+            "isUnlockTarget": false
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 1,
+            "col": 1,
+            "answer": "깨소금",
+            "hint": "볶은 깨에 소금을 섞어 빻은 양념",
+            "isUnlockTarget": false
+          },
+          {
+            "id": "down-3",
+            "direction": "down",
+            "number": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "준비물",
+            "hint": "행사나 수업에 미리 챙겨야 하는 물건",
+            "isUnlockTarget": false
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "사람",
+        "rounds": [
+          {
+            "words": [
+              "의□",
+              "교□",
+              "□진"
+            ],
+            "common": "사",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "사□",
+              "바□",
+              "보□"
+            ],
+            "common": "람",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "너구리"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_02",
+          "difficulty": 1,
+          "theme": "대표 라면 이름의 키워드",
+          "color": "yellow",
+          "words": [
+            "너구리",
+            "참깨",
+            "안성",
+            "육개장"
+          ]
+        },
+        {
+          "groupId": "moss_05",
+          "difficulty": 2,
+          "theme": "프로야구(KBO) 구단 상징 동물",
+          "color": "green",
+          "words": [
+            "호랑이",
+            "사자",
+            "곰",
+            "독수리"
+          ]
+        },
+        {
+          "groupId": "surf_07",
+          "difficulty": 3,
+          "theme": "유명 한국 드라마 제목의 핵심어",
+          "color": "blue",
+          "words": [
+            "도깨비",
+            "시그널",
+            "겨울",
+            "태양"
+          ]
+        },
+        {
+          "groupId": "void_03",
+          "difficulty": 4,
+          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
+          "color": "purple",
+          "words": [
+            "사람",
+            "싸움",
+            "웃음",
+            "물"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_006",
+    "date": "2027-01-04",
+    "score": 14,
+    "sharedTags": [
+      "다의어"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "배추",
+        "rounds": [
+          {
+            "answer": "배추"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "국민",
+        "rounds": [
+          {
+            "answer": "국민",
+            "chosung": "ㄱㅁ",
+            "hint": "나라를 이루는 사람들"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 4,
+        "cols": 3,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "도깨비",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "도깨비",
+            "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "도시락",
+            "hint": "싸 들고 다니며 밖에서 먹는 밥",
+            "isUnlockTarget": false
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 1,
+            "col": 1,
+            "answer": "깨소금",
+            "hint": "볶은 깨에 소금을 섞어 빻은 양념",
+            "isUnlockTarget": false
+          },
+          {
+            "id": "down-3",
+            "direction": "down",
+            "number": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "준비물",
+            "hint": "행사나 수업에 미리 챙겨야 하는 물건",
+            "isUnlockTarget": false
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "회사",
+        "rounds": [
+          {
+            "words": [
+              "사□",
+              "기□",
+              "□의"
+            ],
+            "common": "회",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "의□",
+              "교□",
+              "□진"
+            ],
+            "common": "사",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "시그널"
       }
     },
     "finalBoard": {
@@ -950,15 +951,15 @@ window.PUZZLE_ARCHIVE = [
           ]
         },
         {
-          "groupId": "surf_01",
+          "groupId": "surf_07",
           "difficulty": 3,
-          "theme": "천만 관객 한국 영화 제목의 일부",
+          "theme": "유명 한국 드라마 제목의 핵심어",
           "color": "blue",
           "words": [
-            "직업",
-            "시장",
-            "괴물",
-            "택시"
+            "도깨비",
+            "시그널",
+            "겨울",
+            "태양"
           ]
         },
         {
@@ -989,10 +990,10 @@ window.PUZZLE_ARCHIVE = [
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "된장",
+        "unlockWord": "배추",
         "rounds": [
           {
-            "answer": "된장"
+            "answer": "배추"
           }
         ]
       },
@@ -1077,22 +1078,22 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "순두부"
+        "unlockWord": "공무"
       }
     },
     "finalBoard": {
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_03",
+          "groupId": "amber_01",
           "difficulty": 1,
-          "theme": "찌개 앞에 자주 붙는 말",
+          "theme": "김치 이름에 들어가는 말",
           "color": "yellow",
           "words": [
-            "김치",
-            "된장",
-            "부대",
-            "순두부"
+            "배추",
+            "총각",
+            "부추",
+            "갓"
           ]
         },
         {

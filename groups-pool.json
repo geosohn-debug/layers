@@ -19,6 +19,7 @@
       "backupWords": ["열무", "파", "무", "오이"],
       "tags": ["음식", "채소", "한식", "다의어"],
       "decoyCandidates": ["파", "오이", "고추"],
+      "trueConflictWords": ["오징어", "열무", "파", "무", "오이", "고추", "김치", "부추", "갓"],
       "reviewStatus": "pending"
     },
     {
@@ -29,9 +30,10 @@
       "theme": "대표 라면 이름의 키워드",
       "description": "너구리(동물), 참깨(식재료), 안성(지명), 육개장(국물요리). 의미 없는 한 글자 말('진', '열')을 빼고 모두 독립된 일상 명사로 교체해 난이도와 미끼 강도를 높임.",
       "words": ["너구리", "참깨", "안성", "육개장"],
-      "backupWords": ["김치", "오징어", "사리", "삼양"],
+      "backupWords": ["김치", "사리", "삼양"],
       "tags": ["음식", "브랜드", "동물", "지역", "다의어"],
-      "decoyCandidates": ["오징어", "김치", "사리", "부산"],
+      "decoyCandidates": ["사리"],
+      "trueConflictWords": ["오징어", "김치", "된장", "부대", "순두부", "진", "열", "신", "짜장", "불닭", "삼양"],
       "reviewStatus": "approved"
     },
     {
@@ -44,7 +46,8 @@
       "words": ["김치", "된장", "부대", "순두부"],
       "backupWords": ["청국장", "동태", "비지"],
       "tags": ["음식", "한식", "다의어"],
-      "decoyCandidates": ["고추장", "부추", "오징어"],
+      "decoyCandidates": ["고추장", "부추"],
+      "trueConflictWords": ["오징어", "참치", "청국장", "동태", "비지", "고추장", "콩나물", "부추"],
       "reviewStatus": "pending"
     },
     {
@@ -71,6 +74,7 @@
       "backupWords": ["쥐", "소", "개", "닭"],
       "tags": ["동물", "전통", "다의어"],
       "decoyCandidates": ["개", "소", "닭", "곰"],
+      "trueConflictWords": ["쥐", "소", "개", "닭"],
       "reviewStatus": "pending"
     },
     {
@@ -124,6 +128,7 @@
       "backupWords": ["고려", "연세", "한양", "건국"],
       "tags": ["대학", "지역", "은행", "기차역"],
       "decoyCandidates": ["우리", "하나", "대전", "신한"],
+      "trueConflictWords": ["고려", "연세", "한양", "건국", "대구", "제주", "청주", "인천", "경희"],
       "reviewStatus": "pending"
     },
     {
@@ -137,6 +142,7 @@
       "backupWords": ["신한", "부산", "광주", "대구"],
       "tags": ["은행", "브랜드", "다의어"],
       "decoyCandidates": ["부산", "서울", "중앙", "현대", "회사"],
+      "trueConflictWords": ["신한", "부산", "광주", "대구", "제주", "농협", "수협", "경남", "전북"],
       "reviewStatus": "approved"
     },
     {
@@ -150,6 +156,7 @@
       "backupWords": ["울산", "수원", "천안아산", "광주송정"],
       "tags": ["기차역", "지역", "대학", "은행"],
       "decoyCandidates": ["인천", "김포", "제주", "청주"],
+      "trueConflictWords": ["울산", "수원", "천안아산", "광주송정", "대구", "광명", "오송", "포항", "경주"],
       "reviewStatus": "pending"
     },
     {
@@ -163,6 +170,7 @@
       "backupWords": ["동아", "한화", "그랜드"],
       "tags": ["브랜드", "유통", "영화", "지역", "다의어"],
       "decoyCandidates": ["삼성", "부산", "서울", "국민"],
+      "trueConflictWords": ["동아", "한화", "그랜드", "갤러리아"],
       "reviewStatus": "approved"
     },
     {
@@ -175,7 +183,8 @@
       "words": ["호랑이", "사자", "곰", "독수리"],
       "backupWords": ["공룡", "거인", "용"],
       "tags": ["스포츠", "동물", "야구"],
-      "decoyCandidates": ["용", "말", "너구리"],
+      "decoyCandidates": ["말", "너구리"],
+      "trueConflictWords": ["공룡", "거인", "용"],
       "reviewStatus": "pending"
     },
     {
@@ -228,7 +237,8 @@
       "words": ["직업", "시장", "괴물", "택시"],
       "backupWords": ["베테랑", "명량", "암살", "도둑들"],
       "tags": ["영화", "문화", "다의어"],
-      "decoyCandidates": ["신세계", "부산", "기생충"],
+      "decoyCandidates": ["신세계", "기생충"],
+      "trueConflictWords": ["부산", "명량", "베테랑", "암살", "도둑들", "광해", "기생충"],
       "reviewStatus": "pending"
     },
     {
@@ -281,6 +291,7 @@
       "backupWords": ["등", "질", "발"],
       "tags": ["빈칸", "복합어", "신체"],
       "decoyCandidates": ["발", "눈", "머리"],
+      "trueConflictWords": ["등", "질", "발", "톱", "짓", "길"],
       "reviewStatus": "approved"
     },
     {
@@ -302,11 +313,12 @@
       "color": "surf",
       "type": "culture",
       "theme": "유명 한국 드라마 제목의 핵심어",
-      "description": "도깨비, 오징어(오징어 게임), 겨울(겨울연가), 태양(태양의 후예). 전래·음식·자연 단어처럼 보이지만 K-드라마!",
-      "words": ["도깨비", "오징어", "겨울", "태양"],
-      "backupWords": ["시그널", "슬기", "응답하라"],
+      "description": "도깨비, 시그널, 겨울(겨울연가), 태양(태양의 후예). '오징어'는 오징어짬뽕 라면과 중복 정답 문제가 있어 시그널로 교체했습니다.",
+      "words": ["도깨비", "시그널", "겨울", "태양"],
+      "backupWords": ["미생", "무빙", "응답하라"],
       "tags": ["드라마", "문화", "다의어"],
-      "decoyCandidates": ["괴물", "신세계", "너구리"],
+      "decoyCandidates": ["괴물", "신세계"],
+      "trueConflictWords": ["오징어", "미생", "무빙", "킹덤", "슬기", "응답하라", "눈물"],
       "reviewStatus": "pending"
     },
     {
@@ -334,6 +346,7 @@
       "backupWords": ["구덩이", "빛", "씨"],
       "tags": ["빈칸", "복합어", "자연", "음식"],
       "decoyCandidates": ["병", "결", "방울"],
+      "trueConflictWords": ["빛", "씨", "닭", "여우", "개미", "나방"],
       "reviewStatus": "pending"
     },
     {
@@ -347,6 +360,7 @@
       "backupWords": ["고기", "소리", "줄기"],
       "tags": ["빈칸", "복합어", "물", "자연"],
       "decoyCandidates": ["고기", "꽃", "바다"],
+      "trueConflictWords": ["고기", "소리", "줄기", "수건", "꽃", "바다", "장난", "인물"],
       "reviewStatus": "pending"
     },
     {
@@ -359,7 +373,8 @@
       "words": ["사람", "싸움", "웃음", "물"],
       "backupWords": ["보라", "길", "빛"],
       "tags": ["빈칸", "다의어", "신체", "날씨"],
-      "decoyCandidates": ["꽃", "바다", "병"],
+      "decoyCandidates": ["별", "달", "구름"],
+      "trueConflictWords": ["꽃", "바다", "병", "보라", "길", "빛"],
       "reviewStatus": "pending"
     },
     {
@@ -373,6 +388,7 @@
       "backupWords": ["새", "길", "꽃"],
       "tags": ["빈칸", "다의어", "시간", "음식"],
       "decoyCandidates": ["별", "달", "구름"],
+      "trueConflictWords": ["새", "길", "꽃", "배", "안개", "바다", "비"],
       "reviewStatus": "pending"
     },
     {
@@ -386,6 +402,7 @@
       "backupWords": ["역무", "교직", "경비"],
       "tags": ["빈칸", "직업", "복합어"],
       "decoyCandidates": ["미용", "변호", "회계", "요리"],
+      "trueConflictWords": ["역무", "교직", "경비", "승무", "상담"],
       "reviewStatus": "pending"
     },
     {
@@ -399,6 +416,7 @@
       "backupWords": ["문어", "인사", "식사"],
       "tags": ["한글", "회문", "말장난"],
       "decoyCandidates": ["수건", "과자", "호수"],
+      "trueConflictWords": ["문어", "인사", "식사", "가게", "나라", "사자", "가지", "구두", "다리", "소화"],
       "reviewStatus": "pending"
     },
     {
