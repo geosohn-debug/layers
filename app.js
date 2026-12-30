@@ -260,9 +260,10 @@
   // =========================================================
   // 2. 상태 및 localStorage 관리
   // =========================================================
-  const DATA = window.PUZZLE_DATA;
+  let DATA = window.PUZZLE_DATA;
   const STORAGE_KEY_STATS = "kr_layers_stats_v3";
   const STORAGE_KEY_DAILY_PREFIX = "kr_layers_daily_v3_";
+  const STORAGE_KEY_SELECTED_PUZZLE = window.PUZZLE_SELECTED_KEY || "kr_layers_selected_puzzle";
   const MINIGAME_ORDER = ["jamoMix", "chosung", "crossword", "commonChar"];
   const MINIGAME_LABELS = {
     jamoMix: "① 자모 섞기",
@@ -272,7 +273,8 @@
   };
 
   function getTodayKey() {
-    return STORAGE_KEY_DAILY_PREFIX + (DATA && DATA.date ? DATA.date : "default");
+    const keyPart = DATA && (DATA.id || DATA.date) ? (DATA.id || DATA.date) : "default";
+    return STORAGE_KEY_DAILY_PREFIX + keyPart;
   }
 
   function shuffleArray(arr) {
@@ -407,6 +409,7 @@
     saveStats();
     saveDaily();
     renderHeaderStats();
+    renderPuzzleSwitcher();
   }
 
   const state = {
@@ -486,7 +489,10 @@
   }
 
   function renderHeaderStats() {
-    $("puzzle-date").textContent = `${DATA.date} · 일일 퍼즐`;
+    const metaParts = [DATA.date];
+    if (DATA.id) metaParts.push(DATA.id);
+    if (typeof DATA.score === "number") metaParts.push(`미끼 점수 ${DATA.score}`);
+    $("puzzle-date").textContent = metaParts.join(" · ");
     $("stat-unlocked").textContent = `${getUnlockedCount()} / 4`;
     $("stat-streak").textContent = `${state.stats.streak}일`;
     $("stat-clears").textContent = `${state.stats.clears}회`;
@@ -833,10 +839,11 @@
     const activeCoords = activeClue ? getClueCoords(activeClue) : [];
     const cellSize = window.innerWidth <= 680 ? 52 : 58;
 
+    const verticalCountForNote = cfg.clues.filter((c) => c.direction === "down").length;
     $("cw-subtitle").textContent = cfg.subtitle;
     $("cw-solved-pill").classList.toggle("hidden", !solved);
     $("cw-rule-note").textContent = acrossLocked
-      ? "세로 단어 3개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다."
+      ? `세로 단어 ${verticalCountForNote}개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.`
       : `가로 힌트가 공개되었습니다! "${cfg.unlockWord}" 칸을 확인해 입력하세요.`;
 
     const gridEl = $("cw-grid");
@@ -1390,6 +1397,117 @@
     setFeedback("board-feedback", "[DEV] 4개 핵심 단어가 모두 해금되었습니다.", "success");
   }
 
+  function getPuzzleArchive() {
+    return Array.isArray(window.PUZZLE_ARCHIVE) && window.PUZZLE_ARCHIVE.length > 0
+      ? window.PUZZLE_ARCHIVE
+      : [DATA];
+  }
+
+  function isPuzzleCleared(puzzle) {
+    try {
+      const keyPart = puzzle.id || puzzle.date || "default";
+      const raw = localStorage.getItem(STORAGE_KEY_DAILY_PREFIX + keyPart);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && parsed.final && parsed.final.status === "won");
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function renderPuzzleSwitcher() {
+    const select = $("puzzle-select");
+    const prevBtn = $("puzzle-prev-btn");
+    const nextBtn = $("puzzle-next-btn");
+    const nextResultBtn = $("next-puzzle-result-btn");
+    const archive = getPuzzleArchive();
+    const currentIdx = Math.max(0, archive.findIndex((p) => p.id === DATA.id));
+
+    if (select) {
+      select.innerHTML = "";
+      archive.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        const clearedMark = isPuzzleCleared(p) ? "✓ " : "";
+        const scoreText = typeof p.score === "number" ? ` · 점수 ${p.score}` : " · 기본";
+        opt.textContent = `${clearedMark}${idx + 1}/${archive.length} · ${p.id}${scoreText}`;
+        if (p.id === DATA.id) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    if (prevBtn) prevBtn.disabled = currentIdx <= 0;
+    if (nextBtn) nextBtn.disabled = currentIdx >= archive.length - 1;
+    if (nextResultBtn) nextResultBtn.disabled = currentIdx >= archive.length - 1;
+  }
+
+  function switchPuzzle(puzzleId) {
+    const archive = getPuzzleArchive();
+    const nextPuzzle = archive.find((p) => p.id === puzzleId);
+    if (!nextPuzzle) return;
+
+    DATA = nextPuzzle;
+    window.PUZZLE_DATA = nextPuzzle;
+    try {
+      localStorage.setItem(STORAGE_KEY_SELECTED_PUZZLE, puzzleId);
+    } catch (_) {
+      // ignore
+    }
+
+    state.daily = loadDaily();
+    state.wordToMinigame = getWordToMinigameMap();
+    state.selectedWords = [];
+    state.jamo.roundLoaded = -1;
+    state.jamo.pool = [];
+    state.jamo.selectedIndices = [];
+    state.cw.activeClueId = null;
+    buildCrosswordGrid();
+
+    setFeedback("jamo-feedback", "", "");
+    setFeedback("chosung-feedback", "", "");
+    setFeedback("cw-feedback", "", "");
+    setFeedback("common-feedback", "", "");
+    setFeedback("board-feedback", `퍼즐 [${DATA.id}]을(를) 불러왔습니다.`, "success");
+
+    renderHeaderStats();
+    renderPuzzleSwitcher();
+    renderFinalBoard();
+  }
+
+  function bindPuzzleSwitcher() {
+    const select = $("puzzle-select");
+    const prevBtn = $("puzzle-prev-btn");
+    const nextBtn = $("puzzle-next-btn");
+    const nextResultBtn = $("next-puzzle-result-btn");
+
+    if (select) {
+      select.addEventListener("change", (e) => {
+        switchPuzzle(e.target.value);
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        const archive = getPuzzleArchive();
+        const idx = archive.findIndex((p) => p.id === DATA.id);
+        if (idx > 0) switchPuzzle(archive[idx - 1].id);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        const archive = getPuzzleArchive();
+        const idx = archive.findIndex((p) => p.id === DATA.id);
+        if (idx !== -1 && idx < archive.length - 1) switchPuzzle(archive[idx + 1].id);
+      });
+    }
+    if (nextResultBtn) {
+      nextResultBtn.addEventListener("click", () => {
+        const archive = getPuzzleArchive();
+        const idx = archive.findIndex((p) => p.id === DATA.id);
+        if (idx !== -1 && idx < archive.length - 1) switchPuzzle(archive[idx + 1].id);
+      });
+    }
+  }
+
   // =========================================================
   // 10. 초기화 및 이벤트 바인딩
   // =========================================================
@@ -1448,7 +1566,8 @@
     $("board-submit-btn").addEventListener("click", submitBoardGuess);
     $("reset-today-btn").addEventListener("click", resetTodayPuzzle);
 
-    // 개발자 모드
+    // 퍼즐 전환 및 개발자 모드
+    bindPuzzleSwitcher();
     $("dev-toggle-btn").addEventListener("click", () => {
       $("dev-panel").classList.toggle("hidden");
     });
@@ -1458,6 +1577,7 @@
 
     // 초기 렌더링
     renderHeaderStats();
+    renderPuzzleSwitcher();
     renderFinalBoard();
   }
 

@@ -1,30 +1,36 @@
-# Handoff 메모장 (V4)
+# Handoff 메모장 (V6)
 
 ## [완료한 작업]
-- **미니게임 4종 잠금 타일을 썸네일 아이콘으로 개편:** 한글 설명 텍스트(`🔒 ① 자모 섞기`, `클릭해서 해금`)를 제거하고, 참고 이미지 스타일의 미니멀 썸네일로 교체
-  - ① 자모 섞기: 크림색 자모 타일(`ㄱㅏㅅㅗ` / `ㅁㅣㄹ`) + 주황색 셔플 화살표 아이콘
-  - ② 초성 퀴즈: 파란색 초성 타일(`ㄱㄴㄷ`) + 진행/힌트 바
-  - ③ 미니 가로세로: 4×3 실제 교차 구조(노란색 가로 1줄 + 세로 3줄) SVG 실루엣
-  - ④ 공통 글자 추리: 3줄 공통 강조 빈칸 패턴(초록색 매칭 셀)
-- **개발자 모드(DEV) 추가:** 하단 `개발자 모드` 버튼 토글 시 `오늘 진행 초기화`, `전체 기록(연승 포함) 초기화`, `4개 모두 해금` 기능 제공
-- **② 초성 퀴즈 단순화:** 1문제(`ㅂㅎㄱ` → `비행기`)로 바로 해금되도록 변경
-- **③ 미니 가로세로 구조 개편:** 가로 1개(`저수지`, 해금 단어) + 교차 세로 3개(`저금통`, `옥수수`, `무지개`) 4×3 그리드. 세로 3개를 모두 맞혀야 가로 단어 힌트가 공개되고 입력 가능하도록 구현
-- **④ 공통 글자 추리 개선:** 제시어를 각 5개로 늘려 복수 정답 가능성을 줄이고, 각 문제의 공통 글자(`마` → `술` → `사`)가 합쳐져 해금 단어(`마술사`)가 완성되도록 구현 + 상단 조립 슬롯 UI 추가
-- **① 자모 섞기 개선:** 힌트 버튼/힌트 영역 제거, 복합모음(`ㅗ+ㅏ→ㅘ`), 쌍자음(`ㄱ+ㄱ→ㄲ`), 겹받침(`ㄱ+ㅅ→ㄳ`, `ㄹ+ㄱ→ㄺ`, `ㄴ+ㅈ→ㄵ` 등) 자동 분해·결합 지원. 라운드: `과자` → `토끼` → `파인애플`
+- **퍼즐 10개 생성 및 메인 화면 퍼즐 선택 UI 추가:**
+  - `generate-puzzles.mjs --count=10 --maxReuse=3` 실행 → 상위 10개 퍼즐(`gen_001`~`gen_010`) 생성 후 `sync-puzzles.mjs`로 [puzzle-archive.js](file:///c:/Users/geoso/Downloads/hiddenlayerlabs_kr/kr-hiddenlayer-web/puzzle-archive.js) 재생성 (`classic_001` 포함 총 11개 플레이 가능)
+  - 메인 화면 상단에 **`‹ 이전` / 드롭다운(`1/11 · gen_001 · 점수 33`) / `다음 ›`** 퍼즐 선택 바를 상시 노출해 개발자 모드를 열지 않고도 모든 퍼즐을 바로 플레이 가능
+  - 클리어한 퍼즐은 드롭다운에 `✓` 표시가 붙고, 결과 패널에 **`다음 퍼즐 풀기 ›`** 버튼 추가
+- **퍼즐 생성기 ↔ 게임 연동 완료 (`generated-puzzles.json` → `window.PUZZLE_ARCHIVE` / `window.PUZZLE_DATA`):**
+  - `minigame-templates.json` 추가: 생성된 8개 퍼즐의 모든 `unlockWords`(17종)에 대해 중립적인 초성 힌트, 충돌 없는 가로세로(4×3·3×2) 교차 퍼즐, 공통 글자 5제시어, 자모 섞기 워밍업 단어 은행 구축
+  - `sync-puzzles.mjs` 추가: `generated-puzzles.json`과 `minigame-templates.json`을 결합하고 무결성(16단어 중복 없음, 4개 `unlockWord` 보드 포함 여부, 가로세로 교차 충돌 0개, 공통 글자 조합 일치)을 검증한 뒤 순수 브라우저용 `puzzle-archive.js`를 생성
+  - `data.js` 개편: `window.PUZZLE_ARCHIVE`(생성된 `gen_001`~`gen_008` + 기존 샘플 `classic_001` 총 9개)를 불러오며, URL 쿼리(`?puzzle=gen_002`), `localStorage` 선택값, 오늘 날짜 순으로 출제 퍼즐을 자동 선택
+  - `app.js` / `index.html` / `style.css` 업데이트:
+    - 개발자 모드(DEV) 패널에 **출제 퍼즐 선택 드롭다운**(`#dev-puzzle-select`) 추가 → 서버 없이 즉시 모든 퍼즐 전환 가능
+    - 퍼즐별 `localStorage` 진행 키 분리(`kr_layers_daily_v3_<id>`)로 퍼즐 전환 시 진행도 독립 유지
+    - 가로세로 규칙 안내 문구의 세로 단어 수를 동적 계산(2개/3개 모두 대응) 및 모달 제목에서 `(5×5)` 고정 문구 제거
+    - 색상 호환(`amber`/`moss`/`surf`/`void` → `yellow`/`green`/`blue`/`purple` 매핑 + CSS 별칭 추가)
 
 ## [수정한 파일]
-- `kr-hiddenlayer-web/data.js`: 4종 미니게임 규칙·데이터 최신화 (`파인애플`, `비행기`, `저수지`, `마술사`)
-- `kr-hiddenlayer-web/index.html`: 개발자 모드 패널, 자모 힌트 제거, 공통 글자 조립 슬롯 추가
-- `kr-hiddenlayer-web/style.css`: 개발자 모드 바, 공통 글자 5개 카드 레이아웃 및 조립 슬롯 스타일 추가
-- `kr-hiddenlayer-web/app.js`: `localStorage` 키 `v3` 업그레이드, 복합 자모 분해/결합 로직, 세로 완료 후 가로 힌트 잠금 해제 로직, 개발자 도구 핸들러 구현
+- `kr-hiddenlayer-web/minigame-templates.json` (신규): 미니게임 템플릿 뱅크
+- `kr-hiddenlayer-web/sync-puzzles.mjs` (신규): 생성 퍼즐 → `puzzle-archive.js` 변환 및 검증 스크립트
+- `kr-hiddenlayer-web/puzzle-archive.js` (신규, 자동 생성): `window.PUZZLE_ARCHIVE` 데이터 (8개 생성 퍼즐)
+- `kr-hiddenlayer-web/data.js`: 아카이브 로더 및 퍼즐 선택 로직으로 개편 (`classic_001` 폴백 유지)
+- `kr-hiddenlayer-web/index.html`: `puzzle-archive.js` 로드, 개발자 모드 퍼즐 선택 드롭다운 추가, 가로세로 제목 동적화
+- `kr-hiddenlayer-web/app.js`: `DATA` 동적 전환(`switchPuzzle`), 퍼즐별 저장 키, 가로세로 안내 문구 동적화
+- `kr-hiddenlayer-web/style.css`: `amber`/`moss`/`surf`/`void` 색상 별칭 및 `.dev-select` 스타일 추가
 - `kr-hiddenlayer-web/handoff.md`: 최신 상태 반영
 
 ## [테스트 확인 사항]
-- `node --check`로 `data.js`, `app.js` 문법 검사 통과
-- 데이터 무결성 검사 통과: `words: 16`, `unique: 16`, `missingUnlocks: []`, 4×3 십자말풀이 4개 단어 충돌 없음, `commonChar` 합산 `마술사 === 마술사`, `chosung` 1문제 확인
-- 복합 자모 분해·결합 라운드트립 테스트 모두 통과: `과자`, `토끼`, `몫`, `파인애플`, `사과`, `닭`, `앉다`
+- `node kr-hiddenlayer-web/sync-puzzles.mjs` 실행: 8개 생성 퍼즐(`gen_001`~`gen_008`) 변환·무결성 검증 모두 통과
+- `node --check`: `puzzle-archive.js`, `data.js`, `app.js`, `sync-puzzles.mjs` 문법 검사 통과
+- Node VM 로드 테스트: `window.PUZZLE_ARCHIVE` 총 9개(생성 8 + 기본 1), 기본 활성화 `gen_001` (`2026-12-30`), 모든 퍼즐 16단어 중복 없음 및 4개 해금 단어 포함 확인 (`true`)
 
 ## [다음 추천 작업]
-- 날짜별 퍼즐 아카이브(`PUZZLE_ARCHIVE`)를 추가해 매일 다른 문제가 출제되도록 확장
+- `generate-puzzles.mjs` 실행 후 `sync-puzzles.mjs`를 한 번에 돌릴 때 새 `unlockWord`가 추가되면 `minigame-templates.json`에 템플릿을 채우도록 자동 누락 리포트 활용
 - 클리어 결과 공유(이모지 그리드 복사) 버튼 추가
 - 해금 완료 시 보드 타일 뒤집기 애니메이션 및 효과음 토글 추가

@@ -1,0 +1,145 @@
+{
+  "version": "1.0.0",
+  "note": "groups-pool.json v2 기반으로 조합·검증한 예시 퍼즐 3세트",
+  "puzzles": [
+    {
+      "id": "sample_001",
+      "title": "은행·직업·천만 영화의 함정",
+      "maxMistakes": 3,
+      "unlockWords": {
+        "jamoMix": "총각",
+        "chosung": "국민",
+        "crossword": "시장",
+        "commonChar": "은행"
+      },
+      "groups": [
+        {
+          "groupId": "amber_01",
+          "difficulty": 1,
+          "color": "amber",
+          "theme": "김치 이름에 들어가는 말",
+          "words": ["배추", "총각", "부추", "갓"]
+        },
+        {
+          "groupId": "moss_02",
+          "difficulty": 2,
+          "color": "moss",
+          "theme": "은행 이름에 들어가는 말",
+          "words": ["국민", "신한", "우리", "하나"]
+        },
+        {
+          "groupId": "surf_01",
+          "difficulty": 3,
+          "color": "surf",
+          "theme": "천만 관객 한국 영화 제목의 일부",
+          "words": ["직업", "시장", "괴물", "택시"]
+        },
+        {
+          "groupId": "void_05",
+          "difficulty": 4,
+          "color": "void",
+          "theme": "뒤에 '원'을 붙이면 직업·직원이 되는 말",
+          "words": ["회사", "공무", "은행", "연구"]
+        }
+      ],
+      "decoys": [
+        "'은행'(void_05)이 moss_02(은행 이름)의 강력한 미끼로 작동",
+        "'직업'(surf_01)이 '회사·공무·연구' 직장/직업 연상으로 함정을 만듦",
+        "'총각·갓'(amber_01)이 단순 채소 범주에서 벗어나게 위장"
+      ]
+    },
+    {
+      "id": "sample_002",
+      "title": "동물 8마리 대혼란과 밤___",
+      "maxMistakes": 3,
+      "unlockWords": {
+        "jamoMix": "양갱",
+        "chosung": "호랑이",
+        "crossword": "변호",
+        "commonChar": "바람"
+      },
+      "groups": [
+        {
+          "groupId": "amber_05",
+          "difficulty": 1,
+          "color": "amber",
+          "theme": "12지신(띠)에 나오는 한 글자 동물",
+          "words": ["용", "뱀", "말", "양"]
+        },
+        {
+          "groupId": "moss_05",
+          "difficulty": 2,
+          "color": "moss",
+          "theme": "프로야구(KBO) 구단 상징 동물",
+          "words": ["호랑이", "사자", "곰", "독수리"]
+        },
+        {
+          "groupId": "surf_02",
+          "difficulty": 3,
+          "color": "surf",
+          "theme": "뒤에 '사'를 붙이면 직업이 되는 말",
+          "words": ["미용", "변호", "회계", "요리"]
+        },
+        {
+          "groupId": "void_04",
+          "difficulty": 4,
+          "color": "void",
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
+          "words": ["하늘", "송이", "바람", "양갱"]
+        }
+      ],
+      "decoys": [
+        "12지신(4)과 KBO 상징 동물(4)로 보드에 동물이 8마리 깔려 분류가 까다로움",
+        "'곰'이 1글자라 12지신 미끼처럼 보이지만 12지신에는 곰이 없음",
+        "'하늘·바람'(자연)과 '송이·양갱'(식물·간식)이 섞여 '밤___' 패턴을 숨김"
+      ]
+    },
+    {
+      "id": "sample_003",
+      "title": "오징어 라면과 신세계 드라마",
+      "maxMistakes": 3,
+      "unlockWords": {
+        "jamoMix": "너구리",
+        "chosung": "신세계",
+        "crossword": "도깨비",
+        "commonChar": "가방"
+      },
+      "groups": [
+        {
+          "groupId": "amber_02",
+          "difficulty": 1,
+          "color": "amber",
+          "theme": "대표 라면 이름의 키워드",
+          "words": ["너구리", "진", "참깨", "열"]
+        },
+        {
+          "groupId": "moss_04",
+          "difficulty": 2,
+          "color": "moss",
+          "theme": "국내 주요 백화점 이름",
+          "words": ["신세계", "롯데", "현대", "갤러리아"]
+        },
+        {
+          "groupId": "surf_07",
+          "difficulty": 3,
+          "color": "surf",
+          "theme": "유명 한국 드라마 제목의 핵심어",
+          "words": ["도깨비", "오징어", "겨울", "태양"]
+        },
+        {
+          "groupId": "void_07",
+          "difficulty": 4,
+          "color": "void",
+          "theme": "모든 글자의 모음이 'ㅏ'인 단어",
+          "words": ["바다", "사자", "가방", "하마"]
+        }
+      ],
+      "decoys": [
+        "'오징어'(드라마 오징어 게임)가 라면 그룹('오징어짬뽕')의 강력한 미끼로 작동",
+        "'신세계'(백화점)가 유명 영화 제목이라 영상 콘텐츠 그룹(surf_07)과 혼동 유도",
+        "'너구리·사자·하마'가 동물로 겹쳐 보이지만 실제로는 라면 / 모음 'ㅏ' 규칙으로 갈림",
+        "다른 12개 단어 중 모든 모음이 'ㅏ'인 단어는 0개로 규칙 유일성 검증 완료"
+      ]
+    }
+  ]
+}

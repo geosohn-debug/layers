@@ -33,7 +33,13 @@
       </div>
     </header>
 
-    <!-- 메인 화면: 4x4 Final Board 즉시 표시 -->
+    <!-- 메인 화면: 퍼즐 선택 바 + 4x4 Final Board 즉시 표시 -->
+    <nav class="puzzle-switcher" aria-label="퍼즐 선택">
+      <button type="button" class="btn btn-ghost btn-sm" id="puzzle-prev-btn" aria-label="이전 퍼즐">‹ 이전</button>
+      <select id="puzzle-select" class="puzzle-select" aria-label="출제 퍼즐 선택"></select>
+      <button type="button" class="btn btn-ghost btn-sm" id="puzzle-next-btn" aria-label="다음 퍼즐">다음 ›</button>
+    </nav>
+
     <main class="card final-card">
       <div class="game-head">
         <div>
@@ -62,7 +68,8 @@
         <h3 id="final-result-title"></h3>
         <p id="final-result-desc"></p>
         <div class="result-actions">
-          <button type="button" class="btn btn-secondary" id="reset-today-btn">오늘 퍼즐 다시하기</button>
+          <button type="button" class="btn btn-secondary" id="reset-today-btn">이 퍼즐 다시하기</button>
+          <button type="button" class="btn btn-primary" id="next-puzzle-result-btn">다음 퍼즐 풀기 ›</button>
         </div>
       </div>
     </main>
@@ -153,7 +160,7 @@
       <article id="game-crossword" class="minigame-view hidden">
         <div class="game-head">
           <div>
-            <h2 class="game-title">③ 미니 가로세로 (5×5)</h2>
+            <h2 class="game-title">③ 미니 가로세로</h2>
             <p class="game-subtitle" id="cw-subtitle"></p>
           </div>
           <span class="solved-pill hidden" id="cw-solved-pill">해금 완료</span>
@@ -211,6 +218,7 @@
     </div>
   </div>
 
+  <script src="puzzle-archive.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

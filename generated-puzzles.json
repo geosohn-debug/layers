@@ -1,0 +1,1039 @@
+{
+  "generatedAt": "2026-12-30T06:18:10.209Z",
+  "config": {
+    "targetCount": 10,
+    "maxGroupReuse": 3,
+    "allowBackupSwap": true,
+    "minDecoyScore": 6
+  },
+  "stats": {
+    "totalChecked": 4096,
+    "rejectedDuplicate": 0,
+    "rejectedRule": 801,
+    "rejectedMinigame": 792,
+    "qualifiedCandidates": 555,
+    "selectedCount": 10
+  },
+  "puzzles": [
+    {
+      "id": "gen_001",
+      "maxMistakes": 3,
+      "score": 33,
+      "decoyHits": [
+        {
+          "word": "너구리",
+          "from": "amber_02",
+          "traps": "surf_07"
+        },
+        {
+          "word": "신세계",
+          "from": "moss_04",
+          "traps": "surf_07"
+        },
+        {
+          "word": "오징어",
+          "from": "surf_07",
+          "traps": "amber_02"
+        }
+      ],
+      "sharedTags": [
+        "브랜드",
+        "지역",
+        "다의어",
+        "음식"
+      ],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "너구리",
+        "chosung": "신세계",
+        "crossword": "도깨비",
+        "commonChar": "하늘"
+      },
+      "shuffledBoard": [
+        "겨울",
+        "안성",
+        "신세계",
+        "롯데",
+        "육개장",
+        "태양",
+        "바람",
+        "오징어",
+        "대구",
+        "너구리",
+        "참깨",
+        "하늘",
+        "양갱",
+        "현대",
+        "송이",
+        "도깨비"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_02",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "대표 라면 이름의 키워드",
+          "words": [
+            "너구리",
+            "참깨",
+            "안성",
+            "육개장"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_04",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "국내 주요 백화점 이름",
+          "words": [
+            "신세계",
+            "롯데",
+            "현대",
+            "대구"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_07",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "culture",
+          "theme": "유명 한국 드라마 제목의 핵심어",
+          "words": [
+            "도깨비",
+            "오징어",
+            "겨울",
+            "태양"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_04",
+          "difficulty": 4,
+          "color": "void",
+          "type": "fill_blank",
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
+          "words": [
+            "하늘",
+            "송이",
+            "바람",
+            "양갱"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_002",
+      "maxMistakes": 3,
+      "score": 31,
+      "decoyHits": [
+        {
+          "word": "너구리",
+          "from": "amber_02",
+          "traps": "surf_07"
+        },
+        {
+          "word": "신세계",
+          "from": "moss_04",
+          "traps": "surf_07"
+        },
+        {
+          "word": "오징어",
+          "from": "surf_07",
+          "traps": "amber_02"
+        }
+      ],
+      "sharedTags": [
+        "브랜드",
+        "지역",
+        "다의어"
+      ],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "너구리",
+        "chosung": "신세계",
+        "crossword": "도깨비",
+        "commonChar": "사람"
+      },
+      "shuffledBoard": [
+        "신세계",
+        "안성",
+        "참깨",
+        "롯데",
+        "현대",
+        "대구",
+        "겨울",
+        "웃음",
+        "너구리",
+        "오징어",
+        "도깨비",
+        "싸움",
+        "사람",
+        "물",
+        "육개장",
+        "태양"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_02",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "대표 라면 이름의 키워드",
+          "words": [
+            "너구리",
+            "참깨",
+            "안성",
+            "육개장"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_04",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "국내 주요 백화점 이름",
+          "words": [
+            "신세계",
+            "롯데",
+            "현대",
+            "대구"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_07",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "culture",
+          "theme": "유명 한국 드라마 제목의 핵심어",
+          "words": [
+            "도깨비",
+            "오징어",
+            "겨울",
+            "태양"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_03",
+          "difficulty": 4,
+          "color": "void",
+          "type": "fill_blank",
+          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
+          "words": [
+            "사람",
+            "싸움",
+            "웃음",
+            "물"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_003",
+      "maxMistakes": 3,
+      "score": 30,
+      "decoyHits": [
+        {
+          "word": "너구리",
+          "from": "amber_02",
+          "traps": "surf_07"
+        },
+        {
+          "word": "오징어",
+          "from": "surf_07",
+          "traps": "amber_02"
+        }
+      ],
+      "sharedTags": [
+        "브랜드",
+        "다의어",
+        "음식"
+      ],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "너구리",
+        "chosung": "국민",
+        "crossword": "도깨비",
+        "commonChar": "하늘"
+      },
+      "shuffledBoard": [
+        "양갱",
+        "태양",
+        "하늘",
+        "기업",
+        "참깨",
+        "안성",
+        "국민",
+        "오징어",
+        "우리",
+        "도깨비",
+        "송이",
+        "겨울",
+        "하나",
+        "너구리",
+        "육개장",
+        "바람"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_02",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "대표 라면 이름의 키워드",
+          "words": [
+            "너구리",
+            "참깨",
+            "안성",
+            "육개장"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_02",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "은행 이름에 들어가는 말",
+          "words": [
+            "국민",
+            "기업",
+            "우리",
+            "하나"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_07",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "culture",
+          "theme": "유명 한국 드라마 제목의 핵심어",
+          "words": [
+            "도깨비",
+            "오징어",
+            "겨울",
+            "태양"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_04",
+          "difficulty": 4,
+          "color": "void",
+          "type": "fill_blank",
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
+          "words": [
+            "하늘",
+            "송이",
+            "바람",
+            "양갱"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_004",
+      "maxMistakes": 3,
+      "score": 25,
+      "decoyHits": [
+        {
+          "word": "신세계",
+          "from": "moss_04",
+          "traps": "surf_01"
+        }
+      ],
+      "sharedTags": [
+        "다의어",
+        "음식",
+        "영화"
+      ],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "배추",
+        "chosung": "신세계",
+        "crossword": "직업",
+        "commonChar": "하늘"
+      },
+      "shuffledBoard": [
+        "현대",
+        "신세계",
+        "부추",
+        "대구",
+        "괴물",
+        "택시",
+        "바람",
+        "양갱",
+        "배추",
+        "롯데",
+        "갓",
+        "하늘",
+        "총각",
+        "시장",
+        "직업",
+        "송이"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_01",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "김치 이름에 들어가는 말",
+          "words": [
+            "배추",
+            "총각",
+            "부추",
+            "갓"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_04",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "국내 주요 백화점 이름",
+          "words": [
+            "신세계",
+            "롯데",
+            "현대",
+            "대구"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_01",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "culture",
+          "theme": "천만 관객 한국 영화 제목의 일부",
+          "words": [
+            "직업",
+            "시장",
+            "괴물",
+            "택시"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_04",
+          "difficulty": 4,
+          "color": "void",
+          "type": "fill_blank",
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
+          "words": [
+            "하늘",
+            "송이",
+            "바람",
+            "양갱"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_005",
+      "maxMistakes": 3,
+      "score": 14,
+      "decoyHits": [
+        {
+          "word": "부산",
+          "from": "moss_01",
+          "traps": "surf_01"
+        }
+      ],
+      "sharedTags": [
+        "다의어"
+      ],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "배추",
+        "chosung": "서울",
+        "crossword": "직업",
+        "commonChar": "사람"
+      },
+      "shuffledBoard": [
+        "배추",
+        "서울",
+        "부추",
+        "중앙",
+        "국민",
+        "웃음",
+        "물",
+        "총각",
+        "직업",
+        "갓",
+        "사람",
+        "부산",
+        "괴물",
+        "택시",
+        "싸움",
+        "시장"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_01",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "김치 이름에 들어가는 말",
+          "words": [
+            "배추",
+            "총각",
+            "부추",
+            "갓"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_01",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "대학교 이름에 들어가는 말",
+          "words": [
+            "서울",
+            "부산",
+            "국민",
+            "중앙"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_01",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "culture",
+          "theme": "천만 관객 한국 영화 제목의 일부",
+          "words": [
+            "직업",
+            "시장",
+            "괴물",
+            "택시"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_03",
+          "difficulty": 4,
+          "color": "void",
+          "type": "fill_blank",
+          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
+          "words": [
+            "사람",
+            "싸움",
+            "웃음",
+            "물"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_006",
+      "maxMistakes": 3,
+      "score": 14,
+      "decoyHits": [
+        {
+          "word": "회사",
+          "from": "void_05",
+          "traps": "moss_02"
+        }
+      ],
+      "sharedTags": [
+        "다의어"
+      ],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "배추",
+        "chosung": "국민",
+        "crossword": "직업",
+        "commonChar": "회사"
+      },
+      "shuffledBoard": [
+        "총각",
+        "괴물",
+        "공무",
+        "기업",
+        "갓",
+        "하나",
+        "국민",
+        "회사",
+        "부추",
+        "택시",
+        "우리",
+        "연구",
+        "시장",
+        "은행",
+        "직업",
+        "배추"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_01",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "김치 이름에 들어가는 말",
+          "words": [
+            "배추",
+            "총각",
+            "부추",
+            "갓"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_02",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "은행 이름에 들어가는 말",
+          "words": [
+            "국민",
+            "기업",
+            "우리",
+            "하나"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_01",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "culture",
+          "theme": "천만 관객 한국 영화 제목의 일부",
+          "words": [
+            "직업",
+            "시장",
+            "괴물",
+            "택시"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_05",
+          "difficulty": 4,
+          "color": "void",
+          "type": "fill_blank",
+          "theme": "뒤에 '원'을 붙이면 직업·직원이 되는 말",
+          "words": [
+            "회사",
+            "공무",
+            "은행",
+            "연구"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_007",
+      "maxMistakes": 3,
+      "score": 13,
+      "decoyHits": [
+        {
+          "word": "회사",
+          "from": "void_05",
+          "traps": "moss_02"
+        }
+      ],
+      "sharedTags": [
+        "다의어",
+        "빈칸",
+        "복합어"
+      ],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "김치",
+        "chosung": "국민",
+        "crossword": "운동",
+        "commonChar": "회사"
+      },
+      "shuffledBoard": [
+        "된장",
+        "회사",
+        "우리",
+        "김치",
+        "주차",
+        "하나",
+        "순두부",
+        "표창",
+        "공무",
+        "운동",
+        "부대",
+        "연구",
+        "기업",
+        "은행",
+        "초대",
+        "국민"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_03",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "찌개 앞에 자주 붙는 말",
+          "words": [
+            "김치",
+            "된장",
+            "부대",
+            "순두부"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_02",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "은행 이름에 들어가는 말",
+          "words": [
+            "국민",
+            "기업",
+            "우리",
+            "하나"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_03",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "fill_blank",
+          "theme": "뒤에 '장'을 붙여 장소·문서가 되는 말",
+          "words": [
+            "운동",
+            "주차",
+            "초대",
+            "표창"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_05",
+          "difficulty": 4,
+          "color": "void",
+          "type": "fill_blank",
+          "theme": "뒤에 '원'을 붙이면 직업·직원이 되는 말",
+          "words": [
+            "회사",
+            "공무",
+            "은행",
+            "연구"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_008",
+      "maxMistakes": 3,
+      "score": 6,
+      "decoyHits": [
+        {
+          "word": "수건",
+          "from": "surf_05",
+          "traps": "void_06"
+        }
+      ],
+      "sharedTags": [],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "김치",
+        "chosung": "서울",
+        "crossword": "수건",
+        "commonChar": "수박"
+      },
+      "shuffledBoard": [
+        "된장",
+        "순두부",
+        "시계",
+        "수건",
+        "수박",
+        "부대",
+        "부산",
+        "기사",
+        "중앙",
+        "서울",
+        "바닥",
+        "가락",
+        "김치",
+        "국민",
+        "목",
+        "고수"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_03",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "찌개 앞에 자주 붙는 말",
+          "words": [
+            "김치",
+            "된장",
+            "부대",
+            "순두부"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_01",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "대학교 이름에 들어가는 말",
+          "words": [
+            "서울",
+            "부산",
+            "국민",
+            "중앙"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_05",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "fill_blank",
+          "theme": "앞에 '손'을 붙여 자주 쓰는 말",
+          "words": [
+            "수건",
+            "바닥",
+            "가락",
+            "목"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_06",
+          "difficulty": 4,
+          "color": "void",
+          "type": "wordplay",
+          "theme": "거꾸로 읽어도 다른 뜻이 되는 말",
+          "words": [
+            "수박",
+            "기사",
+            "고수",
+            "시계"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_009",
+      "maxMistakes": 3,
+      "score": 6,
+      "decoyHits": [
+        {
+          "word": "수건",
+          "from": "surf_05",
+          "traps": "void_06"
+        }
+      ],
+      "sharedTags": [],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "김치",
+        "chosung": "서울",
+        "crossword": "수건",
+        "commonChar": "수박"
+      },
+      "shuffledBoard": [
+        "된장",
+        "순두부",
+        "대전",
+        "부산",
+        "기사",
+        "바닥",
+        "서울",
+        "김치",
+        "목",
+        "고수",
+        "수박",
+        "시계",
+        "가락",
+        "부대",
+        "동대구",
+        "수건"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_03",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "찌개 앞에 자주 붙는 말",
+          "words": [
+            "김치",
+            "된장",
+            "부대",
+            "순두부"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_03",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "주요 기차역(KTX) 이름",
+          "words": [
+            "서울",
+            "대전",
+            "동대구",
+            "부산"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_05",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "fill_blank",
+          "theme": "앞에 '손'을 붙여 자주 쓰는 말",
+          "words": [
+            "수건",
+            "바닥",
+            "가락",
+            "목"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_06",
+          "difficulty": 4,
+          "color": "void",
+          "type": "wordplay",
+          "theme": "거꾸로 읽어도 다른 뜻이 되는 말",
+          "words": [
+            "수박",
+            "기사",
+            "고수",
+            "시계"
+          ],
+          "swapped": []
+        }
+      ]
+    },
+    {
+      "id": "gen_010",
+      "maxMistakes": 3,
+      "score": 6,
+      "decoyHits": [
+        {
+          "word": "수건",
+          "from": "surf_05",
+          "traps": "void_06"
+        }
+      ],
+      "sharedTags": [],
+      "swapCount": 0,
+      "ruleChecks": [],
+      "unlockWords": {
+        "jamoMix": "제기",
+        "chosung": "서울",
+        "crossword": "수건",
+        "commonChar": "수박"
+      },
+      "shuffledBoard": [
+        "널",
+        "서울",
+        "국민",
+        "수건",
+        "제기",
+        "가락",
+        "윷",
+        "바닥",
+        "부산",
+        "수박",
+        "목",
+        "팽이",
+        "고수",
+        "중앙",
+        "기사",
+        "시계"
+      ],
+      "groups": [
+        {
+          "groupId": "amber_08",
+          "difficulty": 1,
+          "color": "amber",
+          "type": "culture",
+          "theme": "한국 명절 전통 놀이의 도구",
+          "words": [
+            "윷",
+            "제기",
+            "널",
+            "팽이"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "moss_01",
+          "difficulty": 2,
+          "color": "moss",
+          "type": "proper_noun",
+          "theme": "대학교 이름에 들어가는 말",
+          "words": [
+            "서울",
+            "부산",
+            "국민",
+            "중앙"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "surf_05",
+          "difficulty": 3,
+          "color": "surf",
+          "type": "fill_blank",
+          "theme": "앞에 '손'을 붙여 자주 쓰는 말",
+          "words": [
+            "수건",
+            "바닥",
+            "가락",
+            "목"
+          ],
+          "swapped": []
+        },
+        {
+          "groupId": "void_06",
+          "difficulty": 4,
+          "color": "void",
+          "type": "wordplay",
+          "theme": "거꾸로 읽어도 다른 뜻이 되는 말",
+          "words": [
+            "수박",
+            "기사",
+            "고수",
+            "시계"
+          ],
+          "swapped": []
+        }
+      ]
+    }
+  ]
+}

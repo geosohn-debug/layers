@@ -1,0 +1,229 @@
+{
+  "version": "1.0.0",
+  "note": "generated-puzzles.json의 unlockWords를 실제 미니게임 데이터로 변환하기 위한 템플릿 뱅크",
+  "jamoWarmups": [
+    "과자",
+    "토끼",
+    "바다",
+    "구름",
+    "모자",
+    "연필",
+    "시계",
+    "우산",
+    "사과",
+    "달빛"
+  ],
+  "chosungHints": {
+    "신세계": "완전히 새롭고 낯선 세상이나 경지",
+    "서울": "대한민국의 수도",
+    "국민": "나라를 이루는 사람들",
+    "호랑이": "줄무늬가 있는 사나운 큰 고양이과 동물",
+    "비행기": "하늘을 나는 대표적인 교통수단"
+  },
+  "crosswords": {
+    "도깨비": {
+      "rows": 4,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "도깨비",
+          "hint": "방망이를 들고 장난을 치는 전래 동화 속 존재",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "도시락",
+          "hint": "싸 들고 다니며 밖에서 먹는 밥",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 1,
+          "col": 1,
+          "answer": "깨소금",
+          "hint": "볶은 깨에 소금을 섞어 빻은 양념",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "준비물",
+          "hint": "행사나 수업에 미리 챙겨야 하는 물건",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "직업": {
+      "rows": 3,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "직업",
+          "hint": "생계를 위해 꾸준히 하는 일",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "조직도",
+          "hint": "회사나 단체의 부서 구성을 나타낸 그림",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "졸업식",
+          "hint": "학업을 마치고 학교를 떠나는 행사",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "운동": {
+      "rows": 3,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "운동",
+          "hint": "몸을 단련하기 위해 하는 신체 활동",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "행운아",
+          "hint": "좋은 일이 자꾸 생기는 복 많은 사람",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "자동차",
+          "hint": "엔진이나 모터로 도로를 달리는 탈것",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "미술": {
+      "rows": 3,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "미술",
+          "hint": "그림이나 조각 같은 시각 예술",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "거미줄",
+          "hint": "거미가 먹이를 잡기 위해 치는 그물",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "마술사",
+          "hint": "관객 앞에서 신기한 트릭을 보여주는 사람",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "수건": {
+      "rows": 3,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "수건",
+          "hint": "얼굴이나 손의 물기를 닦는 천",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "옥수수",
+          "hint": "노란 알갱이가 촘촘히 달린 여름 간식",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "보건소",
+          "hint": "예방접종이나 건강검진을 받는 지역 기관",
+          "isUnlockTarget": false
+        }
+      ]
+    }
+  },
+  "commonCharClues": {
+    "하": ["□늘", "□루", "□마", "□얀색", "은□수"],
+    "늘": ["하□", "오□", "바□", "마□", "그□"],
+    "사": ["의□", "교□", "□진", "□과", "역□"],
+    "람": ["사□", "바□", "보□", "다□쥐", "가□"],
+    "회": ["사□", "기□", "□의", "교□", "□전"],
+    "수": ["박□", "호□", "가□", "□영", "□학"],
+    "박": ["수□", "호□", "□수", "대□", "□물관"]
+  }
+}
