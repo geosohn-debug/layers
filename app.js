@@ -346,6 +346,7 @@
       crosswordSolvedIds: [],
       final: {
         solvedGroupIndices: [],
+        guessHistory: [],
         mistakes: 0,
         status: "playing",
         wordOrder: [],
@@ -1587,6 +1588,20 @@
     const maxMistakes = DATA.finalBoard.maxMistakes || 4;
     const selectedSet = new Set(state.selectedWords);
 
+    // 제출 기록(이모지 공유용) 저장
+    const wordColorMap = {};
+    groups.forEach((g) => {
+      g.words.forEach((w) => {
+        wordColorMap[HangulUtil.normalize(w)] = g.color || "yellow";
+      });
+    });
+    if (!Array.isArray(state.daily.final.guessHistory)) {
+      state.daily.final.guessHistory = [];
+    }
+    state.daily.final.guessHistory.push(
+      state.selectedWords.map((w) => wordColorMap[HangulUtil.normalize(w)] || "yellow")
+    );
+
     let matchedIdx = -1;
     let bestOverlap = 0;
 
@@ -1627,6 +1642,73 @@
     }
     saveDaily();
     renderFinalBoard();
+    triggerBoardShake();
+  }
+
+  function triggerBoardShake() {
+    const gridEl = $("board-grid");
+    if (!gridEl) return;
+    gridEl.classList.remove("is-shake");
+    void gridEl.offsetWidth;
+    gridEl.classList.add("is-shake");
+  }
+
+  function buildShareText() {
+    const COLOR_EMOJI = {
+      yellow: "🟨",
+      amber: "🟨",
+      green: "🟩",
+      moss: "🟩",
+      blue: "🟦",
+      surf: "🟦",
+      purple: "🟪",
+      void: "🟪"
+    };
+    const statusLabel = state.daily.final.status === "won" ? "클리어" : "도전 종료";
+    const lines = [
+      `한국어판 Layers · ${DATA.id || DATA.date} (${statusLabel})`,
+      `오답 ${state.daily.final.mistakes}회`
+    ];
+    const history = Array.isArray(state.daily.final.guessHistory) ? state.daily.final.guessHistory : [];
+    if (history.length > 0) {
+      lines.push("");
+      history.forEach((row) => {
+        lines.push(row.map((c) => COLOR_EMOJI[c] || "⬜").join(""));
+      });
+    }
+    const baseUrl = window.location.href.split("?")[0].split("#")[0];
+    if (baseUrl.startsWith("http")) {
+      lines.push("");
+      lines.push(`${baseUrl}?puzzle=${encodeURIComponent(DATA.id || DATA.date)}`);
+    }
+    return lines.join("\n");
+  }
+
+  async function shareResult() {
+    const btn = $("share-result-btn");
+    const text = buildShareText();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = "복사 완료!";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      }
+      setFeedback("board-feedback", "결과가 클립보드에 복사되었습니다. 원하는 곳에 붙여넣어 공유해 보세요!", "success");
+    } catch (_) {
+      setFeedback("board-feedback", "복사에 실패했습니다. 브라우저 권한을 확인해 주세요.", "error");
+    }
   }
 
   function resetTodayPuzzle() {
@@ -1978,6 +2060,8 @@
       renderFinalBoard();
     });
     $("board-submit-btn").addEventListener("click", submitBoardGuess);
+    const shareBtn = $("share-result-btn");
+    if (shareBtn) shareBtn.addEventListener("click", shareResult);
     $("reset-today-btn").addEventListener("click", resetTodayPuzzle);
 
     // 퍼즐 전환 및 개발자 모드
