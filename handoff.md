@@ -1,36 +1,30 @@
-# Handoff 메모장 (V6)
+# Handoff 메모장 (V7)
+
+- **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
-- **퍼즐 10개 생성 및 메인 화면 퍼즐 선택 UI 추가:**
-  - `generate-puzzles.mjs --count=10 --maxReuse=3` 실행 → 상위 10개 퍼즐(`gen_001`~`gen_010`) 생성 후 `sync-puzzles.mjs`로 [puzzle-archive.js](file:///c:/Users/geoso/Downloads/hiddenlayerlabs_kr/kr-hiddenlayer-web/puzzle-archive.js) 재생성 (`classic_001` 포함 총 11개 플레이 가능)
-  - 메인 화면 상단에 **`‹ 이전` / 드롭다운(`1/11 · gen_001 · 점수 33`) / `다음 ›`** 퍼즐 선택 바를 상시 노출해 개발자 모드를 열지 않고도 모든 퍼즐을 바로 플레이 가능
-  - 클리어한 퍼즐은 드롭다운에 `✓` 표시가 붙고, 결과 패널에 **`다음 퍼즐 풀기 ›`** 버튼 추가
-- **퍼즐 생성기 ↔ 게임 연동 완료 (`generated-puzzles.json` → `window.PUZZLE_ARCHIVE` / `window.PUZZLE_DATA`):**
-  - `minigame-templates.json` 추가: 생성된 8개 퍼즐의 모든 `unlockWords`(17종)에 대해 중립적인 초성 힌트, 충돌 없는 가로세로(4×3·3×2) 교차 퍼즐, 공통 글자 5제시어, 자모 섞기 워밍업 단어 은행 구축
-  - `sync-puzzles.mjs` 추가: `generated-puzzles.json`과 `minigame-templates.json`을 결합하고 무결성(16단어 중복 없음, 4개 `unlockWord` 보드 포함 여부, 가로세로 교차 충돌 0개, 공통 글자 조합 일치)을 검증한 뒤 순수 브라우저용 `puzzle-archive.js`를 생성
-  - `data.js` 개편: `window.PUZZLE_ARCHIVE`(생성된 `gen_001`~`gen_008` + 기존 샘플 `classic_001` 총 9개)를 불러오며, URL 쿼리(`?puzzle=gen_002`), `localStorage` 선택값, 오늘 날짜 순으로 출제 퍼즐을 자동 선택
-  - `app.js` / `index.html` / `style.css` 업데이트:
-    - 개발자 모드(DEV) 패널에 **출제 퍼즐 선택 드롭다운**(`#dev-puzzle-select`) 추가 → 서버 없이 즉시 모든 퍼즐 전환 가능
-    - 퍼즐별 `localStorage` 진행 키 분리(`kr_layers_daily_v3_<id>`)로 퍼즐 전환 시 진행도 독립 유지
-    - 가로세로 규칙 안내 문구의 세로 단어 수를 동적 계산(2개/3개 모두 대응) 및 모달 제목에서 `(5×5)` 고정 문구 제거
-    - 색상 호환(`amber`/`moss`/`surf`/`void` → `yellow`/`green`/`blue`/`purple` 매핑 + CSS 별칭 추가)
+1. **공통 글자 추리 제시어 5개 → 3개 축소** (`sync-puzzles.mjs`, `data.js`, `puzzle-archive.js`)
+2. **미니 가로세로 자동 해금:** 세로 단어를 모두 맞혀 가로(해금 단어) 칸이 전부 채워지면 추가 입력 없이 즉시 해금되도록 개선 (`app.js`)
+3. **정답 후 Enter로 모달 닫기:** 미니게임이 해금된 상태에서 `Enter` 키를 누르면(IME 조합 중 제외) 즉시 보드로 복귀하도록 개선, 버튼에 `(Enter)` 안내 추가 (`app.js`, `index.html`)
+4. **자모 섞기 1문제 집중 + 난이도 상향:** 워밍업 2문제를 제거하고 핵심 단어 1문제만 출제하며, 보드 단어 중 쌍자음·복합모음·겹받침이 포함된 단어(`참깨`, `괴물`, `된장`)를 우선 선정 (`sync-puzzles.mjs`, `data.js`)
+5. **⑤ 단어 찾기 미니게임 추가 (총 5종):** 4×4 한글 격자에서 인접한 글자(상하좌우·대각선)를 순서대로 이어 해금 단어를 찾는 미니게임 추가 (첫 글자 힌트, 마지막 칸 되돌리기, 선택 지우기, 전용 썸네일 아이콘 포함)
+6. **저장 키 버전 업:** `kr_layers_daily_v4_`로 올려 기존 진행 상태와의 충돌 방지
 
 ## [수정한 파일]
-- `kr-hiddenlayer-web/minigame-templates.json` (신규): 미니게임 템플릿 뱅크
-- `kr-hiddenlayer-web/sync-puzzles.mjs` (신규): 생성 퍼즐 → `puzzle-archive.js` 변환 및 검증 스크립트
-- `kr-hiddenlayer-web/puzzle-archive.js` (신규, 자동 생성): `window.PUZZLE_ARCHIVE` 데이터 (8개 생성 퍼즐)
-- `kr-hiddenlayer-web/data.js`: 아카이브 로더 및 퍼즐 선택 로직으로 개편 (`classic_001` 폴백 유지)
-- `kr-hiddenlayer-web/index.html`: `puzzle-archive.js` 로드, 개발자 모드 퍼즐 선택 드롭다운 추가, 가로세로 제목 동적화
-- `kr-hiddenlayer-web/app.js`: `DATA` 동적 전환(`switchPuzzle`), 퍼즐별 저장 키, 가로세로 안내 문구 동적화
-- `kr-hiddenlayer-web/style.css`: `amber`/`moss`/`surf`/`void` 색상 별칭 및 `.dev-select` 스타일 추가
-- `kr-hiddenlayer-web/handoff.md`: 최신 상태 반영
+- `kr-hiddenlayer-web/sync-puzzles.mjs`: 자모 1문제 + 어려운 자모 우선, 공통 글자 3단어, ⑤ 단어 찾기 대상 단어 자동 배정
+- `kr-hiddenlayer-web/puzzle-archive.js`: 10개 생성 퍼즐(`gen_001`~`gen_010`) 재생성
+- `kr-hiddenlayer-web/data.js`: `classic_001` 폴백도 동일 규칙(5종 미니게임, 자모 1문제, 공통 글자 3단어)으로 최신화
+- `kr-hiddenlayer-web/index.html`: ⑤ 단어 찾기 모달 UI, 해금 카운트 `0 / 5`, `보드로 돌아가기 (Enter)`
+- `kr-hiddenlayer-web/style.css`: ⑤ 단어 찾기 격자 및 썸네일 스타일 추가
+- `kr-hiddenlayer-web/app.js`: 단어 찾기 게임 로직, 가로세로 자동 완료, 해금 후 Enter 닫기, `v4` 저장 키
+- `kr-hiddenlayer-web/handoff.md`: 최신 상태 및 GitHub 저장소 주소 기록
 
 ## [테스트 확인 사항]
-- `node kr-hiddenlayer-web/sync-puzzles.mjs` 실행: 8개 생성 퍼즐(`gen_001`~`gen_008`) 변환·무결성 검증 모두 통과
-- `node --check`: `puzzle-archive.js`, `data.js`, `app.js`, `sync-puzzles.mjs` 문법 검사 통과
-- Node VM 로드 테스트: `window.PUZZLE_ARCHIVE` 총 9개(생성 8 + 기본 1), 기본 활성화 `gen_001` (`2026-12-30`), 모든 퍼즐 16단어 중복 없음 및 4개 해금 단어 포함 확인 (`true`)
+- `node kr-hiddenlayer-web/sync-puzzles.mjs`: 10개 퍼즐 변환·검증 통과
+- `node --check`: `puzzle-archive.js`, `data.js`, `app.js` 문법 검사 통과
+- VM 통합 검증: 총 11개 퍼즐(`gen_001`~`gen_010` + `classic_001`) 모두 16단어 중복 없음, 5개 고유 해금 단어 포함, 자모 1문제, 공통 글자 3단어 조건 통과 (`true`)
 
 ## [다음 추천 작업]
-- `generate-puzzles.mjs` 실행 후 `sync-puzzles.mjs`를 한 번에 돌릴 때 새 `unlockWord`가 추가되면 `minigame-templates.json`에 템플릿을 채우도록 자동 누락 리포트 활용
+- `generate-puzzles.mjs` 자체에도 쌍자음/복합모음 가중치를 반영해 `gen_010`까지 모두 고난도 자모 단어가 배정되도록 개선
+- 단어 찾기(`wordSearch`)에 마우스/터치 드래그로 연속 선택하는 제스처 지원 추가
 - 클리어 결과 공유(이모지 그리드 복사) 버튼 추가
-- 해금 완료 시 보드 타일 뒤집기 애니메이션 및 효과음 토글 추가

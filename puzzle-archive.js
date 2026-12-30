@@ -14,17 +14,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "너구리",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "참깨",
         "rounds": [
           {
-            "answer": "사과"
-          },
-          {
-            "answer": "달빛"
-          },
-          {
-            "answer": "너구리"
+            "answer": "참깨"
           }
         ]
       },
@@ -42,7 +36,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 4,
         "cols": 3,
         "unlockAcrossHintAfterVerticals": true,
@@ -92,16 +86,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "하늘",
         "rounds": [
           {
             "words": [
               "□늘",
               "□루",
-              "□마",
-              "□얀색",
-              "은□수"
+              "□마"
             ],
             "common": "하",
             "hint": "1번째 글자"
@@ -110,14 +102,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "하□",
               "오□",
-              "바□",
-              "마□",
-              "그□"
+              "바□"
             ],
             "common": "늘",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "너구리"
       }
     },
     "finalBoard": {
@@ -186,17 +182,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "너구리",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "참깨",
         "rounds": [
           {
-            "answer": "달빛"
-          },
-          {
-            "answer": "과자"
-          },
-          {
-            "answer": "너구리"
+            "answer": "참깨"
           }
         ]
       },
@@ -214,7 +204,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 4,
         "cols": 3,
         "unlockAcrossHintAfterVerticals": true,
@@ -264,16 +254,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "사람",
         "rounds": [
           {
             "words": [
               "의□",
               "교□",
-              "□진",
-              "□과",
-              "역□"
+              "□진"
             ],
             "common": "사",
             "hint": "1번째 글자"
@@ -282,14 +270,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "사□",
               "바□",
-              "보□",
-              "다□쥐",
-              "가□"
+              "보□"
             ],
             "common": "람",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "너구리"
       }
     },
     "finalBoard": {
@@ -358,17 +350,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "너구리",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "참깨",
         "rounds": [
           {
-            "answer": "과자"
-          },
-          {
-            "answer": "토끼"
-          },
-          {
-            "answer": "너구리"
+            "answer": "참깨"
           }
         ]
       },
@@ -386,7 +372,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 4,
         "cols": 3,
         "unlockAcrossHintAfterVerticals": true,
@@ -436,16 +422,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "하늘",
         "rounds": [
           {
             "words": [
               "□늘",
               "□루",
-              "□마",
-              "□얀색",
-              "은□수"
+              "□마"
             ],
             "common": "하",
             "hint": "1번째 글자"
@@ -454,14 +438,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "하□",
               "오□",
-              "바□",
-              "마□",
-              "그□"
+              "바□"
             ],
             "common": "늘",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "너구리"
       }
     },
     "finalBoard": {
@@ -530,17 +518,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "배추",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "괴물",
         "rounds": [
           {
-            "answer": "토끼"
-          },
-          {
-            "answer": "바다"
-          },
-          {
-            "answer": "배추"
+            "answer": "괴물"
           }
         ]
       },
@@ -558,7 +540,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
@@ -598,16 +580,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "하늘",
         "rounds": [
           {
             "words": [
               "□늘",
               "□루",
-              "□마",
-              "□얀색",
-              "은□수"
+              "□마"
             ],
             "common": "하",
             "hint": "1번째 글자"
@@ -616,14 +596,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "하□",
               "오□",
-              "바□",
-              "마□",
-              "그□"
+              "바□"
             ],
             "common": "늘",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "대구"
       }
     },
     "finalBoard": {
@@ -690,17 +674,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "배추",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "괴물",
         "rounds": [
           {
-            "answer": "바다"
-          },
-          {
-            "answer": "구름"
-          },
-          {
-            "answer": "배추"
+            "answer": "괴물"
           }
         ]
       },
@@ -718,7 +696,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
@@ -758,16 +736,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "사람",
         "rounds": [
           {
             "words": [
               "의□",
               "교□",
-              "□진",
-              "□과",
-              "역□"
+              "□진"
             ],
             "common": "사",
             "hint": "1번째 글자"
@@ -776,14 +752,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "사□",
               "바□",
-              "보□",
-              "다□쥐",
-              "가□"
+              "보□"
             ],
             "common": "람",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "국민"
       }
     },
     "finalBoard": {
@@ -850,17 +830,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "배추",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "괴물",
         "rounds": [
           {
-            "answer": "구름"
-          },
-          {
-            "answer": "모자"
-          },
-          {
-            "answer": "배추"
+            "answer": "괴물"
           }
         ]
       },
@@ -878,7 +852,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
@@ -918,16 +892,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "회사",
         "rounds": [
           {
             "words": [
               "사□",
               "기□",
-              "□의",
-              "교□",
-              "□전"
+              "□의"
             ],
             "common": "회",
             "hint": "1번째 글자"
@@ -936,14 +908,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "의□",
               "교□",
-              "□진",
-              "□과",
-              "역□"
+              "□진"
             ],
             "common": "사",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "공무"
       }
     },
     "finalBoard": {
@@ -1012,17 +988,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "김치",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "된장",
         "rounds": [
           {
-            "answer": "모자"
-          },
-          {
-            "answer": "연필"
-          },
-          {
-            "answer": "김치"
+            "answer": "된장"
           }
         ]
       },
@@ -1040,7 +1010,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
@@ -1080,16 +1050,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "회사",
         "rounds": [
           {
             "words": [
               "사□",
               "기□",
-              "□의",
-              "교□",
-              "□전"
+              "□의"
             ],
             "common": "회",
             "hint": "1번째 글자"
@@ -1098,14 +1066,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "의□",
               "교□",
-              "□진",
-              "□과",
-              "역□"
+              "□진"
             ],
             "common": "사",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "순두부"
       }
     },
     "finalBoard": {
@@ -1170,17 +1142,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "김치",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "된장",
         "rounds": [
           {
-            "answer": "달빛"
-          },
-          {
-            "answer": "과자"
-          },
-          {
-            "answer": "김치"
+            "answer": "된장"
           }
         ]
       },
@@ -1198,7 +1164,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
@@ -1238,16 +1204,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "수박",
         "rounds": [
           {
             "words": [
               "박□",
               "호□",
-              "가□",
-              "□영",
-              "□학"
+              "가□"
             ],
             "common": "수",
             "hint": "1번째 글자"
@@ -1256,14 +1220,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "수□",
               "호□",
-              "□수",
-              "대□",
-              "□물관"
+              "□수"
             ],
             "common": "박",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "순두부"
       }
     },
     "finalBoard": {
@@ -1328,17 +1296,11 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "김치",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "된장",
         "rounds": [
           {
-            "answer": "우산"
-          },
-          {
-            "answer": "사과"
-          },
-          {
-            "answer": "김치"
+            "answer": "된장"
           }
         ]
       },
@@ -1356,7 +1318,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
@@ -1396,16 +1358,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "수박",
         "rounds": [
           {
             "words": [
               "박□",
               "호□",
-              "가□",
-              "□영",
-              "□학"
+              "가□"
             ],
             "common": "수",
             "hint": "1번째 글자"
@@ -1414,14 +1374,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "수□",
               "호□",
-              "□수",
-              "대□",
-              "□물관"
+              "□수"
             ],
             "common": "박",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "동대구"
       }
     },
     "finalBoard": {
@@ -1486,15 +1450,9 @@ window.PUZZLE_ARCHIVE = [
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "제기",
         "rounds": [
-          {
-            "answer": "사과"
-          },
-          {
-            "answer": "달빛"
-          },
           {
             "answer": "제기"
           }
@@ -1514,7 +1472,7 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
@@ -1554,16 +1512,14 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "수박",
         "rounds": [
           {
             "words": [
               "박□",
               "호□",
-              "가□",
-              "□영",
-              "□학"
+              "가□"
             ],
             "common": "수",
             "hint": "1번째 글자"
@@ -1572,14 +1528,18 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "수□",
               "호□",
-              "□수",
-              "대□",
-              "□물관"
+              "□수"
             ],
             "common": "박",
             "hint": "2번째 글자"
           }
         ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        "gridSize": 4,
+        "unlockWord": "가락"
       }
     },
     "finalBoard": {

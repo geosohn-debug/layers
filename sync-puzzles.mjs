@@ -53,14 +53,33 @@ function hashString(str) {
   return h;
 }
 
-function pickWarmups(warmups, excludeSet, count, seedStr) {
-  const candidates = warmups.filter((w) => !excludeSet.has(normalize(w)));
-  const start = candidates.length > 0 ? hashString(seedStr) % candidates.length : 0;
-  const result = [];
-  for (let i = 0; i < candidates.length && result.length < count; i += 1) {
-    result.push(candidates[(start + i) % candidates.length]);
-  }
-  return result;
+function hasHardJamo(word) {
+  const doubleCho = new Set([1, 4, 8, 10, 13]); // ㄲ, ㄸ, ㅃ, ㅆ, ㅉ
+  const compJung = new Set([9, 10, 11, 14, 15, 16, 19]); // ㅘ, ㅙ, ㅚ, ㅝ, ㅞ, ㅟ, ㅢ
+  const compJong = new Set([2, 3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 18, 20]); // ㄲ, ㄳ, ㄵ, ㄶ, ㄺ..ㅄ, ㅆ
+  return Array.from(normalize(word)).some((ch) => {
+    const code = ch.charCodeAt(0);
+    if (code < HANGUL_BASE || code > HANGUL_END) return false;
+    const offset = code - HANGUL_BASE;
+    const cho = Math.floor(offset / 588);
+    const jung = Math.floor((offset % 588) / 28);
+    const jong = offset % 28;
+    return doubleCho.has(cho) || compJung.has(jung) || compJong.has(jong);
+  });
+}
+
+function isHangulWord(word) {
+  return /^[가-힣]+$/.test(normalize(word));
+}
+
+function pickWordSearchTarget(allWords, usedSet, seedStr) {
+  const candidates = allWords.filter(
+    (w) => !usedSet.has(w) && isHangulWord(w) && w.length >= 2 && w.length <= 4
+  );
+  if (candidates.length === 0) return null;
+  // 3~4글자 단어를 우선 선택해 4×4 단어 찾기 재미 확보
+  candidates.sort((a, b) => b.length - a.length || (hashString(seedStr + a) - hashString(seedStr + b)));
+  return candidates[0];
 }
 
 function validateCrossword(unlockWord, cw) {
@@ -103,10 +122,18 @@ function convertPuzzle(raw, index, templates) {
     }
   }
 
-  // ① 자모 섞기
-  const jamoWord = normalize(unlock.jamoMix);
-  const warmups = pickWarmups(templates.jamoWarmups || [], uniqueWords, 2, `${raw.id}_jamo`);
-  const jamoRounds = [...warmups, jamoWord].map((answer) => ({ answer }));
+  // ① 자모 섞기 (정답 1문제 집중 + 쌍자음/복합모음/겹받침 단어 우선 선정)
+  const otherUnlockSet = new Set(
+    ["chosung", "crossword", "commonChar"].map((k) => normalize(unlock[k]))
+  );
+  let jamoWord = normalize(unlock.jamoMix);
+  if (!hasHardJamo(jamoWord)) {
+    const hardCandidate = allWords.find(
+      (w) => !otherUnlockSet.has(w) && isHangulWord(w) && w.length >= 2 && w.length <= 4 && hasHardJamo(w)
+    );
+    if (hardCandidate) jamoWord = hardCandidate;
+  }
+  const jamoRounds = [{ answer: jamoWord }];
 
   // ② 초성 퀴즈
   const chosungWord = normalize(unlock.chosung);
@@ -131,7 +158,7 @@ function convertPuzzle(raw, index, templates) {
   validateCrossword(cwWord, cwTpl);
   const verticalCount = cwTpl.clues.filter((c) => c.direction === "down").length;
 
-  // ④ 공통 글자 추리
+  // ④ 공통 글자 추리 (제시어 3개로 난이도 상향)
   const commonWord = normalize(unlock.commonChar);
   const commonChars = Array.from(commonWord);
   const commonRounds = commonChars.map((ch, idx) => {
@@ -142,13 +169,20 @@ function convertPuzzle(raw, index, templates) {
       );
     }
     return {
-      words: words.slice(0, 5),
+      words: words.slice(0, 3),
       common: ch,
       hint: `${idx + 1}번째 글자`
     };
   });
   if (commonRounds.map((r) => r.common).join("") !== commonWord) {
     throw new Error(`${raw.id}: commonChar 조합 불일치`);
+  }
+
+  // ⑤ 단어 찾기 (4×4 격자에서 인접한 글자를 이어 단어 완성)
+  const usedForMinigames = new Set([jamoWord, chosungWord, cwWord, commonWord]);
+  const wsWord = pickWordSearchTarget(allWords, usedForMinigames, raw.id);
+  if (!wsWord) {
+    throw new Error(`${raw.id}: wordSearch용 해금 단어를 찾을 수 없습니다.`);
   }
 
   // 날짜는 오늘부터 순차 배정(생성 데이터 순서대로 1일 1퍼즐용 메타데이터)
@@ -168,7 +202,7 @@ function convertPuzzle(raw, index, templates) {
     minigames: {
       jamoMix: {
         title: "자모 섞기",
-        subtitle: "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        subtitle: "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         unlockWord: jamoWord,
         rounds: jamoRounds
       },
@@ -180,7 +214,7 @@ function convertPuzzle(raw, index, templates) {
       },
       crossword: {
         title: "미니 가로세로",
-        subtitle: `세로 단어 ${verticalCount}개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.`,
+        subtitle: `세로 단어 ${verticalCount}개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.`,
         rows: cwTpl.rows,
         cols: cwTpl.cols,
         unlockAcrossHintAfterVerticals: cwTpl.unlockAcrossHintAfterVerticals !== false,
@@ -189,9 +223,15 @@ function convertPuzzle(raw, index, templates) {
       },
       commonChar: {
         title: "공통 글자 추리",
-        subtitle: "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        subtitle: "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         unlockWord: commonWord,
         rounds: commonRounds
+      },
+      wordSearch: {
+        title: "단어 찾기",
+        subtitle: "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        gridSize: 4,
+        unlockWord: wsWord
       }
     },
     finalBoard: {

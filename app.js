@@ -262,15 +262,20 @@
   // =========================================================
   let DATA = window.PUZZLE_DATA;
   const STORAGE_KEY_STATS = "kr_layers_stats_v3";
-  const STORAGE_KEY_DAILY_PREFIX = "kr_layers_daily_v3_";
+  const STORAGE_KEY_DAILY_PREFIX = "kr_layers_daily_v4_";
   const STORAGE_KEY_SELECTED_PUZZLE = window.PUZZLE_SELECTED_KEY || "kr_layers_selected_puzzle";
-  const MINIGAME_ORDER = ["jamoMix", "chosung", "crossword", "commonChar"];
+  const MINIGAME_ORDER = ["jamoMix", "chosung", "crossword", "commonChar", "wordSearch"];
   const MINIGAME_LABELS = {
     jamoMix: "① 자모 섞기",
     chosung: "② 초성 퀴즈",
     crossword: "③ 가로세로",
-    commonChar: "④ 공통 글자"
+    commonChar: "④ 공통 글자",
+    wordSearch: "⑤ 단어 찾기"
   };
+
+  function getActiveMinigameKeys() {
+    return MINIGAME_ORDER.filter((key) => Boolean(DATA && DATA.minigames && DATA.minigames[key]));
+  }
 
   function getTodayKey() {
     const keyPart = DATA && (DATA.id || DATA.date) ? (DATA.id || DATA.date) : "default";
@@ -294,7 +299,7 @@
 
   function getWordToMinigameMap() {
     const map = {};
-    MINIGAME_ORDER.forEach((key) => {
+    getActiveMinigameKeys().forEach((key) => {
       map[HangulUtil.normalize(DATA.minigames[key].unlockWord)] = key;
     });
     return map;
@@ -329,7 +334,8 @@
         jamoMix: false,
         chosung: false,
         crossword: false,
-        commonChar: false
+        commonChar: false,
+        wordSearch: false
       },
       progress: {
         jamoMix: 0,
@@ -426,6 +432,14 @@
       activeClueId: null,
       gridCells: []
     },
+    ws: {
+      puzzleKey: null,
+      size: 4,
+      grid: [],
+      answerPath: [],
+      selectedPath: [],
+      hintShown: false
+    },
     selectedWords: []
   };
 
@@ -485,7 +499,7 @@
   }
 
   function getUnlockedCount() {
-    return MINIGAME_ORDER.filter((key) => state.daily.unlocked[key]).length;
+    return getActiveMinigameKeys().filter((key) => state.daily.unlocked[key]).length;
   }
 
   function renderHeaderStats() {
@@ -493,7 +507,7 @@
     if (DATA.id) metaParts.push(DATA.id);
     if (typeof DATA.score === "number") metaParts.push(`미끼 점수 ${DATA.score}`);
     $("puzzle-date").textContent = metaParts.join(" · ");
-    $("stat-unlocked").textContent = `${getUnlockedCount()} / 4`;
+    $("stat-unlocked").textContent = `${getUnlockedCount()} / ${getActiveMinigameKeys().length}`;
     $("stat-streak").textContent = `${state.stats.streak}일`;
     $("stat-clears").textContent = `${state.stats.clears}회`;
   }
@@ -514,6 +528,9 @@
       $("modal-progress").textContent = doneAll
         ? "완료"
         : `세로 ${solvedVerticals} / ${verticalClues.length}`;
+    } else if (gameKey === "wordSearch") {
+      const len = Array.from(HangulUtil.normalize(cfg.unlockWord)).length;
+      $("modal-progress").textContent = state.daily.unlocked.wordSearch ? "완료" : `${len}글자 찾기`;
     } else {
       const total = cfg.rounds.length;
       const solved = state.daily.unlocked[gameKey];
@@ -527,7 +544,8 @@
   function openMinigameModal(gameKey) {
     state.activeModalGame = gameKey;
     MINIGAME_ORDER.forEach((key) => {
-      $(`game-${key}`).classList.toggle("hidden", key !== gameKey);
+      const viewEl = $(`game-${key}`);
+      if (viewEl) viewEl.classList.toggle("hidden", key !== gameKey);
     });
     $("minigame-modal").classList.remove("hidden");
     updateModalHeader(gameKey);
@@ -545,6 +563,9 @@
     } else if (gameKey === "commonChar") {
       renderCommonCharGame();
       if (!state.daily.unlocked.commonChar) $("common-input").focus();
+    } else if (gameKey === "wordSearch") {
+      ensureWordSearchGrid();
+      renderWordSearchGame();
     }
   }
 
@@ -843,8 +864,8 @@
     $("cw-subtitle").textContent = cfg.subtitle;
     $("cw-solved-pill").classList.toggle("hidden", !solved);
     $("cw-rule-note").textContent = acrossLocked
-      ? `세로 단어 ${verticalCountForNote}개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.`
-      : `가로 힌트가 공개되었습니다! "${cfg.unlockWord}" 칸을 확인해 입력하세요.`;
+      ? `세로 단어 ${verticalCountForNote}개를 모두 맞히면 가로(해금 단어)가 자동 완성됩니다.`
+      : `모든 글자가 완성되었습니다! 해금 단어: "${cfg.unlockWord}"`;
 
     const gridEl = $("cw-grid");
     gridEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
@@ -989,9 +1010,25 @@
       saveDaily();
       updateModalHeader("crossword");
 
+      const acrossClue = cfg.clues.find((c) => c.isUnlockTarget);
+      const acrossFilled = acrossClue
+        ? getClueCoords(acrossClue).every((pt) => isCellSolved(pt.row, pt.col))
+        : false;
+
       if (activeClue.isUnlockTarget && !state.daily.unlocked.crossword) {
         markMinigameUnlocked("crossword");
-        setFeedback("cw-feedback", `정답! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+        setFeedback("cw-feedback", `정답! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다. (Enter로 닫기)`, "success");
+      } else if (acrossClue && acrossFilled && !state.daily.unlocked.crossword) {
+        if (!state.daily.crosswordSolvedIds.includes(acrossClue.id)) {
+          state.daily.crosswordSolvedIds.push(acrossClue.id);
+        }
+        state.cw.activeClueId = acrossClue.id;
+        markMinigameUnlocked("crossword");
+        setFeedback(
+          "cw-feedback",
+          `모든 글자가 채워져 "${cfg.unlockWord}"이(가) 자동 해금되었습니다! (Enter로 닫기)`,
+          "success"
+        );
       } else {
         const nextVertical = cfg.clues.find(
           (c) => c.direction === "down" && !state.daily.crosswordSolvedIds.includes(c.id)
@@ -999,9 +1036,8 @@
         if (nextVertical) {
           state.cw.activeClueId = nextVertical.id;
           setFeedback("cw-feedback", `"${activeClue.answer}" 정답! 다음 세로 단어로 이동합니다.`, "success");
-        } else {
-          const acrossClue = cfg.clues.find((c) => c.isUnlockTarget);
-          if (acrossClue) state.cw.activeClueId = acrossClue.id;
+        } else if (acrossClue) {
+          state.cw.activeClueId = acrossClue.id;
           setFeedback("cw-feedback", "세로 단어 완료! 이제 가로(해금 단어) 힌트가 공개되었습니다.", "success");
         }
       }
@@ -1114,6 +1150,194 @@
   }
 
   // =========================================================
+  // 8-2. ⑤ 단어 찾기 (4×4 인접 글자 연결 퍼즐)
+  // =========================================================
+  const WS_DISTRACTOR_POOL = Array.from(
+    "가나다라마바사아자차카타파하고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후기니디리미비시이지치키티피히개내대래매배새애재채"
+  );
+
+  function createSeededRng(seedStr) {
+    let seed = 0;
+    for (let i = 0; i < seedStr.length; i += 1) {
+      seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+    }
+    return () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+
+  function buildWordSearchBoard(word, size, seedStr) {
+    const chars = Array.from(HangulUtil.normalize(word));
+    const rng = createSeededRng(seedStr);
+    const dirs = [
+      [-1, -1], [-1, 0], [-1, 1],
+      [0, -1],           [0, 1],
+      [1, -1],  [1, 0],  [1, 1]
+    ];
+
+    let foundPath = null;
+    for (let attempt = 0; attempt < 80 && !foundPath; attempt += 1) {
+      const startR = Math.floor(rng() * size);
+      const startC = Math.floor(rng() * size);
+      const path = [{ r: startR, c: startC }];
+      const visited = new Set([`${startR},${startC}`]);
+
+      const dfs = (r, c, depth) => {
+        if (depth === chars.length) return true;
+        const shuffledDirs = dirs.slice().sort(() => rng() - 0.5);
+        for (const [dr, dc] of shuffledDirs) {
+          const nr = r + dr;
+          const nc = c + dc;
+          const key = `${nr},${nc}`;
+          if (nr < 0 || nr >= size || nc < 0 || nc >= size || visited.has(key)) continue;
+          visited.add(key);
+          path.push({ r: nr, c: nc });
+          if (dfs(nr, nc, depth + 1)) return true;
+          path.pop();
+          visited.delete(key);
+        }
+        return false;
+      };
+
+      if (dfs(startR, startC, 1)) {
+        foundPath = path;
+      }
+    }
+
+    if (!foundPath) {
+      foundPath = chars.map((_, idx) => ({ r: 0, c: idx % size }));
+    }
+
+    const answerCharSet = new Set(chars);
+    const distractors = WS_DISTRACTOR_POOL.filter((ch) => !answerCharSet.has(ch));
+    const grid = Array.from({ length: size }, () =>
+      Array.from({ length: size }, () => distractors[Math.floor(rng() * distractors.length)] || "가")
+    );
+
+    foundPath.forEach((pt, idx) => {
+      grid[pt.r][pt.c] = chars[idx];
+    });
+
+    return { grid, answerPath: foundPath };
+  }
+
+  function ensureWordSearchGrid() {
+    const cfg = DATA.minigames.wordSearch;
+    if (!cfg) return;
+    const key = `${DATA.id || DATA.date}_${cfg.unlockWord}`;
+    if (state.ws.puzzleKey === key) return;
+    const size = cfg.gridSize || 4;
+    const built = buildWordSearchBoard(cfg.unlockWord, size, key);
+    state.ws.puzzleKey = key;
+    state.ws.size = size;
+    state.ws.grid = built.grid;
+    state.ws.answerPath = built.answerPath;
+    state.ws.selectedPath = [];
+    state.ws.hintShown = false;
+    setFeedback("ws-feedback", "", "");
+  }
+
+  function isAdjacentCell(a, b) {
+    return Math.abs(a.r - b.r) <= 1 && Math.abs(a.c - b.c) <= 1 && !(a.r === b.r && a.c === b.c);
+  }
+
+  function renderWordSearchGame() {
+    const cfg = DATA.minigames.wordSearch;
+    if (!cfg) return;
+    const solved = Boolean(state.daily.unlocked.wordSearch);
+    const targetWord = HangulUtil.normalize(cfg.unlockWord);
+    const targetLen = Array.from(targetWord).length;
+
+    $("ws-subtitle").textContent = cfg.subtitle;
+    $("ws-solved-pill").classList.toggle("hidden", !solved);
+    $("ws-length-badge").textContent = `찾을 단어: ${targetLen}글자`;
+    $("ws-hint-btn").disabled = solved || state.ws.hintShown;
+    $("ws-clear-btn").disabled = solved || state.ws.selectedPath.length === 0;
+
+    const currentText = state.ws.selectedPath.map((pt) => state.ws.grid[pt.r][pt.c]).join("");
+    $("ws-current-word").textContent = solved ? targetWord : (currentText || "-");
+
+    const gridEl = $("ws-grid");
+    gridEl.style.gridTemplateColumns = `repeat(${state.ws.size}, 1fr)`;
+    gridEl.innerHTML = "";
+
+    const activePath = solved ? state.ws.answerPath : state.ws.selectedPath;
+    const startHint = state.ws.hintShown && state.ws.answerPath.length > 0 ? state.ws.answerPath[0] : null;
+
+    for (let r = 0; r < state.ws.size; r += 1) {
+      for (let c = 0; c < state.ws.size; c += 1) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ws-cell";
+        btn.textContent = state.ws.grid[r][c];
+        const pathIdx = activePath.findIndex((pt) => pt.r === r && pt.c === c);
+
+        if (solved) {
+          if (pathIdx !== -1) btn.classList.add("is-solved");
+          btn.disabled = true;
+        } else {
+          if (pathIdx !== -1) {
+            btn.classList.add("is-selected");
+            if (pathIdx === activePath.length - 1) btn.classList.add("is-last");
+          } else if (startHint && startHint.r === r && startHint.c === c) {
+            btn.classList.add("is-hint-start");
+          }
+
+          btn.addEventListener("click", () => handleWordSearchCellClick(r, c));
+        }
+        gridEl.appendChild(btn);
+      }
+    }
+
+    if (solved && $("ws-feedback").textContent === "") {
+      setFeedback("ws-feedback", `완료! 핵심 단어 "${targetWord}"을(를) 찾았습니다. (Enter로 닫기)`, "success");
+    }
+  }
+
+  function handleWordSearchCellClick(r, c) {
+    if (state.daily.unlocked.wordSearch) return;
+    const cfg = DATA.minigames.wordSearch;
+    const targetWord = HangulUtil.normalize(cfg.unlockWord);
+    const path = state.ws.selectedPath;
+    const existingIdx = path.findIndex((pt) => pt.r === r && pt.c === c);
+
+    if (existingIdx !== -1) {
+      if (existingIdx === path.length - 1) {
+        path.pop();
+        setFeedback("ws-feedback", "", "");
+      } else {
+        setFeedback("ws-feedback", "이미 선택한 글자입니다. 마지막 글자부터 되돌릴 수 있어요.", "warning");
+      }
+      renderWordSearchGame();
+      return;
+    }
+
+    if (path.length > 0 && !isAdjacentCell(path[path.length - 1], { r, c })) {
+      setFeedback("ws-feedback", "직전 글자와 상하좌우·대각선으로 붙은 칸만 선택할 수 있습니다.", "warning");
+      return;
+    }
+
+    path.push({ r, c });
+    const current = path.map((pt) => state.ws.grid[pt.r][pt.c]).join("");
+
+    if (current === targetWord) {
+      markMinigameUnlocked("wordSearch");
+      setFeedback("ws-feedback", `정답! 핵심 단어 "${targetWord}"을(를) 찾았습니다! (Enter로 닫기)`, "success");
+      renderWordSearchGame();
+      return;
+    }
+
+    if (Array.from(current).length >= Array.from(targetWord).length) {
+      setFeedback("ws-feedback", `"${current}"은(는) 정답이 아닙니다. 다시 이어 보세요!`, "error");
+      state.ws.selectedPath = [];
+    } else {
+      setFeedback("ws-feedback", "", "");
+    }
+    renderWordSearchGame();
+  }
+
+  // =========================================================
   // 9. 메인 화면: 4x4 Final Board
   // =========================================================
   function buildMinigameThumbnail(miniKey) {
@@ -1195,6 +1419,32 @@
             <span class="thumb-common-cell"></span>
             <span class="thumb-common-cell"></span>
           </div>
+        </div>
+      `;
+    }
+
+    if (miniKey === "wordSearch") {
+      return `
+        <div class="tile-thumb" aria-hidden="true">
+          <svg class="thumb-ws-svg" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="20" y="6" width="10" height="10" rx="2" fill="#10b981"/>
+            <rect x="34" y="6" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="48" y="6" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="6" y="20" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="20" y="20" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="34" y="20" width="10" height="10" rx="2" fill="#10b981"/>
+            <rect x="48" y="20" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="6" y="34" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="20" y="34" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="34" y="34" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="48" y="34" width="10" height="10" rx="2" fill="#f59e0b"/>
+            <rect x="6" y="48" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="20" y="48" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="34" y="48" width="10" height="10" rx="2" fill="#334155"/>
+            <rect x="48" y="48" width="10" height="10" rx="2" fill="#334155"/>
+            <path d="M25 11 L39 25 L53 39" stroke="#ecfdf5" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+          </svg>
         </div>
       `;
     }
@@ -1361,6 +1611,9 @@
     state.daily.final.wordOrder = shuffleArray(getAllBoardWords());
     state.selectedWords = [];
     state.jamo.roundLoaded = -1;
+    state.ws.puzzleKey = null;
+    state.ws.selectedPath = [];
+    state.ws.hintShown = false;
     const firstVertical = DATA.minigames.crossword.clues.find((c) => c.direction === "down");
     state.cw.activeClueId = firstVertical ? firstVertical.id : DATA.minigames.crossword.clues[0].id;
     saveDaily();
@@ -1369,6 +1622,7 @@
     setFeedback("chosung-feedback", "", "");
     setFeedback("cw-feedback", "", "");
     setFeedback("common-feedback", "", "");
+    setFeedback("ws-feedback", "", "");
     setFeedback("board-feedback", "오늘 진행 상태가 초기화되었습니다.", "warning");
 
     renderHeaderStats();
@@ -1388,13 +1642,13 @@
   }
 
   function devUnlockAll() {
-    MINIGAME_ORDER.forEach((key) => {
+    getActiveMinigameKeys().forEach((key) => {
       state.daily.unlocked[key] = true;
     });
     saveDaily();
     renderHeaderStats();
     renderFinalBoard();
-    setFeedback("board-feedback", "[DEV] 4개 핵심 단어가 모두 해금되었습니다.", "success");
+    setFeedback("board-feedback", `[DEV] ${getActiveMinigameKeys().length}개 핵심 단어가 모두 해금되었습니다.`, "success");
   }
 
   function getPuzzleArchive() {
@@ -1461,12 +1715,16 @@
     state.jamo.pool = [];
     state.jamo.selectedIndices = [];
     state.cw.activeClueId = null;
+    state.ws.puzzleKey = null;
+    state.ws.selectedPath = [];
+    state.ws.hintShown = false;
     buildCrosswordGrid();
 
     setFeedback("jamo-feedback", "", "");
     setFeedback("chosung-feedback", "", "");
     setFeedback("cw-feedback", "", "");
     setFeedback("common-feedback", "", "");
+    setFeedback("ws-feedback", "", "");
     setFeedback("board-feedback", `퍼즐 [${DATA.id}]을(를) 불러왔습니다.`, "success");
 
     renderHeaderStats();
@@ -1525,7 +1783,20 @@
       if (e.target === $("minigame-modal")) closeMinigameModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && state.activeModalGame) closeMinigameModal();
+      if (!state.activeModalGame) return;
+      if (e.key === "Escape") {
+        closeMinigameModal();
+        return;
+      }
+      if (
+        e.key === "Enter" &&
+        !e.isComposing &&
+        e.keyCode !== 229 &&
+        state.daily.unlocked[state.activeModalGame]
+      ) {
+        e.preventDefault();
+        closeMinigameModal();
+      }
     });
 
     // ① 자모 섞기
@@ -1551,6 +1822,18 @@
 
     // ④ 공통 글자 추리
     attachImeSafeEnter($("common-input"), submitCommonChar);
+
+    // ⑤ 단어 찾기
+    $("ws-hint-btn").addEventListener("click", () => {
+      state.ws.hintShown = true;
+      renderWordSearchGame();
+      setFeedback("ws-feedback", "첫 글자 위치(초록색 칸)가 표시되었습니다!", "warning");
+    });
+    $("ws-clear-btn").addEventListener("click", () => {
+      state.ws.selectedPath = [];
+      setFeedback("ws-feedback", "", "");
+      renderWordSearchGame();
+    });
 
     // Final Board 컨트롤
     $("board-shuffle-btn").addEventListener("click", () => {

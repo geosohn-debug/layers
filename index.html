@@ -20,7 +20,7 @@
       <div class="header-stats">
         <div class="stat-chip">
           <span class="stat-label">해금</span>
-          <strong class="stat-value" id="stat-unlocked">0 / 4</strong>
+          <strong class="stat-value" id="stat-unlocked">0 / 5</strong>
         </div>
         <div class="stat-chip">
           <span class="stat-label">연승</span>
@@ -83,7 +83,7 @@
       <span class="dev-label">DEV</span>
       <button type="button" class="btn btn-ghost btn-sm" id="dev-reset-today-btn">오늘 진행 초기화</button>
       <button type="button" class="btn btn-ghost btn-sm" id="dev-reset-all-btn">전체 기록(연승 포함) 초기화</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="dev-unlock-all-btn">4개 모두 해금</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="dev-unlock-all-btn">모두 해금</button>
     </div>
   </div>
 
@@ -212,8 +212,34 @@
         <div class="feedback" id="common-feedback" role="status" aria-live="polite"></div>
       </article>
 
+      <!-- ⑤ 단어 찾기 -->
+      <article id="game-wordSearch" class="minigame-view hidden">
+        <div class="game-head">
+          <div>
+            <h2 class="game-title">⑤ 단어 찾기</h2>
+            <p class="game-subtitle" id="ws-subtitle"></p>
+          </div>
+          <span class="solved-pill hidden" id="ws-solved-pill">해금 완료</span>
+        </div>
+
+        <div class="ws-meta-row">
+          <span class="ws-length-badge" id="ws-length-badge">-</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="ws-hint-btn">첫 글자 힌트</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="ws-clear-btn">선택 지우기</button>
+        </div>
+
+        <div class="ws-preview-box">
+          <span class="jamo-preview-label">이어진 단어</span>
+          <div class="ws-current-word" id="ws-current-word">-</div>
+        </div>
+
+        <div class="ws-grid" id="ws-grid" role="group" aria-label="4x4 단어 찾기 격자"></div>
+
+        <div class="feedback" id="ws-feedback" role="status" aria-live="polite"></div>
+      </article>
+
       <div class="modal-footer hidden" id="modal-unlocked-footer">
-        <button type="button" class="btn btn-success" id="modal-return-btn">보드로 돌아가기</button>
+        <button type="button" class="btn btn-success" id="modal-return-btn">보드로 돌아가기 (Enter)</button>
       </div>
     </div>
   </div>

@@ -1144,6 +1144,106 @@ body {
   cursor: pointer;
 }
 
+/* 썸네일 ⑤: 단어 찾기 (4x4 연결 경로) */
+.thumb-ws-svg {
+  width: 58px;
+  height: 58px;
+}
+
+/* ⑤ 단어 찾기 게임 UI */
+.ws-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ws-length-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.ws-preview-box {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.ws-current-word {
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  min-height: 2.2rem;
+}
+
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.ws-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 #cbd5e1;
+  transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.ws-cell:hover:not(:disabled) {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.ws-cell.is-selected {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary-hover);
+  box-shadow: 0 3px 0 #1e40af;
+}
+
+.ws-cell.is-last {
+  background: #f59e0b;
+  color: #ffffff;
+  border-color: #d97706;
+  box-shadow: 0 3px 0 #b45309;
+}
+
+.ws-cell.is-hint-start {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.ws-cell.is-solved {
+  background: var(--success);
+  color: #ffffff;
+  border-color: var(--success-hover);
+  box-shadow: 0 3px 0 #065f46;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

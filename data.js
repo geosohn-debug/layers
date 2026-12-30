@@ -10,11 +10,9 @@
     minigames: {
       jamoMix: {
         title: "자모 섞기",
-        subtitle: "흩어진 자모를 조합해 3개 단어를 차례대로 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        subtitle: "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         unlockWord: "파인애플",
         rounds: [
-          { answer: "과자" },
-          { answer: "토끼" },
           { answer: "파인애플" }
         ]
       },
@@ -28,7 +26,7 @@
       },
       crossword: {
         title: "미니 가로세로",
-        subtitle: "세로 단어 3개를 모두 맞히면 가로(해금 단어) 힌트가 공개됩니다.",
+        subtitle: "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         rows: 4,
         cols: 3,
         unlockAcrossHintAfterVerticals: true,
@@ -78,25 +76,31 @@
       },
       commonChar: {
         title: "공통 글자 추리",
-        subtitle: "각 문제의 공통 글자를 순서대로 모아 핵심 단어를 완성하세요.",
+        subtitle: "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         unlockWord: "마술사",
         rounds: [
           {
-            words: ["□법", "□음", "□늘", "□라톤", "□지막"],
+            words: ["□법", "□음", "□늘"],
             common: "마",
             hint: "1번째 글자"
           },
           {
-            words: ["미□", "예□", "기□", "수□", "□래"],
+            words: ["미□", "예□", "기□"],
             common: "술",
             hint: "2번째 글자"
           },
           {
-            words: ["의□", "교□", "□진", "□과", "역□"],
+            words: ["의□", "교□", "□진"],
             common: "사",
             hint: "3번째 글자"
           }
         ]
+      },
+      wordSearch: {
+        title: "단어 찾기",
+        subtitle: "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
+        gridSize: 4,
+        unlockWord: "열기구"
       }
     },
     finalBoard: {
