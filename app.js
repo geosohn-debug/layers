@@ -264,6 +264,7 @@
   const STORAGE_KEY_STATS = "kr_layers_stats_v3";
   const STORAGE_KEY_DAILY_PREFIX = "kr_layers_daily_v4_";
   const STORAGE_KEY_SELECTED_PUZZLE = window.PUZZLE_SELECTED_KEY || "kr_layers_selected_puzzle";
+  const STORAGE_KEY_ONBOARDING = "kr_layers_onboarding_seen_v1";
   const MINIGAME_ORDER = ["jamoMix", "chosung", "crossword", "commonChar", "wordSearch"];
   const MINIGAME_LABELS = {
     jamoMix: "① 자모 섞기",
@@ -1788,6 +1789,107 @@
     }
   }
 
+  function setupOnboarding() {
+    const modal = $("onboarding-modal");
+    const slides = Array.from(document.querySelectorAll(".ob-slide"));
+    const dotsWrap = $("ob-dots");
+    const stepLabel = $("ob-step-label");
+    const prevBtn = $("ob-prev-btn");
+    const nextBtn = $("ob-next-btn");
+    const skipBtn = $("ob-skip-btn");
+    const closeBtn = $("ob-close-btn");
+    const openBtn = $("help-open-btn");
+    if (!modal || slides.length === 0) return;
+
+    let step = 0;
+
+    const renderStep = () => {
+      slides.forEach((s, idx) => s.classList.toggle("is-active", idx === step));
+      stepLabel.textContent = `${step + 1} / ${slides.length}`;
+      prevBtn.disabled = step === 0;
+      nextBtn.textContent = step === slides.length - 1 ? "시작하기" : "다음 ›";
+
+      dotsWrap.innerHTML = "";
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `ob-dot${idx === step ? " is-active" : ""}`;
+        dot.setAttribute("aria-label", `${idx + 1}번째 안내`);
+        dot.addEventListener("click", () => {
+          step = idx;
+          renderStep();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    };
+
+    const open = () => {
+      step = 0;
+      renderStep();
+      modal.classList.remove("hidden");
+    };
+
+    const close = () => {
+      modal.classList.add("hidden");
+      try {
+        localStorage.setItem(STORAGE_KEY_ONBOARDING, "1");
+      } catch (_) {
+        // ignore
+      }
+    };
+
+    if (openBtn) openBtn.addEventListener("click", open);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    if (skipBtn) skipBtn.addEventListener("click", close);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) close();
+    });
+    prevBtn.addEventListener("click", () => {
+      if (step > 0) {
+        step -= 1;
+        renderStep();
+      }
+    });
+    nextBtn.addEventListener("click", () => {
+      if (step < slides.length - 1) {
+        step += 1;
+        renderStep();
+      } else {
+        close();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (modal.classList.contains("hidden")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft" && step > 0) {
+        step -= 1;
+        renderStep();
+      } else if (e.key === "ArrowRight") {
+        if (step < slides.length - 1) {
+          step += 1;
+          renderStep();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (step < slides.length - 1) {
+          step += 1;
+          renderStep();
+        } else {
+          close();
+        }
+      }
+    });
+
+    let seen = false;
+    try {
+      seen = localStorage.getItem(STORAGE_KEY_ONBOARDING) === "1";
+    } catch (_) {
+      seen = false;
+    }
+    if (!seen) open();
+  }
+
   // =========================================================
   // 10. 초기화 및 이벤트 바인딩
   // =========================================================
@@ -1891,6 +1993,7 @@
     renderHeaderStats();
     renderPuzzleSwitcher();
     renderFinalBoard();
+    setupOnboarding();
   }
 
   init();
