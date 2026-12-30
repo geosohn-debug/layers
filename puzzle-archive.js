@@ -2,328 +2,8 @@
 // 직접 수정하지 말고 원본 JSON을 수정한 뒤 다시 실행하세요.
 window.PUZZLE_ARCHIVE = [
   {
-    "id": "gen_002",
-    "date": "2026-12-30",
-    "score": 25,
-    "sharedTags": [
-      "브랜드",
-      "지역",
-      "다의어",
-      "음식",
-      "영화"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "참깨",
-        "rounds": [
-          {
-            "answer": "참깨"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "신세계",
-        "rounds": [
-          {
-            "answer": "신세계",
-            "chosung": "ㅅㅅㄱ",
-            "hint": "완전히 새롭고 낯선 세상이나 경지"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 3,
-        "cols": 2,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "직업",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "직업",
-            "hint": "생계를 위해 꾸준히 하는 일",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 0,
-            "col": 0,
-            "answer": "조직도",
-            "hint": "회사나 단체의 부서 구성을 나타낸 그림",
-            "isUnlockTarget": false
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 0,
-            "col": 1,
-            "answer": "졸업식",
-            "hint": "학업을 마치고 학교를 떠나는 행사",
-            "isUnlockTarget": false
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "하늘",
-        "rounds": [
-          {
-            "words": [
-              "□늘",
-              "□루",
-              "□마"
-            ],
-            "common": "하",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "하□",
-              "오□",
-              "바□"
-            ],
-            "common": "늘",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "너구리",
-        "hint": "얼굴에 검은 무늬가 있는 야행성 포유류 동물"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_02",
-          "difficulty": 1,
-          "theme": "대표 라면 이름의 키워드",
-          "color": "yellow",
-          "words": [
-            "너구리",
-            "참깨",
-            "안성",
-            "육개장"
-          ]
-        },
-        {
-          "groupId": "moss_04",
-          "difficulty": 2,
-          "theme": "국내 주요 백화점 이름",
-          "color": "green",
-          "words": [
-            "신세계",
-            "롯데",
-            "현대",
-            "대구"
-          ]
-        },
-        {
-          "groupId": "surf_01",
-          "difficulty": 3,
-          "theme": "천만 관객 한국 영화 제목의 일부",
-          "color": "blue",
-          "words": [
-            "직업",
-            "시장",
-            "괴물",
-            "택시"
-          ]
-        },
-        {
-          "groupId": "void_04",
-          "difficulty": 4,
-          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
-          "color": "purple",
-          "words": [
-            "하늘",
-            "송이",
-            "바람",
-            "양갱"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_003",
-    "date": "2026-12-31",
-    "score": 25,
-    "sharedTags": [
-      "다의어",
-      "음식",
-      "영화"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "된장",
-        "rounds": [
-          {
-            "answer": "된장"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "신세계",
-        "rounds": [
-          {
-            "answer": "신세계",
-            "chosung": "ㅅㅅㄱ",
-            "hint": "완전히 새롭고 낯선 세상이나 경지"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 3,
-        "cols": 2,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "직업",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "직업",
-            "hint": "생계를 위해 꾸준히 하는 일",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 0,
-            "col": 0,
-            "answer": "조직도",
-            "hint": "회사나 단체의 부서 구성을 나타낸 그림",
-            "isUnlockTarget": false
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 0,
-            "col": 1,
-            "answer": "졸업식",
-            "hint": "학업을 마치고 학교를 떠나는 행사",
-            "isUnlockTarget": false
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "하늘",
-        "rounds": [
-          {
-            "words": [
-              "□늘",
-              "□루",
-              "□마"
-            ],
-            "common": "하",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "하□",
-              "오□",
-              "바□"
-            ],
-            "common": "늘",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "순두부",
-        "hint": "콩물을 굳힐 때 눌러 짜지 않아 아주 부드러운 두부"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_03",
-          "difficulty": 1,
-          "theme": "찌개 앞에 자주 붙는 말",
-          "color": "yellow",
-          "words": [
-            "김치",
-            "된장",
-            "부대",
-            "순두부"
-          ]
-        },
-        {
-          "groupId": "moss_04",
-          "difficulty": 2,
-          "theme": "국내 주요 백화점 이름",
-          "color": "green",
-          "words": [
-            "신세계",
-            "롯데",
-            "현대",
-            "대구"
-          ]
-        },
-        {
-          "groupId": "surf_01",
-          "difficulty": 3,
-          "theme": "천만 관객 한국 영화 제목의 일부",
-          "color": "blue",
-          "words": [
-            "직업",
-            "시장",
-            "괴물",
-            "택시"
-          ]
-        },
-        {
-          "groupId": "void_04",
-          "difficulty": 4,
-          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
-          "color": "purple",
-          "words": [
-            "하늘",
-            "송이",
-            "바람",
-            "양갱"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "id": "gen_004",
-    "date": "2027-01-01",
+    "date": "2026-12-30",
     "score": 16,
     "sharedTags": [
       "브랜드",
@@ -334,6 +14,7 @@ window.PUZZLE_ARCHIVE = [
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "참깨",
+        "hint": "고소한 맛과 향으로 기름을 짜는 작은 씨앗 식재료",
         "rounds": [
           {
             "answer": "참깨"
@@ -409,9 +90,9 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "사□",
               "기□",
-              "□의"
+              "□의",
+              "교□"
             ],
             "common": "회",
             "hint": "1번째 글자"
@@ -491,7 +172,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_005",
-    "date": "2027-01-02",
+    "date": "2026-12-31",
     "score": 16,
     "sharedTags": [
       "동물",
@@ -502,6 +183,7 @@ window.PUZZLE_ARCHIVE = [
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "참깨",
+        "hint": "고소한 맛과 향으로 기름을 짜는 작은 씨앗 식재료",
         "rounds": [
           {
             "answer": "참깨"
@@ -586,9 +268,9 @@ window.PUZZLE_ARCHIVE = [
           },
           {
             "words": [
-              "사□",
               "바□",
-              "보□"
+              "보□",
+              "다□쥐"
             ],
             "common": "람",
             "hint": "2번째 글자"
@@ -659,7 +341,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_006",
-    "date": "2027-01-03",
+    "date": "2027-01-01",
     "score": 14,
     "sharedTags": [
       "다의어"
@@ -669,6 +351,7 @@ window.PUZZLE_ARCHIVE = [
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "배추",
+        "hint": "잎이 겹겹이 모여 자라는 대표적인 잎채소",
         "rounds": [
           {
             "answer": "배추"
@@ -744,9 +427,9 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "사□",
               "기□",
-              "□의"
+              "□의",
+              "교□"
             ],
             "common": "회",
             "hint": "1번째 글자"
@@ -825,6 +508,328 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
+    "id": "gen_002",
+    "date": "2027-01-02",
+    "score": 25,
+    "sharedTags": [
+      "브랜드",
+      "지역",
+      "다의어",
+      "음식",
+      "영화"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "참깨",
+        "hint": "고소한 맛과 향으로 기름을 짜는 작은 씨앗 식재료",
+        "rounds": [
+          {
+            "answer": "참깨"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "신세계",
+        "rounds": [
+          {
+            "answer": "신세계",
+            "chosung": "ㅅㅅㄱ",
+            "hint": "완전히 새롭고 낯선 세상이나 경지"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 3,
+        "cols": 2,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "직업",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "직업",
+            "hint": "생계를 위해 꾸준히 하는 일",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "조직도",
+            "hint": "회사나 단체의 부서 구성을 나타낸 그림",
+            "isUnlockTarget": false
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "졸업식",
+            "hint": "학업을 마치고 학교를 떠나는 행사",
+            "isUnlockTarget": false
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "하늘",
+        "rounds": [
+          {
+            "words": [
+              "□루",
+              "□마",
+              "□얀색"
+            ],
+            "common": "하",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "오□",
+              "바□",
+              "마□"
+            ],
+            "common": "늘",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "너구리",
+        "hint": "얼굴에 검은 무늬가 있는 야행성 포유류 동물"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_02",
+          "difficulty": 1,
+          "theme": "대표 라면 이름의 키워드",
+          "color": "yellow",
+          "words": [
+            "너구리",
+            "참깨",
+            "안성",
+            "육개장"
+          ]
+        },
+        {
+          "groupId": "moss_04",
+          "difficulty": 2,
+          "theme": "국내 주요 백화점 이름",
+          "color": "green",
+          "words": [
+            "신세계",
+            "롯데",
+            "현대",
+            "대구"
+          ]
+        },
+        {
+          "groupId": "surf_01",
+          "difficulty": 3,
+          "theme": "천만 관객 한국 영화 제목의 일부",
+          "color": "blue",
+          "words": [
+            "직업",
+            "시장",
+            "괴물",
+            "택시"
+          ]
+        },
+        {
+          "groupId": "void_04",
+          "difficulty": 4,
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
+          "color": "purple",
+          "words": [
+            "하늘",
+            "송이",
+            "바람",
+            "양갱"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_003",
+    "date": "2027-01-03",
+    "score": 25,
+    "sharedTags": [
+      "다의어",
+      "음식",
+      "영화"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "된장",
+        "hint": "메주를 발효시켜 만든 한국의 전통 구수한 장",
+        "rounds": [
+          {
+            "answer": "된장"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "신세계",
+        "rounds": [
+          {
+            "answer": "신세계",
+            "chosung": "ㅅㅅㄱ",
+            "hint": "완전히 새롭고 낯선 세상이나 경지"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 3,
+        "cols": 2,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "직업",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "직업",
+            "hint": "생계를 위해 꾸준히 하는 일",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "조직도",
+            "hint": "회사나 단체의 부서 구성을 나타낸 그림",
+            "isUnlockTarget": false
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "졸업식",
+            "hint": "학업을 마치고 학교를 떠나는 행사",
+            "isUnlockTarget": false
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "하늘",
+        "rounds": [
+          {
+            "words": [
+              "□루",
+              "□마",
+              "□얀색"
+            ],
+            "common": "하",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "오□",
+              "바□",
+              "마□"
+            ],
+            "common": "늘",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "순두부",
+        "hint": "콩물을 굳힐 때 눌러 짜지 않아 아주 부드러운 두부"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_03",
+          "difficulty": 1,
+          "theme": "찌개 앞에 자주 붙는 말",
+          "color": "yellow",
+          "words": [
+            "김치",
+            "된장",
+            "부대",
+            "순두부"
+          ]
+        },
+        {
+          "groupId": "moss_04",
+          "difficulty": 2,
+          "theme": "국내 주요 백화점 이름",
+          "color": "green",
+          "words": [
+            "신세계",
+            "롯데",
+            "현대",
+            "대구"
+          ]
+        },
+        {
+          "groupId": "surf_01",
+          "difficulty": 3,
+          "theme": "천만 관객 한국 영화 제목의 일부",
+          "color": "blue",
+          "words": [
+            "직업",
+            "시장",
+            "괴물",
+            "택시"
+          ]
+        },
+        {
+          "groupId": "void_04",
+          "difficulty": 4,
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
+          "color": "purple",
+          "words": [
+            "하늘",
+            "송이",
+            "바람",
+            "양갱"
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "gen_008",
     "date": "2027-01-04",
     "score": 6,
@@ -834,6 +839,7 @@ window.PUZZLE_ARCHIVE = [
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "된장",
+        "hint": "메주를 발효시켜 만든 한국의 전통 구수한 장",
         "rounds": [
           {
             "answer": "된장"
@@ -899,18 +905,18 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "박□",
               "호□",
-              "가□"
+              "가□",
+              "□영"
             ],
             "common": "수",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "수□",
               "호□",
-              "□수"
+              "대□",
+              "□물관"
             ],
             "common": "박",
             "hint": "2번째 글자"
@@ -989,6 +995,7 @@ window.PUZZLE_ARCHIVE = [
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "된장",
+        "hint": "메주를 발효시켜 만든 한국의 전통 구수한 장",
         "rounds": [
           {
             "answer": "된장"
@@ -1054,18 +1061,18 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "박□",
               "호□",
-              "가□"
+              "가□",
+              "□영"
             ],
             "common": "수",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "수□",
               "호□",
-              "□수"
+              "대□",
+              "□물관"
             ],
             "common": "박",
             "hint": "2번째 글자"
@@ -1148,6 +1155,7 @@ window.PUZZLE_ARCHIVE = [
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "괴물",
+        "hint": "보통 사람이나 동물과 달리 무섭게 생긴 상상 속 존재",
         "rounds": [
           {
             "answer": "괴물"
@@ -1213,18 +1221,18 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "□늘",
               "□루",
-              "□마"
+              "□마",
+              "□얀색"
             ],
             "common": "하",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "하□",
               "오□",
-              "바□"
+              "바□",
+              "마□"
             ],
             "common": "늘",
             "hint": "2번째 글자"
@@ -1307,6 +1315,7 @@ window.PUZZLE_ARCHIVE = [
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "배추",
+        "hint": "잎이 겹겹이 모여 자라는 대표적인 잎채소",
         "rounds": [
           {
             "answer": "배추"
@@ -1372,9 +1381,9 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "사□",
               "기□",
-              "□의"
+              "□의",
+              "교□"
             ],
             "common": "회",
             "hint": "1번째 글자"
@@ -1462,6 +1471,7 @@ window.PUZZLE_ARCHIVE = [
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         "unlockWord": "제기",
+        "hint": "동전이나 추를 한지로 싸서 발로 차며 노는 장난감",
         "rounds": [
           {
             "answer": "제기"
@@ -1527,18 +1537,18 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "박□",
               "호□",
-              "가□"
+              "가□",
+              "□영"
             ],
             "common": "수",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "수□",
               "호□",
-              "□수"
+              "대□",
+              "□물관"
             ],
             "common": "박",
             "hint": "2번째 글자"

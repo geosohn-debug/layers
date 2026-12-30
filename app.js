@@ -426,7 +426,8 @@
     jamo: {
       roundLoaded: -1,
       pool: [],
-      selectedIndices: []
+      selectedIndices: [],
+      hintShown: false
     },
     cw: {
       activeClueId: null,
@@ -606,6 +607,7 @@
     const { idx, data } = getJamoRound();
     if (state.jamo.roundLoaded !== idx) {
       state.jamo.roundLoaded = idx;
+      state.jamo.hintShown = false;
       initJamoPool(data.answer);
       $("jamo-input").value = "";
       setFeedback("jamo-feedback", "", "");
@@ -623,6 +625,19 @@
     $("jamo-submit-btn").disabled = solved;
     $("jamo-clear-btn").disabled = solved;
     $("jamo-shuffle-btn").disabled = solved;
+    const jamoHintBtn = $("jamo-hint-btn");
+    const jamoMeaning = $("jamo-meaning");
+    if (jamoHintBtn) {
+      jamoHintBtn.disabled = solved || state.jamo.hintShown;
+      jamoHintBtn.textContent = state.jamo.hintShown ? "의미 힌트 표시됨" : "의미 힌트 보기";
+    }
+    if (jamoMeaning) {
+      const showMeaning = solved || state.jamo.hintShown;
+      jamoMeaning.classList.toggle("hidden", !showMeaning);
+      jamoMeaning.textContent = solved
+        ? `해금된 핵심 단어: ${cfg.unlockWord}`
+        : `힌트: ${cfg.hint || "단어의 뜻을 떠올리며 자모를 조합해 보세요."}`;
+    }
 
     renderRoundDots("jamo-round-dots", total, idx, solved);
 
@@ -1245,11 +1260,14 @@
     $("ws-length-badge").textContent = `찾을 단어: ${targetLen}글자`;
     const meaningEl = $("ws-meaning");
     if (meaningEl) {
+      const showMeaning = solved || state.ws.hintShown;
+      meaningEl.classList.toggle("hidden", !showMeaning);
       meaningEl.textContent = solved
         ? `해금된 핵심 단어: ${targetWord}`
         : `힌트: ${cfg.hint || "의미를 떠올려 격자에서 직선으로 찾아보세요."}`;
     }
     $("ws-hint-btn").disabled = solved || state.ws.hintShown;
+    $("ws-hint-btn").textContent = state.ws.hintShown ? "의미 힌트 표시됨" : "의미 힌트 보기";
     $("ws-clear-btn").disabled = solved || state.ws.selectedPath.length === 0;
 
     const currentText = state.ws.selectedPath.map((pt) => state.ws.grid[pt.r][pt.c]).join("");
@@ -1260,7 +1278,6 @@
     gridEl.innerHTML = "";
 
     const activePath = solved ? state.ws.answerPath : state.ws.selectedPath;
-    const startHint = state.ws.hintShown && state.ws.answerPath.length > 0 ? state.ws.answerPath[0] : null;
 
     for (let r = 0; r < state.ws.size; r += 1) {
       for (let c = 0; c < state.ws.size; c += 1) {
@@ -1277,8 +1294,6 @@
           if (pathIdx !== -1) {
             btn.classList.add("is-selected");
             if (pathIdx === activePath.length - 1) btn.classList.add("is-last");
-          } else if (startHint && startHint.r === r && startHint.c === c) {
-            btn.classList.add("is-hint-start");
           }
 
           btn.addEventListener("click", () => handleWordSearchCellClick(r, c));
@@ -1807,6 +1822,13 @@
     });
 
     // ① 자모 섞기
+    const jamoHintBtn = $("jamo-hint-btn");
+    if (jamoHintBtn) {
+      jamoHintBtn.addEventListener("click", () => {
+        state.jamo.hintShown = true;
+        renderJamoGame();
+      });
+    }
     $("jamo-shuffle-btn").addEventListener("click", () => {
       const { data } = getJamoRound();
       initJamoPool(data.answer);
@@ -1834,7 +1856,7 @@
     $("ws-hint-btn").addEventListener("click", () => {
       state.ws.hintShown = true;
       renderWordSearchGame();
-      setFeedback("ws-feedback", "첫 글자 위치(초록색 칸)가 표시되었습니다!", "warning");
+      setFeedback("ws-feedback", "의미 힌트가 공개되었습니다!", "warning");
     });
     $("ws-clear-btn").addEventListener("click", () => {
       state.ws.selectedPath = [];

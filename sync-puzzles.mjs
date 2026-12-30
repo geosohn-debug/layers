@@ -133,6 +133,10 @@ function convertPuzzle(raw, index, templates) {
     );
     if (hardCandidate) jamoWord = hardCandidate;
   }
+  const jamoHint = templates.jamoHints?.[jamoWord];
+  if (!jamoHint) {
+    console.warn(`[경고] ${raw.id}: jamoHints["${jamoWord}"] 없음 — 기본 힌트 사용`);
+  }
   const jamoRounds = [{ answer: jamoWord }];
 
   // ② 초성 퀴즈
@@ -158,18 +162,28 @@ function convertPuzzle(raw, index, templates) {
   validateCrossword(cwWord, cwTpl);
   const verticalCount = cwTpl.clues.filter((c) => c.direction === "down").length;
 
-  // ④ 공통 글자 추리 (제시어 3개로 난이도 상향)
+  // ④ 공통 글자 추리 (제시어 3개, 정답 단어/역순 단어가 힌트 단어로 노출되지 않도록 필터링)
   const commonWord = normalize(unlock.commonChar);
+  const reversedCommonWord = Array.from(commonWord).reverse().join("");
   const commonChars = Array.from(commonWord);
   const commonRounds = commonChars.map((ch, idx) => {
-    const words = templates.commonCharClues?.[ch];
-    if (!Array.isArray(words) || words.length < 3) {
+    const rawWords = templates.commonCharClues?.[ch];
+    if (!Array.isArray(rawWords) || rawWords.length < 3) {
       throw new Error(
         `${raw.id}: minigame-templates.json에 commonCharClues["${ch}"] (해금단어: ${commonWord})가 부족합니다.`
       );
     }
+    const filtered = rawWords.filter((pattern) => {
+      const filled = normalize(pattern.replaceAll("□", ch));
+      return filled !== commonWord && filled !== reversedCommonWord;
+    });
+    if (filtered.length < 3) {
+      throw new Error(
+        `${raw.id}: commonCharClues["${ch}"]에서 정답("${commonWord}")을 제외하면 3개 미만입니다.`
+      );
+    }
     return {
-      words: words.slice(0, 3),
+      words: filtered.slice(0, 3),
       common: ch,
       hint: `${idx + 1}번째 글자`
     };
@@ -208,6 +222,7 @@ function convertPuzzle(raw, index, templates) {
         title: "자모 섞기",
         subtitle: "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
         unlockWord: jamoWord,
+        hint: jamoHint || "단어의 뜻을 떠올리며 자모를 조합해 보세요.",
         rounds: jamoRounds
       },
       chosung: {
@@ -258,11 +273,17 @@ function main() {
 
   const rawArchive = generated.puzzles.map((raw, idx) => convertPuzzle(raw, idx, templates));
 
-  // 단어 찾기 3글자 이상 퍼즐이 먼저 출제되도록 정렬 (동률 시 점수 내림차순)
+  // 가로세로·단어 찾기 모두 3글자 이상인 퍼즐을 최우선 정렬 (동률 시 점수 내림차순)
   rawArchive.sort((a, b) => {
-    const aLong = Array.from(a.minigames.wordSearch.unlockWord).length >= 3 ? 1 : 0;
-    const bLong = Array.from(b.minigames.wordSearch.unlockWord).length >= 3 ? 1 : 0;
-    if (bLong !== aLong) return bLong - aLong;
+    const aCwLong = Array.from(a.minigames.crossword.unlockWord).length >= 3 ? 1 : 0;
+    const bCwLong = Array.from(b.minigames.crossword.unlockWord).length >= 3 ? 1 : 0;
+    const aWsLong = Array.from(a.minigames.wordSearch.unlockWord).length >= 3 ? 1 : 0;
+    const bWsLong = Array.from(b.minigames.wordSearch.unlockWord).length >= 3 ? 1 : 0;
+    const aBoth = aCwLong + aWsLong;
+    const bBoth = bCwLong + bWsLong;
+    if (bBoth !== aBoth) return bBoth - aBoth;
+    if (bCwLong !== aCwLong) return bCwLong - aCwLong;
+    if (bWsLong !== aWsLong) return bWsLong - aWsLong;
     return (b.score || 0) - (a.score || 0);
   });
 

@@ -111,8 +111,11 @@
         <div class="round-dots" id="jamo-round-dots" aria-label="진행 단계"></div>
 
         <div class="jamo-hint-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="jamo-hint-btn">의미 힌트 보기</button>
           <button type="button" class="btn btn-ghost btn-sm" id="jamo-shuffle-btn">자모 다시 섞기</button>
         </div>
+
+        <p class="ws-meaning hidden" id="jamo-meaning"></p>
 
         <div class="jamo-preview-box">
           <span class="jamo-preview-label">조합 미리보기</span>
@@ -224,11 +227,11 @@
 
         <div class="ws-meta-row">
           <span class="ws-length-badge" id="ws-length-badge">-</span>
-          <button type="button" class="btn btn-ghost btn-sm" id="ws-hint-btn">첫 글자 힌트</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="ws-hint-btn">의미 힌트 보기</button>
           <button type="button" class="btn btn-ghost btn-sm" id="ws-clear-btn">선택 지우기</button>
         </div>
 
-        <p class="ws-meaning" id="ws-meaning"></p>
+        <p class="ws-meaning hidden" id="ws-meaning"></p>
 
         <div class="ws-preview-box">
           <span class="jamo-preview-label">이어진 단어</span>
