@@ -1109,6 +1109,92 @@
   // =========================================================
   // 9. 메인 화면: 4x4 Final Board
   // =========================================================
+  function buildMinigameThumbnail(miniKey) {
+    if (miniKey === "jamoMix") {
+      return `
+        <div class="tile-thumb thumb-jamo" aria-hidden="true">
+          <div class="thumb-jamo-row">
+            <span class="thumb-jamo-tile">ㄱ</span>
+            <span class="thumb-jamo-tile">ㅏ</span>
+            <span class="thumb-jamo-tile">ㅅ</span>
+            <span class="thumb-jamo-tile">ㅗ</span>
+          </div>
+          <div class="thumb-jamo-row">
+            <span class="thumb-jamo-tile">ㅁ</span>
+            <span class="thumb-jamo-tile">ㅣ</span>
+            <span class="thumb-jamo-tile">ㄹ</span>
+          </div>
+          <svg class="thumb-jamo-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </div>
+      `;
+    }
+
+    if (miniKey === "chosung") {
+      return `
+        <div class="tile-thumb thumb-chosung" aria-hidden="true">
+          <div class="thumb-chosung-row">
+            <span class="thumb-chosung-tile">ㄱ</span>
+            <span class="thumb-chosung-tile">ㄴ</span>
+            <span class="thumb-chosung-tile">ㄷ</span>
+          </div>
+          <div class="thumb-chosung-bars">
+            <span class="is-lit"></span>
+            <span class="is-lit"></span>
+            <span></span>
+          </div>
+        </div>
+      `;
+    }
+
+    if (miniKey === "crossword") {
+      return `
+        <div class="tile-thumb" aria-hidden="true">
+          <svg class="thumb-cw-svg" viewBox="0 0 64 64">
+            <rect x="28" y="4" width="9" height="9" rx="1.5" fill="#e2e8f0"/>
+            <rect x="42" y="4" width="9" height="9" rx="1.5" fill="#e2e8f0"/>
+            <rect x="14" y="18" width="9" height="9" rx="1.5" fill="#f59e0b"/>
+            <rect x="28" y="18" width="9" height="9" rx="1.5" fill="#f59e0b"/>
+            <rect x="42" y="18" width="9" height="9" rx="1.5" fill="#f59e0b"/>
+            <rect x="14" y="32" width="9" height="9" rx="1.5" fill="#e2e8f0"/>
+            <rect x="28" y="32" width="9" height="9" rx="1.5" fill="#e2e8f0"/>
+            <rect x="42" y="32" width="9" height="9" rx="1.5" fill="#e2e8f0"/>
+            <rect x="14" y="46" width="9" height="9" rx="1.5" fill="#e2e8f0"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    if (miniKey === "commonChar") {
+      return `
+        <div class="tile-thumb thumb-common" aria-hidden="true">
+          <div class="thumb-common-row">
+            <span class="thumb-common-cell is-match"></span>
+            <span class="thumb-common-cell"></span>
+            <span class="thumb-common-cell"></span>
+          </div>
+          <div class="thumb-common-row">
+            <span class="thumb-common-cell"></span>
+            <span class="thumb-common-cell is-match"></span>
+            <span class="thumb-common-cell"></span>
+          </div>
+          <div class="thumb-common-row">
+            <span class="thumb-common-cell is-match"></span>
+            <span class="thumb-common-cell"></span>
+            <span class="thumb-common-cell"></span>
+          </div>
+        </div>
+      `;
+    }
+
+    return "";
+  }
+
   function renderFinalBoard() {
     const groups = DATA.finalBoard.groups;
     const maxMistakes = DATA.finalBoard.maxMistakes || 4;
@@ -1158,7 +1244,9 @@
 
       if (isLocked) {
         btn.classList.add("is-locked");
-        btn.innerHTML = `<span class="tile-lock-icon" aria-hidden="true">🔒</span><span class="tile-lock-label">${MINIGAME_LABELS[miniKey]}</span><span class="tile-lock-sub">클릭해서 해금</span>`;
+        btn.setAttribute("aria-label", `${MINIGAME_LABELS[miniKey]} 열기`);
+        btn.title = MINIGAME_LABELS[miniKey];
+        btn.innerHTML = buildMinigameThumbnail(miniKey);
         btn.disabled = isGameOver;
         btn.addEventListener("click", () => {
           openMinigameModal(miniKey);
