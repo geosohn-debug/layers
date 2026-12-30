@@ -480,6 +480,8 @@ function main() {
   );
 
   // 그룹 재사용 횟수 제한 + 퍼즐 간 겹치는 그룹 수(MAX_GROUP_OVERLAP) 제한으로 다양성 확보
+  // + 재사용된 그룹은 backupWords 풀에서 안전한 비-해금 단어를 샘플링 교체해 단어 중복 감소
+  const groupById = new Map(activeGroups.map((g) => [g.id, g]));
   const selected = [];
   const usageCount = new Map();
 
@@ -496,23 +498,71 @@ function main() {
     });
     if (tooSimilar) continue;
 
-    for (const g of c.groups) {
+    const unlockSet = new Set(Object.values(c.unlockWords));
+    const clonedGroups = c.groups.map((g) => ({
+      ...g,
+      words: [...g.words],
+      swapped: [...(g.swapped || [])]
+    }));
+    const boardWordSet = new Set(clonedGroups.flatMap((g) => g.words));
+
+    for (let gi = 0; gi < clonedGroups.length; gi++) {
+      const g = clonedGroups[gi];
+      const usedBefore = usageCount.get(g.groupId) || 0;
+      if (usedBefore >= 1) {
+        const rawGroup = groupById.get(g.groupId);
+        const backups = (rawGroup && rawGroup.backupWords) || [];
+        const rule = RULE_VALIDATORS[g.groupId];
+        let rotated = 0;
+        for (let wi = 0; wi < g.words.length && rotated < 2; wi++) {
+          const oldWord = g.words[wi];
+          if (unlockSet.has(oldWord)) continue;
+          const candidate = backups.find((bw) => {
+            if (boardWordSet.has(bw)) return false;
+            if (rule && !rule.check(bw)) return false;
+            // 다른 그룹의 trueConflictWords 또는 규칙형 그룹(RULE_VALIDATORS)에 걸리는지 검사
+            const conflictsOther = clonedGroups.some((og, oi) => {
+              if (oi === gi) return false;
+              const rawOther = groupById.get(og.groupId);
+              if (rawOther && (rawOther.trueConflictWords || []).includes(bw)) return true;
+              const otherRule = RULE_VALIDATORS[og.groupId];
+              return Boolean(otherRule && otherRule.check(bw));
+            });
+            if (conflictsOther) return false;
+            // 이전 퍼즐에서 이미 쓰였던 단어를 되도록 피함
+            const seenInSame = selected.some((sp) =>
+              sp.groups.some((sg) => sg.groupId === g.groupId && sg.words.includes(bw))
+            );
+            return !seenInSame;
+          });
+          if (candidate) {
+            boardWordSet.delete(oldWord);
+            boardWordSet.add(candidate);
+            g.words[wi] = candidate;
+            g.swapped.push({ from: oldWord, to: candidate });
+            rotated++;
+          }
+        }
+      }
+    }
+
+    for (const g of clonedGroups) {
       usageCount.set(g.groupId, (usageCount.get(g.groupId) || 0) + 1);
     }
 
     const idx = selected.length + 1;
-    const allWords = c.groups.flatMap((g) => g.words);
+    const allWords = clonedGroups.flatMap((g) => g.words);
     selected.push({
       id: `gen_${String(idx).padStart(3, "0")}`,
       maxMistakes: 3,
       score: c.score,
       decoyHits: c.decoyHits,
       sharedTags: c.sharedTags,
-      swapCount: c.swapCount,
+      swapCount: clonedGroups.reduce((acc, g) => acc + g.swapped.length, 0),
       ruleChecks: c.ruleChecks,
       unlockWords: c.unlockWords,
       shuffledBoard: shuffleWithSeed(allWords, c.idKey),
-      groups: c.groups
+      groups: clonedGroups
     });
   }
 

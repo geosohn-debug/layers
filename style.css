@@ -586,26 +586,149 @@ body {
   background: #1e293b;
   border-color: #475569;
   color: #f8fafc;
+  padding: 6px 5px;
 }
 
-.board-tile.is-unlocked-accent.is-selected {
+.board-tile.is-unlocked-accent.is-selected,
+.board-tile.is-unlocked-accent.is-selected:hover:not(:disabled) {
   background: #f8fafc;
   border-color: #f8fafc;
   color: #0f172a;
 }
 
-.board-tile.is-unlocked-accent::after {
-  content: "★";
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #fbbf24;
+/* 해금된 단어별 미니게임 흔적 비주얼 */
+.solved-mini {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
-.board-tile.is-selected.is-unlocked-accent::after {
-  color: #d97706;
+/* ① 자모 섞기: 양방향 화살표 */
+.solved-mini-jamo {
+  gap: 5px;
+}
+
+.sm-arrow {
+  width: 66%;
+  height: 10px;
+  color: #cbd5e1;
+  opacity: 0.9;
+}
+
+.board-tile.is-selected .sm-arrow {
+  color: #475569;
+}
+
+.sm-word {
+  font-size: 0.98rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+/* ② 초성 / ④ 공통 글자: 컬러 글자 박스 */
+.solved-mini-row {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+
+.sm-box {
+  min-width: 21px;
+  height: 24px;
+  padding: 0 2px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 900;
+  line-height: 1;
+  border: 1px solid rgba(15, 23, 42, 0.28);
+}
+
+.sm-box-blue {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.sm-box-green {
+  background: #4ade80;
+  color: #0f172a;
+}
+
+.sm-box-amber {
+  background: #fbbf24;
+  color: #0f172a;
+}
+
+/* ③ 미니 가로세로: 세로 스텁 + 노란 가로줄 */
+.solved-mini-cw {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.sm-cw-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sm-cw-stub {
+  width: 8px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(226, 232, 240, 0.42);
+}
+
+.board-tile.is-selected .sm-cw-stub {
+  background: rgba(15, 23, 42, 0.22);
+}
+
+/* ⑤ 단어 찾기: 대각선 배치 */
+.solved-mini-ws {
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 6px;
+}
+
+.sm-ws-char {
+  font-size: 0.88rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #f8fafc;
+}
+
+.board-tile.is-selected .sm-ws-char {
+  color: #0f172a;
+}
+
+@media (max-width: 680px) {
+  .sm-box {
+    min-width: 17px;
+    height: 20px;
+    font-size: 0.72rem;
+  }
+
+  .sm-cw-stub {
+    width: 6px;
+    height: 8px;
+  }
+
+  .sm-ws-char {
+    font-size: 0.76rem;
+  }
+
+  .sm-word {
+    font-size: 0.86rem;
+  }
 }
 
 .board-controls {

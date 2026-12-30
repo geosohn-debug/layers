@@ -312,8 +312,8 @@ window.PUZZLE_ARCHIVE = [
           "color": "green",
           "words": [
             "신세계",
-            "롯데",
-            "현대",
+            "동아",
+            "한화",
             "대구"
           ]
         },
@@ -653,8 +653,8 @@ window.PUZZLE_ARCHIVE = [
           "theme": "은행 이름에 들어가는 말",
           "color": "green",
           "words": [
-            "국민",
-            "기업",
+            "신한",
+            "부산",
             "우리",
             "하나"
           ]
@@ -667,8 +667,8 @@ window.PUZZLE_ARCHIVE = [
           "words": [
             "도깨비",
             "시그널",
-            "겨울",
-            "태양"
+            "미생",
+            "무빙"
           ]
         },
         {
@@ -1007,8 +1007,8 @@ window.PUZZLE_ARCHIVE = [
           "theme": "첫 글자가 색깔을 뜻하는 한자어",
           "color": "blue",
           "words": [
-            "백조",
-            "청춘",
+            "황금",
+            "녹차",
             "흑판",
             "홍차"
           ]
@@ -1157,8 +1157,8 @@ window.PUZZLE_ARCHIVE = [
           "words": [
             "배추",
             "총각",
-            "부추",
-            "갓"
+            "열무",
+            "파"
           ]
         },
         {
@@ -1167,7 +1167,7 @@ window.PUZZLE_ARCHIVE = [
           "theme": "국내 주요 편의점 브랜드",
           "color": "green",
           "words": [
-            "세븐",
+            "지에스",
             "이마트",
             "미니스톱",
             "씨유"
@@ -1191,8 +1191,8 @@ window.PUZZLE_ARCHIVE = [
           "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
           "color": "purple",
           "words": [
-            "하늘",
-            "송이",
+            "새",
+            "길",
             "바람",
             "양갱"
           ]
@@ -1327,8 +1327,8 @@ window.PUZZLE_ARCHIVE = [
           "theme": "흔한 성씨이면서 다른 뜻이 있는 말",
           "color": "yellow",
           "words": [
-            "강",
-            "배",
+            "손",
+            "신",
             "차",
             "박"
           ]
@@ -1351,8 +1351,8 @@ window.PUZZLE_ARCHIVE = [
           "theme": "'풀다'와 자주 함께 쓰는 대상",
           "color": "blue",
           "words": [
-            "오해",
-            "문제",
+            "매듭",
+            "숙제",
             "긴장",
             "피로"
           ]
@@ -1363,9 +1363,9 @@ window.PUZZLE_ARCHIVE = [
           "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
           "color": "purple",
           "words": [
-            "사람",
+            "보라",
             "싸움",
-            "웃음",
+            "길",
             "물"
           ]
         }
@@ -1500,7 +1500,7 @@ window.PUZZLE_ARCHIVE = [
             "라떼",
             "모카",
             "카푸치노",
-            "아메리카노"
+            "에스프레소"
           ]
         },
         {
@@ -1511,8 +1511,8 @@ window.PUZZLE_ARCHIVE = [
           "words": [
             "카카오",
             "네이버",
-            "토스",
-            "배민"
+            "당근",
+            "쿠팡"
           ]
         },
         {
@@ -1693,9 +1693,9 @@ window.PUZZLE_ARCHIVE = [
           "color": "blue",
           "words": [
             "직업",
-            "시장",
+            "베테랑",
             "괴물",
-            "택시"
+            "명량"
           ]
         },
         {
@@ -1704,8 +1704,8 @@ window.PUZZLE_ARCHIVE = [
           "theme": "앞에 '개'를 붙여 다른 뜻이 되는 말",
           "color": "purple",
           "words": [
-            "나리",
-            "미",
+            "구리",
+            "떡",
             "살구",
             "발"
           ]

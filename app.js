@@ -1476,6 +1476,56 @@
     return "";
   }
 
+  function buildUnlockedTileVisual(word, miniKey) {
+    const chars = Array.from(word);
+
+    if (miniKey === "jamoMix") {
+      return `
+        <span class="solved-mini solved-mini-jamo">
+          <svg class="sm-arrow" viewBox="0 0 60 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="5" x2="54" y2="5"></line>
+            <polyline points="49 1.5 54 5 49 8.5"></polyline>
+          </svg>
+          <span class="sm-word">${word}</span>
+          <svg class="sm-arrow" viewBox="0 0 60 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="54" y1="5" x2="6" y2="5"></line>
+            <polyline points="11 1.5 6 5 11 8.5"></polyline>
+          </svg>
+        </span>
+      `;
+    }
+
+    if (miniKey === "chosung") {
+      const cells = chars.map((ch) => `<span class="sm-box sm-box-blue">${ch}</span>`).join("");
+      return `<span class="solved-mini solved-mini-row">${cells}</span>`;
+    }
+
+    if (miniKey === "commonChar") {
+      const cells = chars.map((ch) => `<span class="sm-box sm-box-green">${ch}</span>`).join("");
+      return `<span class="solved-mini solved-mini-row">${cells}</span>`;
+    }
+
+    if (miniKey === "crossword") {
+      const cells = chars.map((ch) => `
+        <span class="sm-cw-col">
+          <span class="sm-cw-stub" aria-hidden="true"></span>
+          <span class="sm-box sm-box-amber">${ch}</span>
+          <span class="sm-cw-stub" aria-hidden="true"></span>
+        </span>
+      `).join("");
+      return `<span class="solved-mini solved-mini-cw">${cells}</span>`;
+    }
+
+    if (miniKey === "wordSearch") {
+      const items = chars
+        .map((ch, idx) => `<span class="sm-ws-char" style="margin-left:${idx * (chars.length >= 4 ? 14 : 20)}%">${ch}</span>`)
+        .join("");
+      return `<span class="solved-mini solved-mini-ws">${items}</span>`;
+    }
+
+    return word;
+  }
+
   function renderFinalBoard() {
     const groups = DATA.finalBoard.groups;
     const maxMistakes = DATA.finalBoard.maxMistakes || 4;
@@ -1533,10 +1583,14 @@
           openMinigameModal(miniKey);
         });
       } else {
-        btn.textContent = word;
         if (miniKey) {
           btn.classList.add("is-unlocked-accent");
+          btn.classList.add(`is-mini-${miniKey}`);
+          btn.innerHTML = buildUnlockedTileVisual(word, miniKey);
+          btn.setAttribute("aria-label", `${word} (${MINIGAME_LABELS[miniKey]} 해금)`);
           btn.title = `${MINIGAME_LABELS[miniKey]}으로 해금한 단어`;
+        } else {
+          btn.textContent = word;
         }
         if (isSelected) btn.classList.add("is-selected");
         btn.disabled = isGameOver;
