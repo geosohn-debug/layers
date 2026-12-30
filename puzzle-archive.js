@@ -111,8 +111,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "너구리"
       }
     },
@@ -279,8 +279,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "너구리"
       }
     },
@@ -447,8 +447,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "너구리"
       }
     },
@@ -605,8 +605,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "대구"
       }
     },
@@ -761,8 +761,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "국민"
       }
     },
@@ -917,8 +917,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "공무"
       }
     },
@@ -1075,8 +1075,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "순두부"
       }
     },
@@ -1229,8 +1229,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "순두부"
       }
     },
@@ -1383,8 +1383,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "동대구"
       }
     },
@@ -1537,8 +1537,8 @@ window.PUZZLE_ARCHIVE = [
       },
       "wordSearch": {
         "title": "단어 찾기",
-        "subtitle": "인접한 글자(상하좌우·대각선)를 순서대로 이어 숨겨진 단어를 찾으세요.",
-        "gridSize": 4,
+        "subtitle": "가로·세로·대각선 한 줄로 이어진 숨겨진 단어를 찾으세요.",
+        "gridSize": 5,
         "unlockWord": "가락"
       }
     },

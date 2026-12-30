@@ -1171,43 +1171,33 @@
     const chars = Array.from(HangulUtil.normalize(word));
     const rng = createSeededRng(seedStr);
     const dirs = [
-      [-1, -1], [-1, 0], [-1, 1],
-      [0, -1],           [0, 1],
-      [1, -1],  [1, 0],  [1, 1]
+      [0, 1],   // 가로 →
+      [0, -1],  // 가로 ←
+      [1, 0],   // 세로 ↓
+      [-1, 0],  // 세로 ↑
+      [1, 1],   // 대각선 ↘
+      [-1, -1], // 대각선 ↖
+      [1, -1],  // 대각선 ↙
+      [-1, 1]   // 대각선 ↗
     ];
 
-    let foundPath = null;
-    for (let attempt = 0; attempt < 80 && !foundPath; attempt += 1) {
-      const startR = Math.floor(rng() * size);
-      const startC = Math.floor(rng() * size);
-      const path = [{ r: startR, c: startC }];
-      const visited = new Set([`${startR},${startC}`]);
-
-      const dfs = (r, c, depth) => {
-        if (depth === chars.length) return true;
-        const shuffledDirs = dirs.slice().sort(() => rng() - 0.5);
-        for (const [dr, dc] of shuffledDirs) {
-          const nr = r + dr;
-          const nc = c + dc;
-          const key = `${nr},${nc}`;
-          if (nr < 0 || nr >= size || nc < 0 || nc >= size || visited.has(key)) continue;
-          visited.add(key);
-          path.push({ r: nr, c: nc });
-          if (dfs(nr, nc, depth + 1)) return true;
-          path.pop();
-          visited.delete(key);
+    const candidates = [];
+    for (const [dr, dc] of dirs) {
+      for (let r = 0; r < size; r += 1) {
+        for (let c = 0; c < size; c += 1) {
+          const endR = r + dr * (chars.length - 1);
+          const endC = c + dc * (chars.length - 1);
+          if (endR >= 0 && endR < size && endC >= 0 && endC < size) {
+            const path = chars.map((_, idx) => ({ r: r + dr * idx, c: c + dc * idx }));
+            candidates.push(path);
+          }
         }
-        return false;
-      };
-
-      if (dfs(startR, startC, 1)) {
-        foundPath = path;
       }
     }
 
-    if (!foundPath) {
-      foundPath = chars.map((_, idx) => ({ r: 0, c: idx % size }));
-    }
+    const foundPath = candidates.length > 0
+      ? candidates[Math.floor(rng() * candidates.length)]
+      : chars.map((_, idx) => ({ r: 0, c: idx % size }));
 
     const answerCharSet = new Set(chars);
     const distractors = WS_DISTRACTOR_POOL.filter((ch) => !answerCharSet.has(ch));
@@ -1225,9 +1215,10 @@
   function ensureWordSearchGrid() {
     const cfg = DATA.minigames.wordSearch;
     if (!cfg) return;
-    const key = `${DATA.id || DATA.date}_${cfg.unlockWord}`;
+    const minSize = Math.max(5, Array.from(HangulUtil.normalize(cfg.unlockWord)).length);
+    const size = Math.max(cfg.gridSize || 5, minSize);
+    const key = `${DATA.id || DATA.date}_${cfg.unlockWord}_${size}`;
     if (state.ws.puzzleKey === key) return;
-    const size = cfg.gridSize || 4;
     const built = buildWordSearchBoard(cfg.unlockWord, size, key);
     state.ws.puzzleKey = key;
     state.ws.size = size;
@@ -1313,9 +1304,19 @@
       return;
     }
 
-    if (path.length > 0 && !isAdjacentCell(path[path.length - 1], { r, c })) {
-      setFeedback("ws-feedback", "직전 글자와 상하좌우·대각선으로 붙은 칸만 선택할 수 있습니다.", "warning");
+    if (path.length === 1 && !isAdjacentCell(path[0], { r, c })) {
+      setFeedback("ws-feedback", "첫 글자와 인접한(상하좌우·대각선) 칸을 선택해 주세요.", "warning");
       return;
+    }
+
+    if (path.length >= 2) {
+      const dr = path[1].r - path[0].r;
+      const dc = path[1].c - path[0].c;
+      const last = path[path.length - 1];
+      if (r - last.r !== dr || c - last.c !== dc) {
+        setFeedback("ws-feedback", "꺾지 말고 같은 방향 한 줄로 이어서 선택해 주세요.", "warning");
+        return;
+      }
     }
 
     path.push({ r, c });
