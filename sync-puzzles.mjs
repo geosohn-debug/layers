@@ -192,9 +192,11 @@ function convertPuzzle(raw, index, templates) {
     throw new Error(`${raw.id}: commonChar 조합 불일치`);
   }
 
-  // ⑤ 단어 찾기 (3글자 이상 단어 우선 배정 + 의미 힌트 포함)
+  // ⑤ 단어 찾기 (generate-puzzles.mjs가 배정한 단어 우선 사용)
   const usedForMinigames = new Set([jamoWord, chosungWord, cwWord, commonWord]);
-  const wsWord = pickWordSearchTarget(allWords, usedForMinigames, raw.id);
+  const wsWord = (unlock.wordSearch && !usedForMinigames.has(normalize(unlock.wordSearch)) && uniqueWords.has(normalize(unlock.wordSearch)))
+    ? normalize(unlock.wordSearch)
+    : pickWordSearchTarget(allWords, usedForMinigames, raw.id);
   if (!wsWord) {
     throw new Error(`${raw.id}: wordSearch용 해금 단어를 찾을 수 없습니다.`);
   }

@@ -62,6 +62,17 @@ function hasDoubleConsonant(word) {
   return [...word].some((ch) => doubleCho.has(decomposeChar(ch)?.cho));
 }
 
+function hasHardJamo(word) {
+  const doubleCho = new Set([1, 4, 8, 10, 13]); // ㄲ, ㄸ, ㅃ, ㅆ, ㅉ
+  const compJung = new Set([9, 10, 11, 14, 15, 16, 19]); // ㅘ, ㅙ, ㅚ, ㅝ, ㅞ, ㅟ, ㅢ
+  const compJong = new Set([2, 3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 18, 20]); // 겹받침·쌍받침
+  if (!isHangulWord(word)) return false;
+  return [...word].some((ch) => {
+    const d = decomposeChar(ch);
+    return d && (doubleCho.has(d.cho) || compJung.has(d.jung) || compJong.has(d.jong));
+  });
+}
+
 // 규칙 기반 유일성 검증 레지스트리
 const RULE_VALIDATORS = {
   void_07: {
@@ -260,38 +271,77 @@ function scoreCombo(groups) {
 }
 
 // -----------------------------
-// 미니게임 해금 단어(unlockWords) 1:1 매핑
+// 미니게임 해금 단어(unlockWords) 5종 1:1 매핑
+// - 자모 섞기: 쌍자음/복합모음/겹받침 단어 우선
+// - 미니 가로세로 / 단어 찾기: 3글자 이상 단어 우선
+// - 5개 해금 단어 모두 중복 없이 보드 16단어 내에서 배정
 // -----------------------------
-const MINIGAME_SLOTS = [
-  { key: "jamoMix", ok: (w) => isHangulWord(w) && w.length >= 2 && w.length <= 4 },
-  { key: "chosung", ok: (w) => isHangulWord(w) && w.length >= 2 && w.length <= 4 },
-  { key: "crossword", ok: (w) => isHangulWord(w) && w.length >= 2 && w.length <= 3 },
-  { key: "commonChar", ok: (w) => isHangulWord(w) && w.length >= 2 && w.length <= 3 }
-];
-
 function assignUnlockWords(groups) {
-  const result = {};
+  const allWords = groups.flatMap((g) => g.words.filter((w) => isHangulWord(w)));
+  const used = new Set();
 
-  function backtrack(slotIdx, usedGroupIdx) {
-    if (slotIdx === MINIGAME_SLOTS.length) return true;
-    const slot = MINIGAME_SLOTS[slotIdx];
-
-    for (let gi = 0; gi < groups.length; gi++) {
-      if (usedGroupIdx.has(gi)) continue;
-      const candidate = groups[gi].words.find(slot.ok);
-      if (!candidate) continue;
-
-      result[slot.key] = candidate;
-      usedGroupIdx.add(gi);
-      if (backtrack(slotIdx + 1, usedGroupIdx)) return true;
-      usedGroupIdx.delete(gi);
-      delete result[slot.key];
+  function pickBest(pool, predicate, scorer) {
+    const cands = pool.filter((w) => !used.has(w) && predicate(w));
+    if (cands.length === 0) return null;
+    if (scorer) {
+      cands.sort((a, b) => scorer(b) - scorer(a));
     }
-    return false;
+    const chosen = cands[0];
+    used.add(chosen);
+    return chosen;
   }
 
-  const ok = backtrack(0, new Set());
-  return ok ? result : null;
+  // 기존 템플릿 호환을 위해 먼저 4개 그룹에서 1개씩 배정 시도
+  const result = {};
+  const usedGroups = new Set();
+
+  // 1) crossword (3글자 우선)
+  const cwWord = pickBest(
+    allWords,
+    (w) => w.length >= 2 && w.length <= 3,
+    (w) => (w.length === 3 ? 10 : 1)
+  );
+  if (!cwWord) return null;
+  result.crossword = cwWord;
+  groups.forEach((g, idx) => { if (g.words.includes(cwWord)) usedGroups.add(idx); });
+
+  // 2) wordSearch (3~4글자 우선)
+  const wsWord = pickBest(
+    allWords,
+    (w) => w.length >= 2 && w.length <= 4,
+    (w) => (w.length >= 3 ? 10 + w.length : 1)
+  );
+  if (!wsWord) return null;
+  result.wordSearch = wsWord;
+
+  // 3) jamoMix (쌍자음/복합모음/겹받침 우선)
+  const jamoWord = pickBest(
+    allWords,
+    (w) => w.length >= 2 && w.length <= 4,
+    (w) => (hasHardJamo(w) ? 10 : 0) + (w.length >= 3 ? 2 : 1)
+  );
+  if (!jamoWord) return null;
+  result.jamoMix = jamoWord;
+
+  // 4) chosung (2~4글자)
+  const chosungWord = pickBest(
+    allWords,
+    (w) => w.length >= 2 && w.length <= 4,
+    (w) => (w.length >= 3 ? 5 : 2)
+  );
+  if (!chosungWord) return null;
+  result.chosung = chosungWord;
+
+  // 5) commonChar (2~3글자)
+  const commonWord = pickBest(
+    allWords,
+    (w) => w.length >= 2 && w.length <= 3,
+    (w) => (w.length === 2 ? 5 : 2)
+  );
+  if (!commonWord) return null;
+  result.commonChar = commonWord;
+
+  return result;
 }
 
 // -----------------------------
@@ -370,9 +420,15 @@ function main() {
           if (scored.score < MIN_DECOY_SCORE) continue;
           if (scored.ambiguousRisk) continue;
 
+          // 새 규칙 품질 가산점: 가로세로 3글자(+), 단어찾기 3글자(+), 고난도 자모(+)
+          let qualityBonus = 0;
+          if (unlockWords.crossword.length >= 3) qualityBonus += 4;
+          if (unlockWords.wordSearch.length >= 3) qualityBonus += 4;
+          if (hasHardJamo(unlockWords.jamoMix)) qualityBonus += 2;
+
           candidates.push({
             idKey: `${g1.id}+${g2.id}+${g3.id}+${g4.id}`,
-            score: scored.score,
+            score: scored.score + qualityBonus,
             decoyHits: scored.decoyHits,
             sharedTags: scored.sharedTags,
             swapCount: scored.swapCount,
@@ -466,7 +522,7 @@ function main() {
       console.log(`   - [${g.color.toUpperCase()}] ${g.groupId} (${g.theme}): ${g.words.join(", ")}${swapInfo}`);
     }
     console.log(
-      `   - 해금단어: 자모(${p.unlockWords.jamoMix}) / 초성(${p.unlockWords.chosung}) / 가로세로(${p.unlockWords.crossword}) / 공통글자(${p.unlockWords.commonChar})\n`
+      `   - 해금단어: 자모(${p.unlockWords.jamoMix}) / 초성(${p.unlockWords.chosung}) / 가로세로(${p.unlockWords.crossword}) / 공통글자(${p.unlockWords.commonChar}) / 단어찾기(${p.unlockWords.wordSearch})\n`
     );
   }
 }

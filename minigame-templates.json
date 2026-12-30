@@ -21,14 +21,22 @@
     "너구리": "얼굴에 검은 무늬가 있는 야행성 포유류 동물",
     "배추": "잎이 겹겹이 모여 자라는 대표적인 잎채소",
     "김치": "채소를 소금에 절여 양념에 버무려 발효시킨 반찬",
-    "파인애플": "껍질이 거칠고 단맛과 신맛이 강한 열대 과일"
+    "파인애플": "껍질이 거칠고 단맛과 신맛이 강한 열대 과일",
+    "회사": "일정한 목적 아래 여러 사람이 모여 일하는 사업체",
+    "싸움": "의견이나 힘이 충돌해 서로 맞서 겨루는 일"
   },
   "chosungHints": {
     "신세계": "완전히 새롭고 낯선 세상이나 경지",
     "서울": "대한민국의 수도",
     "국민": "나라를 이루는 사람들",
     "호랑이": "줄무늬가 있는 사나운 큰 고양이과 동물",
-    "비행기": "하늘을 나는 대표적인 교통수단"
+    "비행기": "하늘을 나는 대표적인 교통수단",
+    "김치": "채소를 소금에 절여 양념에 버무려 발효시킨 반찬",
+    "안성": "경기도 남부에 있는 도시 이름",
+    "배추": "잎이 겹겹이 모여 자라는 대표적인 잎채소",
+    "시그널": "어떤 상태나 변화를 알리는 신호",
+    "사자": "갈기가 멋지고 무리를 지어 사는 큰 고양이과 맹수",
+    "대전": "충청권의 중심이 되는 광역시"
   },
   "crosswords": {
     "도깨비": {
@@ -225,6 +233,194 @@
           "isUnlockTarget": false
         }
       ]
+    },
+    "너구리": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "너구리",
+          "hint": "얼굴에 검은 무늬가 있는 야행성 포유류 동물",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "비너스",
+          "hint": "로마 신화의 사랑과 미의 여신",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "지구본",
+          "hint": "지구의 모습을 공 모양으로 줄여 만든 모형",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "요리사",
+          "hint": "음식을 전문적으로 만드는 직업",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "순두부": {
+      "rows": 4,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "순두부",
+          "hint": "콩물을 굳힐 때 눌러 짜지 않아 아주 부드러운 두부",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "순수함",
+          "hint": "거짓이나 잡된 것이 섞이지 않은 맑은 마음",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "만두국",
+          "hint": "속을 채운 밀가루 피를 국물에 끓인 음식",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "피부과",
+          "hint": "피부 질환을 진료하는 병원 과목",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "호랑이": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "호랑이",
+          "hint": "줄무늬가 있는 사나운 큰 고양이과 동물",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "신호등",
+          "hint": "도로에서 정지와 진행을 알리는 불빛 장치",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "파랑새",
+          "hint": "행복을 상징하는 푸른 빛깔의 새",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "아이들",
+          "hint": "나이가 어린 사람들",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "동대구": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "동대구",
+          "hint": "대구광역시 동쪽에 자리한 교통 중심지",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "자동차",
+          "hint": "도로 위를 달리는 대표적인 네 바퀴 탈것",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "기대감",
+          "hint": "좋은 일이 있을 것 같아 부푸는 마음",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "축구공",
+          "hint": "발로 차며 경기하는 둥근 스포츠 용품",
+          "isUnlockTarget": false
+        }
+      ]
     }
   },
   "commonCharClues": {
@@ -234,7 +430,19 @@
     "람": ["바□", "보□", "다□쥐", "가□", "구□"],
     "회": ["기□", "□의", "교□", "□전", "사□"],
     "수": ["호□", "가□", "□영", "□학", "□건"],
-    "박": ["호□", "대□", "□물관", "□자", "수□"]
+    "박": ["호□", "대□", "□물관", "□자", "수□"],
+    "안": ["편□", "보□", "□경", "방□", "제□"],
+    "성": ["완□", "공□", "□격", "□공", "□적"],
+    "부": ["□모", "가□", "공□", "□자", "□분"],
+    "대": ["기□", "□학", "□표", "초□", "□답"],
+    "국": ["한□", "외□", "□가", "□어", "□기"],
+    "민": ["시□", "□족", "□간", "□주", "주□"],
+    "총": ["□장", "□리", "□액", "□계", "□합"],
+    "각": ["생□", "삼□", "□도", "감□", "□자"],
+    "김": ["□밥", "소□", "□장", "□가루", "물□"],
+    "치": ["□즈", "참□", "가□", "위□", "□과"],
+    "건": ["물□", "조□", "□강", "□물", "□설"],
+    "산": ["등□", "우□", "계□", "□책", "□소"]
   },
   "wordSearchHints": {
     "너구리": "얼굴에 검은 무늬가 있는 야행성 포유류 동물",
@@ -248,6 +456,9 @@
     "공무": "국가나 공공기관이 공익을 위해 수행하는 업무",
     "가락": "노래나 연주에서 이어지는 소리의 흐름",
     "국민": "한 나라를 구성하는 사람들",
-    "열기구": "뜨거운 공기의 부력으로 하늘을 나는 기구"
+    "열기구": "뜨거운 공기의 부력으로 하늘을 나는 기구",
+    "신세계": "완전히 새롭고 낯선 세상이나 경지",
+    "도깨비": "방망이를 들고 장난을 치는 전래 동화 속 존재",
+    "서울": "대한민국의 수도"
   }
 }
