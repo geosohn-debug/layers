@@ -3,6 +3,9 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **공통 글자 추리 황금 비율 적용 (2글자 3개 + 3글자 1개):**
+  - 2글자 한자어만 4개(`□실`, `□장`, `발□`, `표□`)일 때의 복수 정답과, 4~5글자 단어(`□금영수증`)가 너무 쉬운 문제를 동시에 해결 (`□실`, `□장`, `표□`, `□관문`)
+  - 규칙을 `spec.md`, `.agents/rules/project-rules.md`에 반영
 - **공통 글자 추리 복수 정답 근본 해결 (2글자 한자어 → 3~4글자 구체어):**
   - `□실`, `□장`, `발□`, `표□`처럼 `현`/`정`/`상` 복수 정답이 발생하는 2글자 한자어 제시어를 **전부 3~4글자 구체어·고유어**(예: `□미경`, `□관문`, `□악기`, `□금영수증`)로 교체 (`minigame-templates.json`, `data.js`, `puzzle-archive.js`)
   - 규칙을 `spec.md`, `.agents/rules/project-rules.md`에 반영
