@@ -3,6 +3,9 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **모바일 일반 단어 선택 시 글자 안 보이는 버그 수정 (`style.css`):**
+  - 원인: `.board-tile:hover:not(:disabled)` 명시도 `(0,3,0)`가 `.board-tile.is-selected` `(0,2,0)`보다 높아 모바일 터치의 sticky `:hover`에서 배경 `#0f172a` + 글자 `#0f172a`가 겹침 (해금 단어는 `.is-unlocked-accent.is-selected` `(0,3,0)`가 뒤쪽에 있어 정상 반전됨)
+  - 수정: `:hover`에 `:not(.is-selected)` + `@media (hover: hover) and (pointer: fine)` 적용 및 `.board-tile.is-selected:hover:not(:disabled)` 추가
 - **첫 접속 카드뉴스형 게임 방법 모달 추가 (`#onboarding-modal`):**
   - 4장 슬라이드 구성(환영·규칙 요약 → 미니게임 5종 안내 → 4단계 난이도·미끼 주의 → 퍼즐 선택 바 안내)
   - `localStorage` 키 `kr_layers_onboarding_seen_v1`로 최초 1회 자동 노출, 상단 **`?`** 버튼으로 언제든 재열람 가능
