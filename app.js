@@ -372,8 +372,21 @@
         crosswordSolvedIds: Array.isArray(parsed.crosswordSolvedIds) ? parsed.crosswordSolvedIds : [],
         final: Object.assign(fallback.final, parsed.final || {})
       };
-      if (!Array.isArray(merged.final.wordOrder) || merged.final.wordOrder.length !== 16) {
-        merged.final.wordOrder = shuffleArray(getAllBoardWords());
+      const currentWords = getAllBoardWords();
+      const currentSet = new Set(currentWords);
+      const savedOrder = Array.isArray(merged.final.wordOrder) ? merged.final.wordOrder : [];
+      const orderMatches =
+        savedOrder.length === currentWords.length &&
+        savedOrder.every((w) => currentSet.has(HangulUtil.normalize(w)));
+      if (!orderMatches) {
+        // 퍼즐 데이터가 갱신된 경우 이전 localStorage 캐시(예전 단어 목록)를 폐기하고 새로 시작
+        fallback.final.wordOrder = shuffleArray(currentWords);
+        try {
+          localStorage.setItem(getTodayKey(), JSON.stringify(fallback));
+        } catch (_) {
+          // ignore
+        }
+        return fallback;
       }
       return merged;
     } catch (_) {

@@ -3,6 +3,8 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **퍼즐 업데이트 후 예전 단어가 남던 `localStorage` 캐시 버그 수정 (`app.js`):**
+  - `loadDaily()`가 저장된 `final.wordOrder` 길이(`16`)만 검사하던 문제를 수정해, 현재 퍼즐의 16단어 집합과 다르면 구 캐시를 자동 폐기하고 최신 단어로 초기화하도록 개선
 - **납득감 원칙 적용 (`spec.md`, `.agents/rules/project-rules.md`, `groups-pool.json`):**
   - `moss_04`(백화점): 지역 한정 `대구` → **`갤러리아`** 교체
   - `surf_01`(천만 영화): 일부 차용(`직업`, `시장`, `택시`) → 단일 명사 제목 전체(**`괴물`, `명량`, `베테랑`, `암살`**)로 교체 + `신세계` 충돌 차단
