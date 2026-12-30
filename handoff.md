@@ -3,6 +3,9 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **공통 글자 추리 복수 정답 근본 해결 (2글자 한자어 → 3~4글자 구체어):**
+  - `□실`, `□장`, `발□`, `표□`처럼 `현`/`정`/`상` 복수 정답이 발생하는 2글자 한자어 제시어를 **전부 3~4글자 구체어·고유어**(예: `□미경`, `□관문`, `□악기`, `□금영수증`)로 교체 (`minigame-templates.json`, `data.js`, `puzzle-archive.js`)
+  - 규칙을 `spec.md`, `.agents/rules/project-rules.md`에 반영
 - **공통 글자 추리 제시어 3개 → 4개 변경** (`sync-puzzles.mjs`, `data.js`, `puzzle-archive.js`, `spec.md`, `.agents/rules/project-rules.md`) — 3개일 때의 복수 정답 가능성 감소
 - **그룹 풀 대규모 확장 (32개 → 48개, 티어별 12개):**
   - Amber 4종(`amber_09`~`amber_12`: 길거리 간식, 사물놀이 악기, 커피 메뉴, 여름 면·국물)
