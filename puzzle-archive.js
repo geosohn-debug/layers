@@ -88,14 +88,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "안성",
         "rounds": [
           {
             "words": [
               "편□",
               "보□",
-              "□경"
+              "□경",
+              "방□"
             ],
             "common": "안",
             "hint": "1번째 글자"
@@ -104,7 +105,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "완□",
               "공□",
-              "□격"
+              "□격",
+              "□공"
             ],
             "common": "성",
             "hint": "2번째 글자"
@@ -256,14 +258,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "현대",
         "rounds": [
           {
             "words": [
               "□실",
               "□장",
-              "발□"
+              "발□",
+              "표□"
             ],
             "common": "현",
             "hint": "1번째 글자"
@@ -272,7 +275,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "기□",
               "□학",
-              "□표"
+              "□표",
+              "초□"
             ],
             "common": "대",
             "hint": "2번째 글자"
@@ -425,14 +429,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "참깨",
         "rounds": [
           {
             "words": [
               "□치",
               "□여",
-              "□석"
+              "□석",
+              "□고"
             ],
             "common": "참",
             "hint": "1번째 글자"
@@ -441,7 +446,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "□끗",
               "□소금",
-              "□닫다"
+              "□닫다",
+              "들□"
             ],
             "common": "깨",
             "hint": "2번째 글자"
@@ -594,14 +600,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "모카",
         "rounds": [
           {
             "words": [
               "□자",
               "□습",
-              "□형"
+              "□형",
+              "이□"
             ],
             "common": "모",
             "hint": "1번째 글자"
@@ -610,7 +617,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "□메라",
               "□페",
-              "□드"
+              "□드",
+              "조□"
             ],
             "common": "카",
             "hint": "2번째 글자"
@@ -763,14 +771,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "수건",
         "rounds": [
           {
             "words": [
               "호□",
               "가□",
-              "□영"
+              "□영",
+              "□학"
             ],
             "common": "수",
             "hint": "1번째 글자"
@@ -779,7 +788,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "물□",
               "조□",
-              "□강"
+              "□강",
+              "□물"
             ],
             "common": "건",
             "hint": "2번째 글자"
@@ -931,14 +941,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "모카",
         "rounds": [
           {
             "words": [
               "□자",
               "□습",
-              "□형"
+              "□형",
+              "이□"
             ],
             "common": "모",
             "hint": "1번째 글자"
@@ -947,7 +958,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "□메라",
               "□페",
-              "□드"
+              "□드",
+              "조□"
             ],
             "common": "카",
             "hint": "2번째 글자"
@@ -1103,14 +1115,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "김치",
         "rounds": [
           {
             "words": [
               "□밥",
               "소□",
-              "□장"
+              "□장",
+              "□가루"
             ],
             "common": "김",
             "hint": "1번째 글자"
@@ -1119,7 +1132,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "□즈",
               "참□",
-              "가□"
+              "가□",
+              "위□"
             ],
             "common": "치",
             "hint": "2번째 글자"
@@ -1272,14 +1286,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "총각",
         "rounds": [
           {
             "words": [
               "□장",
               "□리",
-              "□액"
+              "□액",
+              "□계"
             ],
             "common": "총",
             "hint": "1번째 글자"
@@ -1288,7 +1303,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "생□",
               "삼□",
-              "□도"
+              "□도",
+              "감□"
             ],
             "common": "각",
             "hint": "2번째 글자"
@@ -1443,14 +1459,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "미용",
         "rounds": [
           {
             "words": [
               "□소",
               "□래",
-              "□술"
+              "□술",
+              "의□"
             ],
             "common": "미",
             "hint": "1번째 글자"
@@ -1459,7 +1476,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "사□",
               "내□",
-              "허□"
+              "허□",
+              "이□"
             ],
             "common": "용",
             "hint": "2번째 글자"
@@ -1611,14 +1629,15 @@ window.PUZZLE_ARCHIVE = [
       },
       "commonChar": {
         "title": "공통 글자 추리",
-        "subtitle": "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         "unlockWord": "국민",
         "rounds": [
           {
             "words": [
               "한□",
               "외□",
-              "□가"
+              "□가",
+              "□어"
             ],
             "common": "국",
             "hint": "1번째 글자"
@@ -1627,7 +1646,8 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "시□",
               "□족",
-              "□간"
+              "□간",
+              "□주"
             ],
             "common": "민",
             "hint": "2번째 글자"

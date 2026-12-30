@@ -162,13 +162,13 @@ function convertPuzzle(raw, index, templates) {
   validateCrossword(cwWord, cwTpl);
   const verticalCount = cwTpl.clues.filter((c) => c.direction === "down").length;
 
-  // ④ 공통 글자 추리 (제시어 3개, 정답 단어/역순 단어가 힌트 단어로 노출되지 않도록 필터링)
+  // ④ 공통 글자 추리 (제시어 4개, 정답 단어/역순 단어가 힌트 단어로 노출되지 않도록 필터링)
   const commonWord = normalize(unlock.commonChar);
   const reversedCommonWord = Array.from(commonWord).reverse().join("");
   const commonChars = Array.from(commonWord);
   const commonRounds = commonChars.map((ch, idx) => {
     const rawWords = templates.commonCharClues?.[ch];
-    if (!Array.isArray(rawWords) || rawWords.length < 3) {
+    if (!Array.isArray(rawWords) || rawWords.length < 4) {
       throw new Error(
         `${raw.id}: minigame-templates.json에 commonCharClues["${ch}"] (해금단어: ${commonWord})가 부족합니다.`
       );
@@ -177,13 +177,13 @@ function convertPuzzle(raw, index, templates) {
       const filled = normalize(pattern.replaceAll("□", ch));
       return filled !== commonWord && filled !== reversedCommonWord;
     });
-    if (filtered.length < 3) {
+    if (filtered.length < 4) {
       throw new Error(
-        `${raw.id}: commonCharClues["${ch}"]에서 정답("${commonWord}")을 제외하면 3개 미만입니다.`
+        `${raw.id}: commonCharClues["${ch}"]에서 정답("${commonWord}")을 제외하면 4개 미만입니다.`
       );
     }
     return {
-      words: filtered.slice(0, 3),
+      words: filtered.slice(0, 4),
       common: ch,
       hint: `${idx + 1}번째 글자`
     };
@@ -244,7 +244,7 @@ function convertPuzzle(raw, index, templates) {
       },
       commonChar: {
         title: "공통 글자 추리",
-        subtitle: "제시어 3개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        subtitle: "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
         unlockWord: commonWord,
         rounds: commonRounds
       },

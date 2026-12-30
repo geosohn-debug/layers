@@ -3,6 +3,7 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **공통 글자 추리 제시어 3개 → 4개 변경** (`sync-puzzles.mjs`, `data.js`, `puzzle-archive.js`, `spec.md`, `.agents/rules/project-rules.md`) — 3개일 때의 복수 정답 가능성 감소
 - **그룹 풀 대규모 확장 (32개 → 48개, 티어별 12개):**
   - Amber 4종(`amber_09`~`amber_12`: 길거리 간식, 사물놀이 악기, 커피 메뉴, 여름 면·국물)
   - Moss 4종(`moss_09`~`moss_12`: 편의점 브랜드, 모바일 앱·플랫폼, 유명 해수욕장, 서울 고궁)
