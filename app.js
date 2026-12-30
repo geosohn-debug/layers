@@ -542,10 +542,38 @@
     return getActiveMinigameKeys().filter((key) => state.daily.unlocked[key]).length;
   }
 
+  // 자연스러운 한국어 조사 선택 유틸 (예: josa("도깨비", "이/가") → "가")
+  function josa(word, pair) {
+    const clean = HangulUtil.normalize(word);
+    if (!clean) return pair.split("/")[0];
+    const lastChar = clean[clean.length - 1];
+    const code = lastChar.charCodeAt(0);
+    const hasBatchim = code >= HANGUL_BASE && code <= HANGUL_END
+      ? (code - HANGUL_BASE) % 28 !== 0
+      : false;
+    const [withBatchim, withoutBatchim] = pair.split("/");
+    return hasBatchim ? withBatchim : withoutBatchim;
+  }
+
+  function isDevMode() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("dev") === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
   function renderHeaderStats() {
+    const archive = getPuzzleArchive();
+    const currentIdx = Math.max(0, archive.findIndex((p) => p.id === DATA.id));
     const metaParts = [DATA.date];
-    if (DATA.id) metaParts.push(DATA.id);
-    if (typeof DATA.score === "number") metaParts.push(`미끼 점수 ${DATA.score}`);
+    if (isDevMode()) {
+      if (DATA.id) metaParts.push(DATA.id);
+      if (typeof DATA.score === "number") metaParts.push(`미끼 점수 ${DATA.score}`);
+    } else {
+      metaParts.push(`${currentIdx + 1}번 퍼즐`);
+    }
     $("puzzle-date").textContent = metaParts.join(" · ");
     $("stat-unlocked").textContent = `${getUnlockedCount()} / ${getActiveMinigameKeys().length}`;
     $("stat-streak").textContent = `${state.stats.streak}일`;
@@ -724,7 +752,7 @@
 
     if (solved) {
       $("jamo-input").value = cfg.unlockWord;
-      setFeedback("jamo-feedback", `완료! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+      setFeedback("jamo-feedback", `"${cfg.unlockWord}"${josa(cfg.unlockWord, "이/가")} 해금되었습니다.`, "success");
     }
   }
 
@@ -758,7 +786,7 @@
         $("jamo-input").focus();
       }
     } else {
-      setFeedback("jamo-feedback", `"${candidate}"은(는) 정답이 아닙니다. 다시 조합해 보세요!`, "error");
+      setFeedback("jamo-feedback", `"${candidate}"${josa(candidate, "은/는")} 정답이 아닙니다. 다시 조합해 보세요!`, "error");
     }
   }
 
@@ -797,7 +825,9 @@
 
     if (solved) {
       $("chosung-input").value = cfg.unlockWord;
-      setFeedback("chosung-feedback", `완료! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+      setFeedback("chosung-feedback", `"${cfg.unlockWord}"${josa(cfg.unlockWord, "이/가")} 해금되었습니다.`, "success");
+    } else {
+      $("chosung-input").value = "";
     }
   }
 
@@ -826,7 +856,7 @@
         $("chosung-input").focus();
       }
     } else {
-      setFeedback("chosung-feedback", `"${guess}"은(는) 정답이 아닙니다. 다시 도전해 보세요!`, "error");
+      setFeedback("chosung-feedback", `"${guess}"${josa(guess, "은/는")} 정답이 아닙니다. 다시 도전해 보세요!`, "error");
     }
   }
 
@@ -1039,7 +1069,7 @@
     }
 
     if (solved && $("cw-feedback").textContent === "") {
-      setFeedback("cw-feedback", `완료! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+      setFeedback("cw-feedback", `"${cfg.unlockWord}"${josa(cfg.unlockWord, "이/가")} 해금되었습니다.`, "success");
     }
   }
 
@@ -1071,7 +1101,7 @@
 
       if (activeClue.isUnlockTarget && !state.daily.unlocked.crossword) {
         markMinigameUnlocked("crossword");
-        setFeedback("cw-feedback", `정답! 핵심 단어 "${cfg.unlockWord}"이(가) 해금되었습니다. (Enter로 닫기)`, "success");
+        setFeedback("cw-feedback", `정답! "${cfg.unlockWord}"${josa(cfg.unlockWord, "이/가")} 해금되었습니다. (Enter로 닫기)`, "success");
       } else if (acrossClue && acrossFilled && !state.daily.unlocked.crossword) {
         if (!state.daily.crosswordSolvedIds.includes(acrossClue.id)) {
           state.daily.crosswordSolvedIds.push(acrossClue.id);
@@ -1080,7 +1110,7 @@
         markMinigameUnlocked("crossword");
         setFeedback(
           "cw-feedback",
-          `모든 글자가 채워져 "${cfg.unlockWord}"이(가) 자동 해금되었습니다! (Enter로 닫기)`,
+          `모든 글자가 채워져 "${cfg.unlockWord}"${josa(cfg.unlockWord, "이/가")} 자동 해금되었습니다! (Enter로 닫기)`,
           "success"
         );
       } else {
@@ -1098,7 +1128,7 @@
       renderCrosswordGame();
       if (!state.daily.unlocked.crossword && !$("cw-input").disabled) $("cw-input").focus();
     } else {
-      setFeedback("cw-feedback", `"${guess}"은(는) 맞지 않습니다. 힌트를 다시 확인해 보세요.`, "error");
+      setFeedback("cw-feedback", `"${guess}"${josa(guess, "은/는")} 맞지 않습니다. 힌트를 다시 확인해 보세요.`, "error");
     }
   }
 
@@ -1165,7 +1195,9 @@
 
     if (solved) {
       $("common-input").value = cfg.unlockWord;
-      setFeedback("common-feedback", `완료! 공통 글자를 모아 "${cfg.unlockWord}"이(가) 해금되었습니다.`, "success");
+      setFeedback("common-feedback", `"${cfg.unlockWord}"${josa(cfg.unlockWord, "이/가")} 해금되었습니다.`, "success");
+    } else {
+      $("common-input").value = "";
     }
   }
 
@@ -1199,7 +1231,7 @@
         $("common-input").focus();
       }
     } else {
-      setFeedback("common-feedback", `"${guess}"은(는) 모든 단어와 어울리지 않습니다.`, "error");
+      setFeedback("common-feedback", `"${guess}"${josa(guess, "은/는")} 모든 단어와 어울리지 않습니다.`, "error");
     }
   }
 
@@ -1342,7 +1374,7 @@
     }
 
     if (solved && $("ws-feedback").textContent === "") {
-      setFeedback("ws-feedback", `완료! 핵심 단어 "${targetWord}"을(를) 찾았습니다. (Enter로 닫기)`, "success");
+      setFeedback("ws-feedback", `"${targetWord}"${josa(targetWord, "을/를")} 찾았습니다. (Enter로 닫기)`, "success");
     }
   }
 
@@ -1384,13 +1416,13 @@
 
     if (current === targetWord) {
       markMinigameUnlocked("wordSearch");
-      setFeedback("ws-feedback", `정답! 핵심 단어 "${targetWord}"을(를) 찾았습니다! (Enter로 닫기)`, "success");
+      setFeedback("ws-feedback", `정답! "${targetWord}"${josa(targetWord, "을/를")} 찾았습니다! (Enter로 닫기)`, "success");
       renderWordSearchGame();
       return;
     }
 
     if (Array.from(current).length >= Array.from(targetWord).length) {
-      setFeedback("ws-feedback", `"${current}"은(는) 정답이 아닙니다. 다시 이어 보세요!`, "error");
+      setFeedback("ws-feedback", `"${current}"${josa(current, "은/는")} 정답이 아닙니다. 다시 이어 보세요!`, "error");
       state.ws.selectedPath = [];
     } else {
       setFeedback("ws-feedback", "", "");
@@ -1729,6 +1761,7 @@
     } else if (bestOverlap === 3) {
       setFeedback("board-feedback", `아깝습니다! 한 단어만 달라요. (남은 기회 ${remaining}회)`, "warning");
     } else {
+      state.selectedWords = [];
       setFeedback("board-feedback", `일치하는 그룹이 아닙니다. (남은 기회 ${remaining}회)`, "error");
     }
     saveDaily();
@@ -1879,8 +1912,12 @@
         const opt = document.createElement("option");
         opt.value = p.id;
         const clearedMark = isPuzzleCleared(p) ? "✓ " : "";
-        const scoreText = typeof p.score === "number" ? ` · 점수 ${p.score}` : " · 기본";
-        opt.textContent = `${clearedMark}${idx + 1}/${archive.length} · ${p.id}${scoreText}`;
+        if (isDevMode()) {
+          const scoreText = typeof p.score === "number" ? ` · 점수 ${p.score}` : " · 기본";
+          opt.textContent = `${clearedMark}${idx + 1}/${archive.length} · ${p.id}${scoreText}`;
+        } else {
+          opt.textContent = `${clearedMark}${idx + 1} / ${archive.length}번 퍼즐 (${p.date})`;
+        }
         if (p.id === DATA.id) opt.selected = true;
         select.appendChild(opt);
       });
@@ -1910,18 +1947,26 @@
     state.jamo.roundLoaded = -1;
     state.jamo.pool = [];
     state.jamo.selectedIndices = [];
+    state.jamo.hintShown = false;
     state.cw.activeClueId = null;
     state.ws.puzzleKey = null;
     state.ws.selectedPath = [];
     state.ws.hintShown = false;
     buildCrosswordGrid();
 
+    // 퍼즐 전환 시 이전 입력값 누수 방지
+    ["jamo-input", "chosung-input", "cw-input", "common-input"].forEach((id) => {
+      const el = $(id);
+      if (el) el.value = "";
+    });
+
+    const nextIdx = Math.max(0, archive.findIndex((p) => p.id === DATA.id));
     setFeedback("jamo-feedback", "", "");
     setFeedback("chosung-feedback", "", "");
     setFeedback("cw-feedback", "", "");
     setFeedback("common-feedback", "", "");
     setFeedback("ws-feedback", "", "");
-    setFeedback("board-feedback", `퍼즐 [${DATA.id}]을(를) 불러왔습니다.`, "success");
+    setFeedback("board-feedback", `${nextIdx + 1}번 퍼즐을 불러왔습니다.`, "success");
 
     renderHeaderStats();
     renderPuzzleSwitcher();
@@ -2263,9 +2308,13 @@
     if (shareBtn) shareBtn.addEventListener("click", shareResult);
     $("reset-today-btn").addEventListener("click", resetTodayPuzzle);
 
-    // 퍼즐 전환 및 개발자 모드
+    // 퍼즐 전환 및 개발자 모드 (?dev=1 일 때만 노출)
     bindPuzzleSwitcher();
-    $("dev-toggle-btn").addEventListener("click", () => {
+    const devToggleBtn = $("dev-toggle-btn");
+    if (isDevMode() && devToggleBtn) {
+      devToggleBtn.classList.remove("hidden");
+    }
+    devToggleBtn.addEventListener("click", () => {
       $("dev-panel").classList.toggle("hidden");
     });
     $("dev-reset-today-btn").addEventListener("click", resetTodayPuzzle);

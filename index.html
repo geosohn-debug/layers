@@ -45,7 +45,7 @@
       <div class="game-head">
         <div>
           <h2 class="game-title">4×4 단어 연결 보드</h2>
-          <p class="game-subtitle">잠긴 블럭을 클릭해 미니게임을 클리어하고, 16개 단어를 4개 그룹으로 묶어 보세요.</p>
+          <p class="game-subtitle">열린 단어로 먼저 묶거나, 잠긴 타일을 눌러 숨겨진 단어를 해금해 보세요.</p>
         </div>
         <div class="mistakes-box" aria-live="polite">
           <span class="mistakes-label">남은 기회</span>
@@ -102,8 +102,8 @@
     </main>
 
     <footer class="app-footer">
-      <span>한국어판 Layers · 잠긴 블럭을 눌러 숨겨진 단어를 해금하세요 · localStorage 자동 저장</span>
-      <button type="button" class="dev-toggle-btn" id="dev-toggle-btn">개발자 모드</button>
+      <span>한국어판 Layers · 진행 상황 자동 저장</span>
+      <button type="button" class="dev-toggle-btn hidden" id="dev-toggle-btn">개발자 모드</button>
     </footer>
 
     <div id="dev-panel" class="dev-panel hidden" aria-label="개발자 모드 도구">
@@ -265,7 +265,7 @@
           <div class="ws-current-word" id="ws-current-word">-</div>
         </div>
 
-        <div class="ws-grid" id="ws-grid" role="group" aria-label="4x4 단어 찾기 격자"></div>
+        <div class="ws-grid" id="ws-grid" role="group" aria-label="5x5 단어 찾기 격자"></div>
 
         <div class="feedback" id="ws-feedback" role="status" aria-live="polite"></div>
       </article>
@@ -327,8 +327,8 @@
 
         <section class="ob-slide" data-step="3">
           <div class="ob-visual ob-visual-ready" aria-hidden="true">
-            <span class="ob-ready-badge">✓ 11개 퍼즐 수록</span>
-            <div class="ob-ready-bar"><span>‹ 이전</span><span class="ob-ready-mid">1/11 · gen_001</span><span>다음 ›</span></div>
+            <span class="ob-ready-badge">✓ 여러 퍼즐 즉시 플레이</span>
+            <div class="ob-ready-bar"><span>‹ 이전</span><span class="ob-ready-mid">1번 퍼즐</span><span>다음 ›</span></div>
           </div>
           <h2 class="ob-title">바로 시작해 볼까요?</h2>
           <p class="ob-desc">상단 선택 바로 여러 퍼즐을 자유롭게 이동할 수 있고, 클리어한 퍼즐에는 <strong>✓</strong> 표시가 붙습니다.</p>

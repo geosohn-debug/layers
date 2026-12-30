@@ -307,6 +307,31 @@ function main() {
     return (b.score || 0) - (a.score || 0);
   });
 
+  // 연속된 퍼즐 간 같은 그룹/해금 단어가 겹치지 않도록 쿨다운 재배열
+  if (rawArchive.length > 1) {
+    const ordered = [rawArchive[0]];
+    const remaining = rawArchive.slice(1);
+    while (remaining.length > 0) {
+      const prev = ordered[ordered.length - 1];
+      const prevGroups = new Set(prev.finalBoard.groups.map((g) => g.groupId || g.theme));
+      const prevUnlocks = new Set(Object.values(prev.minigames).map((m) => m.unlockWord));
+      let pickIdx = remaining.findIndex((p) => {
+        const gOv = p.finalBoard.groups.some((g) => prevGroups.has(g.groupId || g.theme));
+        const uOv = Object.values(p.minigames).some((m) => prevUnlocks.has(m.unlockWord));
+        return !gOv && !uOv;
+      });
+      if (pickIdx === -1) {
+        pickIdx = remaining.findIndex((p) =>
+          !p.finalBoard.groups.some((g) => prevGroups.has(g.groupId || g.theme))
+        );
+      }
+      if (pickIdx === -1) pickIdx = 0;
+      ordered.push(remaining.splice(pickIdx, 1)[0]);
+    }
+    rawArchive.length = 0;
+    rawArchive.push(...ordered);
+  }
+
   // 정렬된 순서대로 날짜 재부여
   const baseDate = new Date("2026-12-30T00:00:00");
   const archive = rawArchive.map((p, idx) => {

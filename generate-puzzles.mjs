@@ -300,75 +300,89 @@ function scoreCombo(groups) {
 
 // -----------------------------
 // 미니게임 해금 단어(unlockWords) 5종 1:1 매핑
+// - 핵심 개선: 4개 그룹(Y/G/B/P)에 최소 1개씩 골고루 분산해 보드 추리 재미와 반전 극대화
+// - 5번째 해금 단어는 Purple/Blue/Green 우선(Yellow 독점 방지)
 // - 자모 섞기: 쌍자음/복합모음/겹받침 단어 우선
 // - 미니 가로세로 / 단어 찾기: 3글자 이상 단어 우선
 // - 5개 해금 단어 모두 중복 없이 보드 16단어 내에서 배정
 // -----------------------------
 function assignUnlockWords(groups) {
-  const allWords = groups.flatMap((g) => g.words.filter((w) => isHangulWord(w)));
-  const used = new Set();
-
-  function pickBest(pool, predicate, scorer) {
-    const cands = pool.filter((w) => !used.has(w) && predicate(w));
-    if (cands.length === 0) return null;
-    if (scorer) {
-      cands.sort((a, b) => scorer(b) - scorer(a));
+  const wordEntries = [];
+  groups.forEach((g, groupIdx) => {
+    for (const w of g.words) {
+      if (isHangulWord(w)) {
+        wordEntries.push({ word: w, groupIdx, difficulty: g.difficulty || groupIdx + 1 });
+      }
     }
-    const chosen = cands[0];
-    used.add(chosen);
+  });
+
+  const usedWords = new Set();
+  const RARE_COMMON_WORDS = new Set(["롯데"]);
+
+  // 미니게임별 적합도 점수 (groupIdx 다양성 및 단어 특성 반영)
+  const fitScore = {
+    crossword: (e) => (e.word.length === 3 ? 20 : e.word.length === 2 ? 4 : -100),
+    wordSearch: (e) => (e.word.length >= 3 && e.word.length <= 4 ? 20 + e.word.length : e.word.length === 2 ? 3 : -100),
+    jamoMix: (e) => (e.word.length >= 2 && e.word.length <= 4 ? (hasHardJamo(e.word) ? 20 : 0) + (e.word.length >= 3 ? 3 : 1) : -100),
+    chosung: (e) => (e.word.length >= 2 && e.word.length <= 4 ? (e.word.length >= 3 ? 8 : 5) : -100),
+    commonChar: (e) => (e.word.length >= 2 && e.word.length <= 3 ? (RARE_COMMON_WORDS.has(e.word) ? -10 : 0) + (e.word.length === 2 ? 12 : 4) : -100)
+  };
+
+  function pickBestFrom(pool, mgKey) {
+    const scoreFn = fitScore[mgKey];
+    const cands = pool
+      .filter((e) => !usedWords.has(e.word))
+      .map((e) => ({ e, s: scoreFn(e) }))
+      .filter((x) => x.s > -50);
+    if (cands.length === 0) return null;
+    cands.sort((a, b) => b.s - a.s);
+    const chosen = cands[0].e;
+    usedWords.add(chosen.word);
     return chosen;
   }
 
-  // 기존 템플릿 호환을 위해 먼저 4개 그룹에서 1개씩 배정 시도
+  // 그룹당 1개씩 배정할 때 Purple/Blue/Green의 특수 단어(3글자·고난도 자모)를 먼저 확보
   const result = {};
-  const usedGroups = new Set();
+  const mgOrder = ["crossword", "wordSearch", "jamoMix", "chosung", "commonChar"];
+  const coveredGroups = new Set();
 
-  // 1) crossword (3글자 우선)
-  const cwWord = pickBest(
-    allWords,
-    (w) => w.length >= 2 && w.length <= 3,
-    (w) => (w.length === 3 ? 10 : 1)
-  );
-  if (!cwWord) return null;
-  result.crossword = cwWord;
-  groups.forEach((g, idx) => { if (g.words.includes(cwWord)) usedGroups.add(idx); });
+  // 1단계: 4개 그룹 중 각기 다른 그룹에서 1개씩 배정 (Purple -> Blue -> Green -> Yellow 순으로 먼저 고르게 선점)
+  const tierOrder = [3, 2, 1, 0];
+  for (const gIdx of tierOrder) {
+    const remainingMgs = mgOrder.filter((k) => !result[k]);
+    const groupPool = wordEntries.filter((e) => e.groupIdx === gIdx && !usedWords.has(e.word));
+    // 해당 그룹 단어와 가장 잘 맞는 미니게임 찾기
+    let bestPair = null;
+    for (const mgKey of remainingMgs) {
+      const scoreFn = fitScore[mgKey];
+      for (const e of groupPool) {
+        const s = scoreFn(e);
+        if (s <= -50) continue;
+        if (!bestPair || s > bestPair.s) {
+          bestPair = { mgKey, entry: e, s };
+        }
+      }
+    }
+    if (bestPair) {
+      result[bestPair.mgKey] = bestPair.entry.word;
+      usedWords.add(bestPair.entry.word);
+      coveredGroups.add(gIdx);
+    }
+  }
 
-  // 2) wordSearch (3~4글자 우선)
-  const wsWord = pickBest(
-    allWords,
-    (w) => w.length >= 2 && w.length <= 4,
-    (w) => (w.length >= 3 ? 10 + w.length : 1)
-  );
-  if (!wsWord) return null;
-  result.wordSearch = wsWord;
+  // 2단계: 남은 미니게임(보통 1개)은 Purple/Blue/Green 우선으로 배정해 쉬운 그룹 독점 방지
+  for (const mgKey of mgOrder) {
+    if (result[mgKey]) continue;
+    // 비-Yellow(difficulty >= 2) 우선
+    const nonYellowPool = wordEntries.filter((e) => e.difficulty >= 2);
+    const picked = pickBestFrom(nonYellowPool, mgKey) || pickBestFrom(wordEntries, mgKey);
+    if (!picked) return null;
+    result[mgKey] = picked.word;
+    coveredGroups.add(picked.groupIdx);
+  }
 
-  // 3) jamoMix (쌍자음/복합모음/겹받침 우선)
-  const jamoWord = pickBest(
-    allWords,
-    (w) => w.length >= 2 && w.length <= 4,
-    (w) => (hasHardJamo(w) ? 10 : 0) + (w.length >= 3 ? 2 : 1)
-  );
-  if (!jamoWord) return null;
-  result.jamoMix = jamoWord;
-
-  // 4) chosung (2~4글자)
-  const chosungWord = pickBest(
-    allWords,
-    (w) => w.length >= 2 && w.length <= 4,
-    (w) => (w.length >= 3 ? 5 : 2)
-  );
-  if (!chosungWord) return null;
-  result.chosung = chosungWord;
-
-  // 5) commonChar (2~3글자, '롯' 같은 희귀 음절 단어 제외)
-  const RARE_COMMON_WORDS = new Set(["롯데"]);
-  const commonWord = pickBest(
-    allWords,
-    (w) => w.length >= 2 && w.length <= 3 && !RARE_COMMON_WORDS.has(w),
-    (w) => (w.length === 2 ? 5 : 2)
-  ) || pickBest(allWords, (w) => w.length >= 2 && w.length <= 3, (w) => (w.length === 2 ? 5 : 2));
-  if (!commonWord) return null;
-  result.commonChar = commonWord;
+  // 최소 3개 이상 다른 그룹에 분산되어 있지 않으면 거절
+  if (coveredGroups.size < 3) return null;
 
   return result;
 }
@@ -580,6 +594,33 @@ function main() {
       shuffledBoard: shuffleWithSeed(allWords, c.idKey),
       groups: clonedGroups
     });
+  }
+
+  // 연속 퍼즐(i, i+1) 간 겹치는 그룹이 0개가 되도록 순서 재배열 (쿨다운 보장)
+  if (selected.length > 1) {
+    const ordered = [selected[0]];
+    const poolLeft = selected.slice(1);
+    while (poolLeft.length > 0) {
+      const prevIds = new Set(ordered[ordered.length - 1].groups.map((g) => g.groupId));
+      const prevUnlocks = new Set(Object.values(ordered[ordered.length - 1].unlockWords));
+      // 1순위: 그룹 겹침 0 && 해금단어 겹침 0
+      let pickIdx = poolLeft.findIndex((p) => {
+        const gOverlap = p.groups.some((g) => prevIds.has(g.groupId));
+        const uOverlap = Object.values(p.unlockWords).some((u) => prevUnlocks.has(u));
+        return !gOverlap && !uOverlap;
+      });
+      // 2순위: 그룹 겹침 0
+      if (pickIdx === -1) {
+        pickIdx = poolLeft.findIndex((p) => !p.groups.some((g) => prevIds.has(g.groupId)));
+      }
+      if (pickIdx === -1) pickIdx = 0;
+      ordered.push(poolLeft.splice(pickIdx, 1)[0]);
+    }
+    ordered.forEach((p, idx) => {
+      p.id = `gen_${String(idx + 1).padStart(3, "0")}`;
+    });
+    selected.length = 0;
+    selected.push(...ordered);
   }
 
   const output = {
