@@ -10,7 +10,7 @@
 ## 2. 퍼즐 출제·미니게임 필수 지침
 6. **중복 금지, 다양성 및 정답 유일성:**
    - 한 퍼즐의 16단어 중복 및 해금 단어 5종 중복 금지.
-   - `decoyCandidates`(단순 미끼)와 `trueConflictWords`(실제 중복 정답)를 분리하고, `trueConflictWords` 충돌 조합은 `generate-puzzles.mjs`에서 반드시 하드 리젝트한다.
+   - **이중 라벨링 구조:** `groups-pool.json`(그룹 단위 `tags`, `decoyCandidates`, `trueConflictWords`)과 **`word-labels.json`**(단어 단위 역인덱스, `node build-word-labels.mjs`로 생성)을 함께 사용한다. `extraTags`는 재실행 시 보존된다.
    - 출제되는 어떤 두 퍼즐 사이에도 **겹치는 그룹 수가 1개 이하**(`--maxOverlap=1`)가 되도록 제한한다.
 7. **힌트 원칙:**
    - 모든 문제의 힌트는 보드 그룹 주제를 스포일러하지 않는 **단어 자체의 의미 설명**으로 작성한다.

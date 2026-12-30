@@ -5,7 +5,7 @@
 - **데이터 저장:** `localStorage`에 퍼즐별 진행 상태(`kr_layers_daily_v4_<id>`), 선택 퍼즐(`kr_layers_selected_puzzle`), 연승(`Streak`), 클리어 기록 저장
 - **한글 처리:** 유니코드 기반 초성 추출 및 자모 분리/조합 유틸 함수를 별도 구현하고 `NFC` 정규화 유지
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
-- **퍼즐 파이프라인:** `groups-pool.json` → `node generate-puzzles.mjs` → `generated-puzzles.json` → `node sync-puzzles.mjs` (+ `minigame-templates.json`) → `puzzle-archive.js`
+- **퍼즐 파이프라인:** `groups-pool.json` → `node build-word-labels.mjs` (`word-labels.json`) → `node generate-puzzles.mjs` → `generated-puzzles.json` → `node sync-puzzles.mjs` (+ `minigame-templates.json`) → `puzzle-archive.js`
 
 ## 2. 전체 코어 루프 및 메인 화면
 1. **첫 접속 카드뉴스 온보딩:** 최초 접속 시 4장짜리 카드뉴스형 게임 방법 모달(`localStorage: kr_layers_onboarding_seen_v1`)을 표시한다. 상단 `?` 버튼으로 언제든 다시 열 수 있으며, `←` / `→` / `Enter` / `Esc` 키보드 이동을 지원한다.

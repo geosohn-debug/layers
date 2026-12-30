@@ -7,6 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const POOL_PATH = path.join(__dirname, "groups-pool.json");
+const WORD_LABELS_PATH = path.join(__dirname, "word-labels.json");
 const OUT_PATH = path.join(__dirname, "generated-puzzles.json");
 
 // CLI args
@@ -193,8 +194,10 @@ function checkRuleUniqueness(groups) {
 }
 
 // -----------------------------
-// 진짜 중복 정답(trueConflictWords) 교차 검증
+// 진짜 중복 정답(trueConflictWords + word-labels.json) 교차 검증
 // -----------------------------
+let WORD_LABEL_INDEX = {};
+
 function checkTrueConflictWords(groups) {
   const conflicts = [];
   for (let i = 0; i < groups.length; i++) {
@@ -206,6 +209,11 @@ function checkTrueConflictWords(groups) {
       for (const w of gA.words) {
         if (forbidden.has(w)) {
           conflicts.push(`${w}(${gA.id} ∈ ${gB.id}의 중복정답)`);
+          continue;
+        }
+        const label = WORD_LABEL_INDEX[w];
+        if (label && Array.isArray(label.trueConflictGroups) && label.trueConflictGroups.includes(gB.id)) {
+          conflicts.push(`${w}(${gA.id} ∈ word-labels:${gB.id})`);
         }
       }
     }
@@ -387,6 +395,14 @@ function shuffleWithSeed(arr, seedStr) {
 // -----------------------------
 function main() {
   const pool = JSON.parse(fs.readFileSync(POOL_PATH, "utf-8"));
+  if (fs.existsSync(WORD_LABELS_PATH)) {
+    try {
+      const wl = JSON.parse(fs.readFileSync(WORD_LABELS_PATH, "utf-8"));
+      WORD_LABEL_INDEX = wl.words || {};
+    } catch (_) {
+      WORD_LABEL_INDEX = {};
+    }
+  }
   const activeGroups = pool.groups.filter((g) => g.reviewStatus !== "excluded");
 
   const byTier = {

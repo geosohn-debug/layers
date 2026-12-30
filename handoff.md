@@ -3,6 +3,9 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **단어 단위 다중 분류 역인덱스(`word-labels.json`) 도입 — 이중 라벨링 구조 완성:**
+  - `build-word-labels.mjs` 추가: `groups-pool.json` 전체(403개 단어, 2개 이상 그룹 연관 40개 단어)를 스캔해 단어별 `groups`, `backupGroups`, `trueConflictGroups`, `decoyGroups`, `tags` 역인덱스 생성 (수동 `extraTags` 보존)
+  - `generate-puzzles.mjs`가 `word-labels.json`의 `trueConflictGroups`도 함께 참조해 중복 정답 하드 리젝트
 - **해금 타일 미니게임 흔적 비주얼 개편 (참고 이미지 스타일):**
   - 단순 `★` 표시를 제거하고 5종 미니게임별 전용 그래픽으로 교체 (`app.js`, `style.css`)
     - ① 자모 섞기: 양방향 화살표(`→ 단어 ←`) / ② 초성 퀴즈: 파란 글자 박스 / ③ 미니 가로세로: 세로 스텁 + 노란 가로줄 / ④ 공통 글자 추리: 초록 글자 박스 / ⑤ 단어 찾기: 대각선 계단식 배치
