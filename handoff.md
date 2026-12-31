@@ -3,6 +3,9 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **모바일 화면 확대·오른쪽 삐져나옴(가로 오버플로우) 수정 (`style.css`):**
+  - 원인: `.board-grid`의 `repeat(4, 1fr)`(`minmax(auto, 1fr)`) + `.sm-box` 고정 `min-width: 17px`로 인해 4글자 해금 타일이 360px 화면 폭을 초과하며 전체 뷰포트가 오른쪽으로 밀리고 확대되어 보임
+  - 수정: `html, body` `overflow-x: hidden`, `.app-shell` `overflow-x: clip` + 모바일 여백 축소, `.board-grid` `repeat(4, minmax(0, 1fr))`, `.board-tile` `min-width: 0; overflow: hidden`, `.sm-box`/`.sm-cw-col` `flex: 1 1 0; min-width: 0` 반응형 축소 적용
 - **구 캐시 재발 방지 강화 (`revision` 해시 + 다중 무결성 검증):**
   - `sync-puzzles.mjs`: 보드 16단어·그룹·미니게임 정답/힌트 기반 결정적 `revision` 해시(`rev_xxxxxxxx`)를 각 퍼즐에 자동 부여
   - `app.js`: `loadDaily()`에서 ① `revision` 불일치 ② 16단어 집합 불일치 ③ 그룹 인덱스·가로세로 ID 범위 이상 시 구 캐시를 자동 폐기·초기화 (`resetStaleCache`)
