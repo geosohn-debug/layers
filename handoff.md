@@ -3,6 +3,9 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **다크 모드 미니게임 내 글자 안 보이는 버그 수정 (`style.css`):**
+  - 하드코딩된 밝은 배경(`#f8fafc`, `#fff`, `#fffbeb`, `#fef08a`)이 `body.theme-dark`의 밝은 글자(`#f8fafc`)와 겹쳐 보이지 않던 문제 일괄 수정
+  - 대상: `.jamo-preview-box`, `.chosung-stage`, `.cw-cell` (일반/타깃/활성/정답/첫글자힌트), `.cw-clue-item`, `.cw-active-hint`, `.common-word-card`, `.ws-cell`, `.result-panel`, `.dev-panel`, `.ob-ready-mid`, `.text-input:focus/:disabled`
 - **Supabase 연동 완료 (`kr-layers`, 리전 `ap-northeast-2` 서울, ref `htcrikhqsjituqfuhogz`):**
   - DB 테이블·RLS·뷰 구축: `public.puzzle_scores`(랭킹·통계, `anon` SELECT/INSERT), `public.puzzle_stats_view`(`security_invoker = true`), `public.puzzle_feedback`(설문 자동 수집, `anon` INSERT 전용)
   - 프런트엔드 연동 (`supabase-config.js`, `index.html`, `style.css`, `app.js`):
