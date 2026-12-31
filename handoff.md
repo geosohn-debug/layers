@@ -3,6 +3,10 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **한 달치(30일) 퍼즐 업데이트 완료 (64개 그룹 / 680단어 기반):**
+  - 확장된 `groups-pool.json`(Amber 16 / Moss 16 / Surf 16 / Void 16)에서 `build-word-labels.mjs` → `generate-puzzles.mjs --count=30 --maxReuse=3 --maxOverlap=1 --minScore=0` → `sync-puzzles.mjs` 파이프라인 실행
+  - 65,536조합 탐색 → 규칙 충돌 6,761 탈락 → **상위 30개 퍼즐 (`gen_001`~`gen_030`) + `classic_001` = 총 31개 플레이 가능**
+  - `minigame-templates.json` 신규 보강: 자모 힌트 16종, 초성 힌트 15종, 단어 찾기 힌트 10종, 공통 글자 26음절(2글자 3개+3글자 1개), 가로세로 12종 + 예문 27종 추가 (`sync-puzzles.mjs` 경고 0개 통과)
 - **다크 모드 미니게임 내 글자 안 보이는 버그 수정 (`style.css`):**
   - 하드코딩된 밝은 배경(`#f8fafc`, `#fff`, `#fffbeb`, `#fef08a`)이 `body.theme-dark`의 밝은 글자(`#f8fafc`)와 겹쳐 보이지 않던 문제 일괄 수정
   - 대상: `.jamo-preview-box`, `.chosung-stage`, `.cw-cell` (일반/타깃/활성/정답/첫글자힌트), `.cw-clue-item`, `.cw-active-hint`, `.common-word-card`, `.ws-cell`, `.result-panel`, `.dev-panel`, `.ob-ready-mid`, `.text-input:focus/:disabled`

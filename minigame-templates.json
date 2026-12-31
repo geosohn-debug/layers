@@ -31,7 +31,23 @@
     "씨유": "보라색과 연두색 간판으로 골목 곳곳에 자리한 소매점",
     "회계": "돈과 재산의 출입을 계산하고 기록하는 일",
     "화면": "모니터나 스마트폰에 영상과 정보가 나타나는 면",
-    "꽹과리": "채로 두드려 맑고 카랑카랑한 소리를 내는 둥근 놋쇠 그릇"
+    "딱지": "종이를 접어 바닥에 쳐서 뒤집는 전통 놀이 도구",
+    "사과": "가을에 익는 빨갛고 아삭한 대표 과일",
+    "깻잎": "특유의 향이 좋아 고기 쌈에 자주 싸 먹는 잎채소",
+    "굴렁쇠": "막대로 둥근 테를 굴리며 노는 전통 놀이 기구",
+    "꽹과리": "채로 두드려 맑고 카랑카랑한 소리를 내는 둥근 놋쇠 그릇",
+    "새우깡": "짭짤한 새우 향이 나는 한국의 국민 스낵",
+    "솜씨": "손이나 몸을 써서 무언가를 잘 해내는 재주",
+    "때밀이": "목욕탕에서 몸의 각질을 밀어내는 일이나 수건",
+    "주황": "빨강과 노랑의 중간빛 색깔",
+    "영화": "스크린에 상영되는 이야기 영상 작품",
+    "롯데": "유통·식품·호텔 등으로 잘 알려진 국내 대기업",
+    "딸기": "빨갛고 달콤새콤한 봄철 대표 열매",
+    "화장": "얼굴을 꾸미거나 깔끔하게 정돈하는 일",
+    "약과": "밀가루 반죽을 꿀과 기름으로 만든 전통 과자",
+    "경포": "강릉의 유명한 호수와 바닷가 지명",
+    "기업": "재화나 서비스를 만들어 파는 경제 조직",
+    "중앙": "사방의 한가운데 자리한 곳"
   },
   "chosungHints": {
     "신세계": "완전히 새롭고 낯선 세상이나 경지",
@@ -58,7 +74,22 @@
     "수건": "세수나 샤워 뒤에 물기를 톡톡 닦아내는 천",
     "세븐": "영어 숫자 7을 뜻하며 행운의 상징으로 자주 쓰이는 말",
     "운동": "건강과 체력을 기르기 위해 몸을 움직이는 활동",
-    "세탁": "더러워진 옷을 물과 세제로 깨끗이 빠는 일"
+    "세탁": "더러워진 옷을 물과 세제로 깨끗이 빠는 일",
+    "약과": "밀가루 반죽을 꿀과 기름으로 만든 전통 과자",
+    "독수리": "넓은 날개로 높이 날아다니는 대형 맹금류",
+    "버스": "정해진 노선을 따라 많은 사람을 태우는 대중교통",
+    "오징어": "다리가 열 개이고 몸이 길쭉한 바다 연체동물",
+    "지리": "땅의 생김새와 지역 특성을 다루는 학문",
+    "제기": "추를 한지로 싸서 발로 차며 노는 전통 놀이 도구",
+    "기업": "재화나 서비스를 만들어 파는 경제 조직",
+    "대추": "가을에 빨갛게 익는 달콤한 열매",
+    "모닝": "기아에서 만든 대표적인 경차 이름",
+    "파랑": "맑은 하늘이나 바다를 닮은 색깔",
+    "홍대": "서울 마포구의 젊음과 예술 거리로 유명한 곳",
+    "어묵": "생선 살을 으깨어 빚어 익힌 반찬·간식",
+    "설악": "강원도에 있는 대한민국 대표 명산 이름",
+    "라떼": "에스프레소에 따뜻한 우유를 섞은 커피",
+    "시험": "실력이나 지식을 확인하기 위해 치르는 평가"
   },
   "crosswords": {
     "도깨비": {
@@ -684,9 +715,36 @@
       "cols": 2,
       "unlockAcrossHintAfterVerticals": true,
       "clues": [
-        { "id": "across-target", "direction": "across", "number": 1, "row": 1, "col": 0, "answer": "기업", "hint": "재화나 서비스를 만들어 파는 경제 조직", "isUnlockTarget": true },
-        { "id": "down-1", "direction": "down", "number": 1, "row": 0, "col": 0, "answer": "전기차", "hint": "배터리 힘으로 조용히 달리는 탈것", "isUnlockTarget": false },
-        { "id": "down-2", "direction": "down", "number": 2, "row": 0, "col": 1, "answer": "수업료", "hint": "배움을 위해 학교나 학원에 내는 비용", "isUnlockTarget": false }
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "기업",
+          "hint": "재화나 서비스를 만들어 파는 경제 조직",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "전기차",
+          "hint": "배터리 힘으로 조용히 달리는 탈것",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "수업료",
+          "hint": "배움을 위해 학교나 학원에 내는 비용",
+          "isUnlockTarget": false
+        }
       ]
     },
     "독수리": {
@@ -694,10 +752,46 @@
       "cols": 3,
       "unlockAcrossHintAfterVerticals": true,
       "clues": [
-        { "id": "across-target", "direction": "across", "number": 1, "row": 1, "col": 0, "answer": "독수리", "hint": "넓은 날개로 높은 하늘을 선회하는 큰 새", "isUnlockTarget": true },
-        { "id": "down-1", "direction": "down", "number": 1, "row": 0, "col": 0, "answer": "고독감", "hint": "홀로 남겨진 듯 쓸쓸하고 외로운 마음", "isUnlockTarget": false },
-        { "id": "down-2", "direction": "down", "number": 2, "row": 0, "col": 1, "answer": "정수기", "hint": "물을 깨끗이 걸러 바로 마시게 하는 기기", "isUnlockTarget": false },
-        { "id": "down-3", "direction": "down", "number": 3, "row": 0, "col": 2, "answer": "요리사", "hint": "재료를 다듬어 음식을 만드는 직업", "isUnlockTarget": false }
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "독수리",
+          "hint": "넓은 날개로 높은 하늘을 선회하는 큰 새",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "고독감",
+          "hint": "홀로 남겨진 듯 쓸쓸하고 외로운 마음",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "정수기",
+          "hint": "물을 깨끗이 걸러 바로 마시게 하는 기기",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "요리사",
+          "hint": "재료를 다듬어 음식을 만드는 직업",
+          "isUnlockTarget": false
+        }
       ]
     },
     "경포대": {
@@ -705,10 +799,46 @@
       "cols": 3,
       "unlockAcrossHintAfterVerticals": true,
       "clues": [
-        { "id": "across-target", "direction": "across", "number": 1, "row": 1, "col": 0, "answer": "경포대", "hint": "달빛이 호수와 바다에 비치는 강릉의 명소", "isUnlockTarget": true },
-        { "id": "down-1", "direction": "down", "number": 1, "row": 0, "col": 0, "answer": "풍경화", "hint": "산과 바다 같은 자연을 담은 그림", "isUnlockTarget": false },
-        { "id": "down-2", "direction": "down", "number": 2, "row": 0, "col": 1, "answer": "대포알", "hint": "옛날 큰 포에 넣어 쏘던 둥근 쇠공", "isUnlockTarget": false },
-        { "id": "down-3", "direction": "down", "number": 3, "row": 0, "col": 2, "answer": "최대치", "hint": "더 올라갈 수 없는 가장 높은 수준", "isUnlockTarget": false }
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "경포대",
+          "hint": "달빛이 호수와 바다에 비치는 강릉의 명소",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "풍경화",
+          "hint": "산과 바다 같은 자연을 담은 그림",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "대포알",
+          "hint": "옛날 큰 포에 넣어 쏘던 둥근 쇠공",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "최대치",
+          "hint": "더 올라갈 수 없는 가장 높은 수준",
+          "isUnlockTarget": false
+        }
       ]
     },
     "창덕궁": {
@@ -716,10 +846,46 @@
       "cols": 3,
       "unlockAcrossHintAfterVerticals": true,
       "clues": [
-        { "id": "across-target", "direction": "across", "number": 1, "row": 1, "col": 0, "answer": "창덕궁", "hint": "아름다운 후원 정원으로 유네스코에 등재된 옛 궁궐", "isUnlockTarget": true },
-        { "id": "down-1", "direction": "down", "number": 1, "row": 0, "col": 0, "answer": "합창단", "hint": "여럿이 화음을 맞춰 노래하는 모임", "isUnlockTarget": false },
-        { "id": "down-2", "direction": "down", "number": 2, "row": 0, "col": 1, "answer": "도덕성", "hint": "올바른 양심과 도리를 지키는 성질", "isUnlockTarget": false },
-        { "id": "down-3", "direction": "down", "number": 3, "row": 1, "col": 2, "answer": "궁금증", "hint": "알고 싶어서 자꾸 마음이 쓰이는 느낌", "isUnlockTarget": false }
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "창덕궁",
+          "hint": "아름다운 후원 정원으로 유네스코에 등재된 옛 궁궐",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "합창단",
+          "hint": "여럿이 화음을 맞춰 노래하는 모임",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "도덕성",
+          "hint": "올바른 양심과 도리를 지키는 성질",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 1,
+          "col": 2,
+          "answer": "궁금증",
+          "hint": "알고 싶어서 자꾸 마음이 쓰이는 느낌",
+          "isUnlockTarget": false
+        }
       ]
     },
     "네이버": {
@@ -727,10 +893,46 @@
       "cols": 3,
       "unlockAcrossHintAfterVerticals": true,
       "clues": [
-        { "id": "across-target", "direction": "across", "number": 1, "row": 1, "col": 0, "answer": "네이버", "hint": "초록색 검색창으로 일상 궁금증을 찾아보는 포털", "isUnlockTarget": true },
-        { "id": "down-1", "direction": "down", "number": 1, "row": 1, "col": 0, "answer": "네티즌", "hint": "인터넷을 활발하게 이용하는 사람", "isUnlockTarget": false },
-        { "id": "down-2", "direction": "down", "number": 2, "row": 1, "col": 1, "answer": "이야기", "hint": "누군가에게 들려주는 재미있는 사연", "isUnlockTarget": false },
-        { "id": "down-3", "direction": "down", "number": 3, "row": 1, "col": 2, "answer": "버스표", "hint": "버스를 탈 때 내는 승차권", "isUnlockTarget": false }
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "네이버",
+          "hint": "초록색 검색창으로 일상 궁금증을 찾아보는 포털",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "네티즌",
+          "hint": "인터넷을 활발하게 이용하는 사람",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 1,
+          "col": 1,
+          "answer": "이야기",
+          "hint": "누군가에게 들려주는 재미있는 사연",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 1,
+          "col": 2,
+          "answer": "버스표",
+          "hint": "버스를 탈 때 내는 승차권",
+          "isUnlockTarget": false
+        }
       ]
     },
     "배추": {
@@ -738,50 +940,933 @@
       "cols": 2,
       "unlockAcrossHintAfterVerticals": true,
       "clues": [
-        { "id": "across-target", "direction": "across", "number": 1, "row": 1, "col": 0, "answer": "배추", "hint": "김장철에 소금에 절여 빨간 양념을 바르는 채소", "isUnlockTarget": true },
-        { "id": "down-1", "direction": "down", "number": 1, "row": 0, "col": 0, "answer": "후배님", "hint": "나보다 늦게 들어온 사람을 존중해 부르는 말", "isUnlockTarget": false },
-        { "id": "down-2", "direction": "down", "number": 2, "row": 1, "col": 1, "answer": "추석날", "hint": "음력 팔월 보름에 송편을 먹는 큰 명절날", "isUnlockTarget": false }
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "배추",
+          "hint": "김장철에 소금에 절여 빨간 양념을 바르는 채소",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "후배님",
+          "hint": "나보다 늦게 들어온 사람을 존중해 부르는 말",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 1,
+          "col": 1,
+          "answer": "추석날",
+          "hint": "음력 팔월 보름에 송편을 먹는 큰 명절날",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "맛동산": {
+      "rows": 2,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "맛동산",
+          "hint": "땅콩을 입혀 바삭하게 만든 전통 느낌 과자",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "입맛",
+          "hint": "음식을 먹고 싶어지는 느낌",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "자동",
+          "hint": "스스로 움직이는 방식",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "등산",
+          "hint": "산 정상까지 걸어 오르는 활동",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "스파크": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "스파크",
+          "hint": "전기가 튀며 번쩍이는 불꽃",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "버스",
+          "hint": "노선을 따라 여럿이 타는 대중교통",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "사파리",
+          "hint": "야생동물을 가까이서 보는 체험 구역",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "포크",
+          "hint": "음식을 찍어 먹는 식기",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "테니스": {
+      "rows": 4,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "테니스",
+          "hint": "라켓으로 공을 넘겨 치는 구기 종목",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "테두리",
+          "hint": "물건의 바깥쪽 가장자리 선",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "모니터",
+          "hint": "컴퓨터 화면을 보여 주는 장치",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "버스",
+          "hint": "노선을 따라 여럿이 타는 대중교통",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "롯데": {
+      "rows": 4,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "롯데",
+          "hint": "유통·식품·호텔 등으로 잘 알려진 국내 대기업",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "비롯",
+          "hint": "어떤 일의 시작이 됨",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 1,
+          "col": 1,
+          "answer": "데스크",
+          "hint": "안내나 접수를 맡아 보는 책상",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "새우깡": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "새우깡",
+          "hint": "짭짤한 새우 향이 나는 한국의 국민 스낵",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "새벽",
+          "hint": "해가 뜨기 전 이른 아침",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 1,
+          "col": 1,
+          "answer": "우산",
+          "hint": "비 오는 날 펼쳐 쓰는 물건",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 1,
+          "col": 2,
+          "answer": "깡통",
+          "hint": "음료나 식품을 담는 금속 통",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "양머리": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "양머리",
+          "hint": "수건을 양쪽 뿔처럼 말아 쓰는 찜질방 머리",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "태양",
+          "hint": "지구를 비추는 가장 큰 별",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "어머니",
+          "hint": "나를 낳고 길러 주신 분",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "오리",
+          "hint": "물 위를 헤엄치는 부리 납작한 새",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "지리": {
+      "rows": 3,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "지리",
+          "hint": "땅의 생김새와 지역 특성을 다루는 학문",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "편지",
+          "hint": "소식을 적어 보내는 글",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "요리사",
+          "hint": "음식을 전문적으로 만드는 직업",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "광안리": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "광안리",
+          "hint": "부산 수영구에 있는 유명한 바닷가 명소",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "관광",
+          "hint": "여행하며 명소를 둘러보는 일",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 1,
+          "col": 1,
+          "answer": "안경",
+          "hint": "시력을 보완하려 쓰는 도구",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "요리",
+          "hint": "재료를 다듬어 음식을 만드는 일",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "부산": {
+      "rows": 2,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "부산",
+          "hint": "해운대와 광안리가 있는 남동부 항구 도시",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "두부",
+          "hint": "콩물을 굳혀 만든 하얀 식재료",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "등산",
+          "hint": "산 정상까지 걸어 오르는 활동",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "고사리": {
+      "rows": 3,
+      "cols": 3,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "고사리",
+          "hint": "나물이나 국에 자주 넣는 산나물",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "광고",
+          "hint": "상품이나 소식을 널리 알리는 일",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 1,
+          "col": 1,
+          "answer": "사과",
+          "hint": "가을에 익는 빨갛고 아삭한 과일",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-3",
+          "direction": "down",
+          "number": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "오리",
+          "hint": "물 위를 헤엄치는 부리 납작한 새",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "국민": {
+      "rows": 2,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "국민",
+          "hint": "한 나라를 이루는 사람들",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "한국",
+          "hint": "우리가 사는 대한민국의 줄임말",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "시민",
+          "hint": "도시에 거주하는 주민",
+          "isUnlockTarget": false
+        }
+      ]
+    },
+    "조선": {
+      "rows": 3,
+      "cols": 2,
+      "unlockAcrossHintAfterVerticals": true,
+      "clues": [
+        {
+          "id": "across-target",
+          "direction": "across",
+          "number": 1,
+          "row": 1,
+          "col": 0,
+          "answer": "조선",
+          "hint": "한성(서울)을 도읍으로 삼았던 옛 왕조",
+          "isUnlockTarget": true
+        },
+        {
+          "id": "down-1",
+          "direction": "down",
+          "number": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "백조",
+          "hint": "깃털이 새하얀 우아한 물새",
+          "isUnlockTarget": false
+        },
+        {
+          "id": "down-2",
+          "direction": "down",
+          "number": 2,
+          "row": 1,
+          "col": 1,
+          "answer": "선물",
+          "hint": "고마운 마음을 담아 건네는 물건",
+          "isUnlockTarget": false
+        }
       ]
     }
   },
   "commonCharClues": {
-    "하": ["□루", "□마", "□얀", "은□수"],
-    "늘": ["바□", "그□", "오□", "마□종"],
-    "사": ["의□", "교□", "역□", "□진기"],
-    "람": ["바□", "보□", "가□", "다□쥐"],
-    "회": ["기□", "교□", "□전", "□의실"],
-    "수": ["호□", "가□", "□영", "□족관"],
-    "박": ["호□", "대□", "□자", "□물관"],
-    "안": ["편□", "보□", "제□", "□경점"],
-    "성": ["완□", "공□", "□격", "□적표"],
-    "부": ["□모", "가□", "□자", "□엌칼"],
-    "대": ["기□", "□표", "초□", "□통령"],
-    "국": ["한□", "외□", "□가", "□어책"],
-    "민": ["시□", "□족", "주□", "□속촌"],
-    "총": ["□장", "□액", "□합", "□무팀"],
-    "각": ["삼□", "□도", "□자", "□설탕"],
-    "김": ["□밥", "소□", "□장", "□가루"],
-    "치": ["□즈", "참□", "가□", "□킨무"],
-    "건": ["물□", "조□", "□강", "□전지"],
-    "산": ["등□", "우□", "계□", "□책로"],
-    "현": ["□실", "□장", "표□", "□관문"],
-    "참": ["□여", "□석", "□고", "□기름"],
-    "깨": ["들□", "통□", "흑□", "□소금"],
-    "모": ["□자", "이□", "규□", "□기향"],
-    "카": ["□페", "□드", "조□", "□메라"],
-    "미": ["□소", "□래", "의□", "□술관"],
-    "용": ["사□", "허□", "이□", "□수철"],
-    "배": ["후□", "지□", "택□", "□추밭"],
-    "직": ["정□", "조□", "수□", "□장인"],
-    "업": ["사□", "수□", "학□", "졸□식"],
-    "오": ["정□", "□전", "□후", "□리발"],
-    "해": ["서□", "동□", "□안", "□돋이"],
-    "나": ["□라", "□무", "□비", "□들이"],
-    "리": ["유□", "소□", "머□", "□본끈"],
-    "강": ["한□", "□물", "□도", "□아지"],
-    "당": ["식□", "□연", "□황", "□근밭"],
-    "자": ["의□", "모□", "□유", "□전거"],
-    "신": ["정□", "□발", "□문", "□호등"]
+    "하": [
+      "□루",
+      "□마",
+      "□얀",
+      "은□수"
+    ],
+    "늘": [
+      "바□",
+      "그□",
+      "오□",
+      "마□종"
+    ],
+    "사": [
+      "의□",
+      "교□",
+      "역□",
+      "□진기"
+    ],
+    "람": [
+      "바□",
+      "보□",
+      "가□",
+      "다□쥐"
+    ],
+    "회": [
+      "기□",
+      "교□",
+      "□전",
+      "□의실"
+    ],
+    "수": [
+      "호□",
+      "가□",
+      "□영",
+      "□족관"
+    ],
+    "박": [
+      "호□",
+      "대□",
+      "□자",
+      "□물관"
+    ],
+    "안": [
+      "편□",
+      "보□",
+      "제□",
+      "□경점"
+    ],
+    "성": [
+      "완□",
+      "공□",
+      "□격",
+      "□적표"
+    ],
+    "부": [
+      "□모",
+      "가□",
+      "□자",
+      "□엌칼"
+    ],
+    "대": [
+      "기□",
+      "□표",
+      "초□",
+      "□통령"
+    ],
+    "국": [
+      "한□",
+      "외□",
+      "□가",
+      "□어책"
+    ],
+    "민": [
+      "시□",
+      "□족",
+      "주□",
+      "□속촌"
+    ],
+    "총": [
+      "□장",
+      "□액",
+      "□합",
+      "□무팀"
+    ],
+    "각": [
+      "삼□",
+      "□도",
+      "□자",
+      "□설탕"
+    ],
+    "김": [
+      "□밥",
+      "소□",
+      "□장",
+      "□가루"
+    ],
+    "치": [
+      "□즈",
+      "참□",
+      "가□",
+      "□킨무"
+    ],
+    "건": [
+      "물□",
+      "조□",
+      "□강",
+      "□전지"
+    ],
+    "산": [
+      "등□",
+      "우□",
+      "계□",
+      "□책로"
+    ],
+    "현": [
+      "□실",
+      "□장",
+      "표□",
+      "□관문"
+    ],
+    "참": [
+      "□여",
+      "□석",
+      "□고",
+      "□기름"
+    ],
+    "깨": [
+      "들□",
+      "통□",
+      "흑□",
+      "□소금"
+    ],
+    "모": [
+      "□자",
+      "이□",
+      "규□",
+      "□기향"
+    ],
+    "카": [
+      "□페",
+      "□드",
+      "조□",
+      "□메라"
+    ],
+    "미": [
+      "□소",
+      "□래",
+      "의□",
+      "□술관"
+    ],
+    "용": [
+      "사□",
+      "허□",
+      "이□",
+      "□수철"
+    ],
+    "배": [
+      "후□",
+      "지□",
+      "택□",
+      "□추밭"
+    ],
+    "직": [
+      "정□",
+      "조□",
+      "수□",
+      "□장인"
+    ],
+    "업": [
+      "사□",
+      "수□",
+      "학□",
+      "졸□식"
+    ],
+    "오": [
+      "정□",
+      "□전",
+      "□후",
+      "□리발"
+    ],
+    "해": [
+      "서□",
+      "동□",
+      "□안",
+      "□돋이"
+    ],
+    "나": [
+      "□라",
+      "□무",
+      "□비",
+      "□들이"
+    ],
+    "리": [
+      "유□",
+      "소□",
+      "머□",
+      "□본끈"
+    ],
+    "강": [
+      "한□",
+      "□물",
+      "□도",
+      "□아지"
+    ],
+    "당": [
+      "식□",
+      "□연",
+      "□황",
+      "□근밭"
+    ],
+    "자": [
+      "의□",
+      "모□",
+      "□유",
+      "□전거"
+    ],
+    "신": [
+      "정□",
+      "□발",
+      "□문",
+      "□호등"
+    ],
+    "서": [
+      "문□",
+      "도□",
+      "순□",
+      "□점가"
+    ],
+    "울": [
+      "마□",
+      "거□",
+      "고□",
+      "□타리"
+    ],
+    "설": [
+      "전□",
+      "소□",
+      "건□",
+      "□명서"
+    ],
+    "악": [
+      "음□",
+      "성□",
+      "□기",
+      "□당포"
+    ],
+    "반": [
+      "□장",
+      "□복",
+      "□찬",
+      "□대말"
+    ],
+    "지": [
+      "편□",
+      "토□",
+      "□도",
+      "휴□",
+      "□하철"
+    ],
+    "름": [
+      "이□",
+      "구□",
+      "여□",
+      "기□표"
+    ],
+    "시": [
+      "도□",
+      "□간",
+      "□장",
+      "□계탑"
+    ],
+    "험": [
+      "위□",
+      "경□",
+      "□난",
+      "보□료"
+    ],
+    "고": [
+      "□향",
+      "창□",
+      "□장",
+      "□구마"
+    ],
+    "기": [
+      "일□",
+      "□차",
+      "공□",
+      "□억력"
+    ],
+    "송": [
+      "방□",
+      "운□",
+      "□별",
+      "□아지"
+    ],
+    "이": [
+      "아□",
+      "나□",
+      "□름",
+      "□야기"
+    ],
+    "심": [
+      "중□",
+      "□장",
+      "관□",
+      "□부름"
+    ],
+    "개": [
+      "□인",
+      "□발",
+      "□구",
+      "□나리"
+    ],
+    "청": [
+      "□춘",
+      "□년",
+      "요□",
+      "□바지"
+    ],
+    "소": [
+      "□리",
+      "□풍",
+      "미□",
+      "□화기"
+    ],
+    "백": [
+      "여□",
+      "고□",
+      "□성",
+      "□화점"
+    ],
+    "조": [
+      "□선",
+      "□합",
+      "□각",
+      "□미료"
+    ],
+    "술": [
+      "마□",
+      "기□",
+      "예□",
+      "□자리"
+    ],
+    "다": [
+      "바□",
+      "□리",
+      "□른",
+      "□람쥐"
+    ],
+    "발": [
+      "출□",
+      "□명",
+      "개□",
+      "□자국"
+    ],
+    "운": [
+      "□전",
+      "행□",
+      "□명",
+      "□동장"
+    ],
+    "동": [
+      "□물",
+      "□작",
+      "이□",
+      "□화책"
+    ],
+    "포": [
+      "공□",
+      "□장",
+      "□구",
+      "□스터"
+    ],
+    "도": [
+      "□시",
+      "□로",
+      "□구",
+      "□서관"
+    ]
   },
   "wordSearchHints": {
     "너구리": "얼굴에 검은 무늬가 있는 야행성 포유류 동물",
@@ -810,7 +1895,17 @@
     "토마토": "빨갛게 익어 샐러드와 파스타 소스에 자주 쓰이는 열매",
     "해운대": "고층 빌딩과 백사장이 함께 어우러진 부산의 대표 명소",
     "경복궁": "광화문과 근정전이 자리한 서울의 대표적인 옛 궁궐",
-    "기업": "재화나 서비스를 만들어 파는 경제 조직"
+    "기업": "재화나 서비스를 만들어 파는 경제 조직",
+    "피아노": "흰 건반과 검은 건반을 눌러 연주하는 악기",
+    "카니발": "가족 단위로 많이 타는 대표적인 대형 승합차",
+    "초코파이": "마시멜로를 넣어 초콜릿을 입힌 국민 간식",
+    "물고기": "아가미로 숨 쉬며 물속에서 헤엄치는 동물",
+    "이태원": "서울 용산구의 다국적 문화로 유명한 거리",
+    "고사리": "나물이나 국에 자주 넣는 산나물",
+    "한라": "제주도 중앙에 솟은 대한민국 최고봉 산 이름",
+    "대추": "가을에 빨갛게 익는 달콤한 열매",
+    "배추": "잎이 겹겹이 모여 자라는 대표적인 잎채소",
+    "제기": "추를 한지로 싸서 발로 차며 노는 전통 놀이 도구"
   },
   "crosswordExamples": {
     "도시락": "소풍 갈 때 엄마가 싸 주신 ___을 맛있게 먹었다.",
@@ -860,6 +1955,33 @@
     "이야기": "할머니께서 옛날 재미있는 ___를 들려주셨다.",
     "버스표": "터미널 창구에서 서울행 ___를 예매했다.",
     "후배님": "동아리에서 ___에게 활동 노하우를 친절히 알려 주었다.",
-    "추석날": "보름달이 뜬 ___ 온 가족이 송편을 빚었다."
+    "추석날": "보름달이 뜬 ___ 온 가족이 송편을 빚었다.",
+    "입맛": "감기에 걸렸더니 ___이 뚝 떨어졌다.",
+    "자동": "문이 ___으로 스르르 열렸다.",
+    "등산": "주말마다 친구와 함께 ___을 다닌다.",
+    "버스": "정류장에서 10분 기다려 ___를 탔다.",
+    "사파리": "동물원에서 ___ 버스를 타고 사자를 보았다.",
+    "포크": "케이크를 먹을 때 작은 ___를 사용했다.",
+    "테두리": "사진 둘레에 흰 ___를 둘러 꾸몄다.",
+    "모니터": "듀얼 ___를 쓰니 작업이 훨씬 편하다.",
+    "비롯": "이 사건을 ___해 여러 변화가 생겼다.",
+    "데스크": "호텔 로비 ___에서 체크인을 마쳤다.",
+    "새벽": "___ 공기가 아직 차갑게 느껴졌다.",
+    "우산": "갑자기 비가 내려 ___을 펼쳤다.",
+    "깡통": "다 마신 ___은 찌그러뜨려 분리배출했다.",
+    "태양": "한낮의 ___이 뜨겁게 내리쬐었다.",
+    "어머니": "명절에 ___께 감사의 마음을 전했다.",
+    "오리": "호수 위에 하얀 ___ 한 마리가 떠 있었다.",
+    "편지": "오랜만에 친구에게 손___를 써 보냈다.",
+    "관광": "외국인 ___객들이 고궁 앞에 모여 있었다.",
+    "안경": "칠판 글씨가 흐려서 ___을 맞추었다.",
+    "요리": "주말 저녁에는 직접 파스타를 ___해 먹었다.",
+    "두부": "된장찌개에 부드러운 ___를 깍둑썰기해 넣었다.",
+    "광고": "텔레비전 ___에 재미있는 노래가 나왔다.",
+    "사과": "아침에 아삭한 ___ 한 알을 먹었다.",
+    "한국": "해외 여행을 다녀오니 ___ 음식이 그리웠다.",
+    "시민": "공원에서 산책하는 ___들이 많았다.",
+    "백조": "잔잔한 호수 위로 우아한 ___가 지나갔다.",
+    "선물": "생일 파티에서 깜짝 ___을 받았다."
   }
 }
