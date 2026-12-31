@@ -3,7 +3,7 @@
 window.PUZZLE_ARCHIVE = [
   {
     "id": "gen_001",
-    "revision": "rev_c415dabd",
+    "revision": "rev_3a4aaf9e",
     "date": "2026-12-30",
     "score": 31,
     "sharedTags": [
@@ -60,7 +60,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "배신감",
             "hint": "믿었던 사람에게 속아 상처받는 마음",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "믿었던 친구가 거짓말을 해 큰 ___을 느꼈다."
           },
           {
             "id": "down-2",
@@ -70,7 +71,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "전세금",
             "hint": "집을 전세로 빌리며 맡기는 보증금",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "계약이 끝나 집주인에게 ___을 돌려받았다."
           },
           {
             "id": "down-3",
@@ -80,7 +82,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 2,
             "answer": "기계음",
             "hint": "기계가 돌아가며 내는 소리",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "공장 안에서 규칙적인 ___이 울려 퍼졌다."
           }
         ]
       },
@@ -175,7 +178,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_004",
-    "revision": "rev_02b3b4f6",
+    "revision": "rev_80ca7663",
     "date": "2026-12-31",
     "score": 20,
     "sharedTags": [
@@ -232,7 +235,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "풍경화",
             "hint": "산과 바다 같은 자연을 담은 그림",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "전시회에서 설악산을 그린 ___에 눈길이 갔다."
           },
           {
             "id": "down-2",
@@ -242,7 +246,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "대포알",
             "hint": "옛날 큰 포에 넣어 쏘던 둥근 쇠공",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "성벽 위 전시관에서 무거운 쇠 ___을 보았다."
           },
           {
             "id": "down-3",
@@ -252,7 +257,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 2,
             "answer": "최대치",
             "hint": "더 올라갈 수 없는 가장 높은 수준",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "오늘 운동 기록이 개인 ___를 경신했다."
           }
         ]
       },
@@ -347,7 +353,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_003",
-    "revision": "rev_9f355f7c",
+    "revision": "rev_04da1fa6",
     "date": "2027-01-01",
     "score": 28,
     "sharedTags": [
@@ -405,7 +411,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "고독감",
             "hint": "홀로 남겨진 듯 쓸쓸하고 외로운 마음",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "타지에서 혼자 살며 문득 깊은 ___을 느꼈다."
           },
           {
             "id": "down-2",
@@ -415,7 +422,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "정수기",
             "hint": "물을 깨끗이 걸러 바로 마시게 하는 기기",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "부엌 ___에서 시원한 물 한 잔을 따랐다."
           },
           {
             "id": "down-3",
@@ -425,7 +433,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 2,
             "answer": "요리사",
             "hint": "재료를 다듬어 음식을 만드는 직업",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
           }
         ]
       },
@@ -520,7 +529,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_006",
-    "revision": "rev_0484a7f1",
+    "revision": "rev_9efe9dda",
     "date": "2027-01-02",
     "score": 17,
     "sharedTags": [
@@ -578,7 +587,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "종이컵",
             "hint": "종이로 만들어 한 번 쓰고 버리는 컵",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "정수기 옆에 비치된 ___으로 물을 마셨다."
           },
           {
             "id": "down-2",
@@ -588,7 +598,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "토마토",
             "hint": "빨갛게 익는 둥근 열매 채소",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "잘 익은 빨간 ___를 썰어 샐러드에 넣었다."
           },
           {
             "id": "down-3",
@@ -598,7 +609,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 2,
             "answer": "노트북",
             "hint": "들고 다닐 수 있는 휴대용 컴퓨터",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "카페에 앉아 ___을 열어 보고서를 작성했다."
           }
         ]
       },
@@ -693,7 +705,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_005",
-    "revision": "rev_cbb91c2c",
+    "revision": "rev_8b26310d",
     "date": "2027-01-03",
     "score": 23,
     "sharedTags": [
@@ -751,7 +763,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "배신감",
             "hint": "믿었던 사람에게 속아 상처받는 마음",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "믿었던 친구가 거짓말을 해 큰 ___을 느꼈다."
           },
           {
             "id": "down-2",
@@ -761,7 +774,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "전세금",
             "hint": "집을 전세로 빌리며 맡기는 보증금",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "계약이 끝나 집주인에게 ___을 돌려받았다."
           },
           {
             "id": "down-3",
@@ -771,7 +785,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 2,
             "answer": "기계음",
             "hint": "기계가 돌아가며 내는 소리",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "공장 안에서 규칙적인 ___이 울려 퍼졌다."
           }
         ]
       },
@@ -866,7 +881,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_007",
-    "revision": "rev_7bd99c3e",
+    "revision": "rev_ef274ef7",
     "date": "2027-01-04",
     "score": 17,
     "sharedTags": [
@@ -922,7 +937,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "합창단",
             "hint": "여럿이 화음을 맞춰 노래하는 모임",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "축제 무대에서 학교 ___이 아름다운 화음을 들려주었다."
           },
           {
             "id": "down-2",
@@ -932,7 +948,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "도덕성",
             "hint": "올바른 양심과 도리를 지키는 성질",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "사회적 신뢰를 쌓으려면 지도자의 ___이 중요하다."
           },
           {
             "id": "down-3",
@@ -942,7 +959,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 2,
             "answer": "궁금증",
             "hint": "알고 싶어서 자꾸 마음이 쓰이는 느낌",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "다음 화 내용이 너무 알고 싶어 ___을 참기 힘들었다."
           }
         ]
       },
@@ -1037,7 +1055,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_008",
-    "revision": "rev_17152d78",
+    "revision": "rev_75789bb5",
     "date": "2027-01-05",
     "score": 16,
     "sharedTags": [
@@ -1097,7 +1115,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "네티즌",
             "hint": "인터넷을 활발하게 이용하는 사람",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "새 기사에 많은 ___들이 댓글로 의견을 남겼다."
           },
           {
             "id": "down-2",
@@ -1107,7 +1126,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "이야기",
             "hint": "누군가에게 들려주는 재미있는 사연",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "할머니께서 옛날 재미있는 ___를 들려주셨다."
           },
           {
             "id": "down-3",
@@ -1117,7 +1137,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 2,
             "answer": "버스표",
             "hint": "버스를 탈 때 내는 승차권",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "터미널 창구에서 서울행 ___를 예매했다."
           }
         ]
       },
@@ -1212,7 +1233,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_009",
-    "revision": "rev_61ef0ace",
+    "revision": "rev_4fa75f26",
     "date": "2027-01-06",
     "score": 9,
     "sharedTags": [
@@ -1270,7 +1291,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "후배님",
             "hint": "나보다 늦게 들어온 사람을 존중해 부르는 말",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "동아리에서 ___에게 활동 노하우를 친절히 알려 주었다."
           },
           {
             "id": "down-2",
@@ -1280,7 +1302,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "추석날",
             "hint": "음력 팔월 보름에 송편을 먹는 큰 명절날",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "보름달이 뜬 ___ 온 가족이 송편을 빚었다."
           }
         ]
       },
@@ -1375,7 +1398,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_002",
-    "revision": "rev_fb12cddf",
+    "revision": "rev_c98045d2",
     "date": "2027-01-07",
     "score": 20,
     "sharedTags": [
@@ -1431,7 +1454,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 0,
             "answer": "전기차",
             "hint": "배터리 힘으로 조용히 달리는 탈것",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "충전소에서 ___ 배터리를 채운 뒤 출발했다."
           },
           {
             "id": "down-2",
@@ -1441,7 +1465,8 @@ window.PUZZLE_ARCHIVE = [
             "col": 1,
             "answer": "수업료",
             "hint": "배움을 위해 학교나 학원에 내는 비용",
-            "isUnlockTarget": false
+            "isUnlockTarget": false,
+            "example": "새 학기 등록 기간에 맞춰 ___를 납부했다."
           }
         ]
       },

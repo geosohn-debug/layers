@@ -3,6 +3,11 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **미니 가로세로 단계적 오답 힌트 추가 (`app.js`, `style.css`, `sync-puzzles.mjs`, `minigame-templates.json`):**
+  - 1회 오답 시 **예문 빈칸 힌트**(`crosswordExamples`, 세로 단어 48종 작성) 자동 공개
+  - 2회 이상 오답 시 **첫 글자** 자동 공개 (피드백 문구 + 격자 첫 칸 파란 글자 표시)
+  - 오답 횟수를 `localStorage`(`crosswordWrongCounts`)에 저장하고 `revision` 해시에 `example` 포함
+  - 가로(해금 단어)만 3글자 이상 필수, 세로 단어 글자수 제한 없음(2·3·4글자 허용) 원칙을 `spec.md`, `.agents/rules/project-rules.md`에 반영
 - **모바일 화면 확대·오른쪽 삐져나옴(가로 오버플로우) 수정 (`style.css`):**
   - 원인: `.board-grid`의 `repeat(4, 1fr)`(`minmax(auto, 1fr)`) + `.sm-box` 고정 `min-width: 17px`로 인해 4글자 해금 타일이 360px 화면 폭을 초과하며 전체 뷰포트가 오른쪽으로 밀리고 확대되어 보임
   - 수정: `html, body` `overflow-x: hidden`, `.app-shell` `overflow-x: clip` + 모바일 여백 축소, `.board-grid` `repeat(4, minmax(0, 1fr))`, `.board-tile` `min-width: 0; overflow: hidden`, `.sm-box`/`.sm-cw-col` `flex: 1 1 0; min-width: 0` 반응형 축소 적용

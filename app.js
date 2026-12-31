@@ -346,6 +346,7 @@
         commonChar: 0
       },
       crosswordSolvedIds: [],
+      crosswordWrongCounts: {},
       final: {
         solvedGroupIndices: [],
         guessHistory: [],
@@ -378,6 +379,9 @@
         unlocked: Object.assign(fallback.unlocked, parsed.unlocked || {}),
         progress: Object.assign(fallback.progress, parsed.progress || {}),
         crosswordSolvedIds: Array.isArray(parsed.crosswordSolvedIds) ? parsed.crosswordSolvedIds : [],
+        crosswordWrongCounts: parsed.crosswordWrongCounts && typeof parsed.crosswordWrongCounts === "object"
+          ? parsed.crosswordWrongCounts
+          : {},
         final: Object.assign(fallback.final, parsed.final || {})
       };
 
@@ -974,10 +978,18 @@
 
         const isActive = activeCoords.some((pt) => pt.row === r && pt.col === c);
         const cellSolved = isCellSolved(r, c);
+        const firstCharHint = !cellSolved && cellData.clueIds.find((cid) => {
+          const clueObj = cfg.clues.find((cl) => cl.id === cid);
+          if (!clueObj || clueObj.isUnlockTarget) return false;
+          const wrong = (state.daily.crosswordWrongCounts && state.daily.crosswordWrongCounts[cid]) || 0;
+          const coords = getClueCoords(clueObj);
+          return wrong >= 2 && coords.length > 0 && coords[0].row === r && coords[0].col === c;
+        });
 
         if (cellData.isUnlockTarget) cellEl.classList.add("is-unlock-target");
         if (isActive) cellEl.classList.add("is-active-clue");
         if (cellSolved) cellEl.classList.add("is-correct");
+        else if (firstCharHint) cellEl.classList.add("is-first-char-hint");
 
         if (cellData.number !== null) {
           const numSpan = document.createElement("span");
@@ -987,7 +999,7 @@
         }
 
         const charSpan = document.createElement("span");
-        charSpan.textContent = cellSolved ? cellData.answerChar : "";
+        charSpan.textContent = cellSolved || firstCharHint ? cellData.answerChar : "";
         cellEl.appendChild(charSpan);
 
         cellEl.addEventListener("click", () => {
@@ -1061,7 +1073,18 @@
         $("cw-submit-btn").disabled = true;
         $("cw-input").value = "";
       } else {
-        $("cw-active-hint").textContent = `[${activeClue.number}번 ${dirLabel}${activeClue.isUnlockTarget ? " · 해금 단어" : ""}] ${activeClue.hint} (${len}글자)`;
+        const wrongCount = (state.daily.crosswordWrongCounts && state.daily.crosswordWrongCounts[activeClue.id]) || 0;
+        const extraHints = [];
+        if (wrongCount >= 1 && activeClue.example) {
+          extraHints.push(`예문: ${activeClue.example}`);
+        }
+        if (wrongCount >= 2) {
+          extraHints.push(`첫 글자: "${Array.from(HangulUtil.normalize(activeClue.answer))[0]}"`);
+        }
+        const baseText = `[${activeClue.number}번 ${dirLabel}${activeClue.isUnlockTarget ? " · 해금 단어" : ""}] ${activeClue.hint} (${len}글자)`;
+        $("cw-active-hint").textContent = extraHints.length > 0
+          ? `${baseText} · ${extraHints.join(" · ")}`
+          : baseText;
         $("cw-input").disabled = clueSolved;
         $("cw-submit-btn").disabled = clueSolved;
         $("cw-input").value = clueSolved ? activeClue.answer : "";
@@ -1128,7 +1151,26 @@
       renderCrosswordGame();
       if (!state.daily.unlocked.crossword && !$("cw-input").disabled) $("cw-input").focus();
     } else {
-      setFeedback("cw-feedback", `"${guess}"${josa(guess, "은/는")} 맞지 않습니다. 힌트를 다시 확인해 보세요.`, "error");
+      if (!state.daily.crosswordWrongCounts || typeof state.daily.crosswordWrongCounts !== "object") {
+        state.daily.crosswordWrongCounts = {};
+      }
+      const nextWrong = (state.daily.crosswordWrongCounts[activeClue.id] || 0) + 1;
+      state.daily.crosswordWrongCounts[activeClue.id] = nextWrong;
+      saveDaily();
+      renderCrosswordGame();
+      const firstChar = Array.from(HangulUtil.normalize(activeClue.answer))[0];
+      if (nextWrong === 1) {
+        const msg = activeClue.example
+          ? `"${guess}"은(는) 맞지 않습니다. [예문 힌트] ${activeClue.example}`
+          : `"${guess}"은(는) 맞지 않습니다. 힌트를 다시 확인해 보세요.`;
+        setFeedback("cw-feedback", msg, "warning");
+      } else {
+        setFeedback(
+          "cw-feedback",
+          `"${guess}"은(는) 맞지 않습니다. [첫 글자 힌트] "${firstChar}"로 시작하는 단어입니다!`,
+          "warning"
+        );
+      }
     }
   }
 

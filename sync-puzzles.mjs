@@ -214,6 +214,12 @@ function convertPuzzle(raw, index, templates) {
     String(baseDate.getDate()).padStart(2, "0")
   ].join("-");
 
+  const cwExamples = templates.crosswordExamples || {};
+  const cwClues = cwTpl.clues.map((clue) => ({
+    ...clue,
+    ...(clue.example || cwExamples[clue.answer] ? { example: clue.example || cwExamples[clue.answer] } : {})
+  }));
+
   // 퍼즐 내용(보드 16단어·그룹·미니게임 정답/힌트) 기반 결정적 리비전 해시
   const revisionSource = JSON.stringify({
     maxMistakes: raw.maxMistakes || 4,
@@ -223,7 +229,7 @@ function convertPuzzle(raw, index, templates) {
     chosungWord,
     chosungHint,
     cwWord,
-    cwClues: cwTpl.clues.map((c) => ({ id: c.id, answer: c.answer, hint: c.hint })),
+    cwClues: cwClues.map((c) => ({ id: c.id, answer: c.answer, hint: c.hint, example: c.example || "" })),
     commonWord,
     commonRounds,
     wsWord,
@@ -258,7 +264,7 @@ function convertPuzzle(raw, index, templates) {
         cols: cwTpl.cols,
         unlockAcrossHintAfterVerticals: cwTpl.unlockAcrossHintAfterVerticals !== false,
         unlockWord: cwWord,
-        clues: cwTpl.clues
+        clues: cwClues
       },
       commonChar: {
         title: "공통 글자 추리",
