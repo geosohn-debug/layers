@@ -1403,7 +1403,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_009",
-    "revision": "rev_0a178c69",
+    "revision": "rev_e0c006e9",
     "date": "2027-01-07",
     "score": 30,
     "sharedTags": [
@@ -1509,7 +1509,7 @@ window.PUZZLE_ARCHIVE = [
               "편□",
               "토□",
               "□도",
-              "휴□"
+              "□하철"
             ],
             "common": "지",
             "hint": "2번째 글자"
@@ -1580,7 +1580,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_010",
-    "revision": "rev_fcc31c47",
+    "revision": "rev_708646d1",
     "date": "2027-01-08",
     "score": 28,
     "sharedTags": [
@@ -1673,7 +1673,7 @@ window.PUZZLE_ARCHIVE = [
               "편□",
               "토□",
               "□도",
-              "휴□"
+              "□하철"
             ],
             "common": "지",
             "hint": "1번째 글자"
@@ -3332,7 +3332,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_022",
-    "revision": "rev_cba0265b",
+    "revision": "rev_db1d765b",
     "date": "2027-01-18",
     "score": 20,
     "sharedTags": [
@@ -3426,7 +3426,7 @@ window.PUZZLE_ARCHIVE = [
               "편□",
               "토□",
               "□도",
-              "휴□"
+              "□하철"
             ],
             "common": "지",
             "hint": "1번째 글자"

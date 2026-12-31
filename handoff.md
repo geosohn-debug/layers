@@ -3,6 +3,10 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **자동 QA 검증기(`verify-all.mjs`) 및 검수 리포트(`qa-report.md`) 추가:**
+  - 구조/중복/`trueConflictWords`/`void_06` 역순/힌트 누락/예문(`___`)/`2,2,2,3` 비율 전수 검사 + `commonChar` 완성 단어 30초 눈검수 목록 자동 생성
+  - 국립국어원 API 키(`KRDICT_API_KEY`)는 선택 사항으로 지원 (설정 시 사전 등재 여부 자동 검증)
+  - 첫 실행에서 발견된 `commonCharClues["지"]` 비율(`2,2,2,2`→`2,2,2,3`) 즉시 수정 → **오류 0건 / 경고 0건** 달성
 - **64개 그룹 `trueConflictWords` 복구 + `void_06` 역순 단어 자동 차단 (`박수↔수박`, `장난↔난장` 해결):**
   - 64개 그룹 확장 과정에서 누락됐던 `trueConflictWords`를 전면 복구 (`amber_01~05`, `moss_01~05`, `surf_01/05/07`, `void_01~06/09/10`)
   - `moss_04`(백화점) `대구→갤러리아`, `surf_01`(천만 영화) 단일 명사 제목 전체(`괴물, 명량, 베테랑, 암살`), `surf_07`(드라마) 단일 명사 제목 전체(`도깨비, 시그널, 미생, 무빙`) 재적용
