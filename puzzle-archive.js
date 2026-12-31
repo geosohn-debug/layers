@@ -1580,7 +1580,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_010",
-    "revision": "rev_708646d1",
+    "revision": "rev_aedd800d",
     "date": "2027-01-08",
     "score": 28,
     "sharedTags": [
@@ -1683,7 +1683,7 @@ window.PUZZLE_ARCHIVE = [
               "이□",
               "구□",
               "여□",
-              "기□표"
+              "이□표"
             ],
             "common": "름",
             "hint": "2번째 글자"
@@ -3332,7 +3332,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_022",
-    "revision": "rev_db1d765b",
+    "revision": "rev_98aaa19f",
     "date": "2027-01-18",
     "score": 20,
     "sharedTags": [
@@ -3436,7 +3436,7 @@ window.PUZZLE_ARCHIVE = [
               "이□",
               "구□",
               "여□",
-              "기□표"
+              "이□표"
             ],
             "common": "름",
             "hint": "2번째 글자"

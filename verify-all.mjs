@@ -16,6 +16,22 @@ const TEMPLATES_PATH = path.join(__dirname, "minigame-templates.json");
 const POOL_PATH = path.join(__dirname, "groups-pool.json");
 const REPORT_PATH = path.join(__dirname, "qa-report.md");
 
+const ENV_PATH = path.join(__dirname, ".env");
+
+function loadLocalEnv() {
+  if (!fs.existsSync(ENV_PATH)) return;
+  const lines = fs.readFileSync(ENV_PATH, "utf-8").split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq === -1) continue;
+    const k = trimmed.slice(0, eq).trim();
+    const v = trimmed.slice(eq + 1).trim();
+    if (k && !process.env[k]) process.env[k] = v;
+  }
+}
+
 function loadArchive() {
   const code = fs.readFileSync(ARCHIVE_PATH, "utf-8");
   const ctx = { window: {} };
@@ -165,6 +181,7 @@ function checkArchive(archive, pool, errors, warnings) {
 }
 
 async function main() {
+  loadLocalEnv();
   const archive = loadArchive();
   const templates = JSON.parse(fs.readFileSync(TEMPLATES_PATH, "utf-8"));
   const pool = JSON.parse(fs.readFileSync(POOL_PATH, "utf-8"));
@@ -176,15 +193,35 @@ async function main() {
   const verticalWords = checkCrosswords(templates, errors, warnings);
   checkArchive(archive, pool, errors, warnings);
 
-  // 선택: 국립국어원 API 키(KRDICT_API_KEY)가 설정된 경우에만 실제 사전 등재 여부 확인
+  // 선택: 우리말샘(OPENDICT_API_KEY) 또는 한국어기초사전(KRDICT_API_KEY) API 키가 있을 때 실제 사전 등재 여부 확인
   const dictMissing = [];
-  const apiKey = process.env.KRDICT_API_KEY;
-  if (apiKey) {
+  const openDictKey = process.env.OPENDICT_API_KEY;
+  const krDictKey = process.env.KRDICT_API_KEY;
+  const dictRan = Boolean(openDictKey || krDictKey);
+  if (openDictKey) {
+    console.log("[사전 검증] 우리말샘(OPENDICT_API_KEY) 감지 — 실제 사전 등재 여부 확인 중...");
+    const uniqueToCheck = [...new Set([...filledWords.map((x) => x.filled), ...verticalWords])];
+    for (const w of uniqueToCheck) {
+      try {
+        const url =
+          `https://opendict.korean.go.kr/api/search?key=${encodeURIComponent(openDictKey)}` +
+          `&q=${encodeURIComponent(w)}&req_type=json&advanced=y&method=exact&type1=word`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const total = Number(data?.channel?.total || 0);
+        if (total === 0) {
+          dictMissing.push(w);
+        }
+      } catch (e) {
+        warnings.push(`[우리말샘 API] "${w}" 조회 실패: ${e.message}`);
+      }
+    }
+  } else if (krDictKey) {
     console.log("[사전 검증] KRDICT_API_KEY 감지 — 실제 사전 등재 여부 확인 중...");
     const uniqueToCheck = [...new Set([...filledWords.map((x) => x.filled), ...verticalWords])];
     for (const w of uniqueToCheck) {
       try {
-        const url = `https://krdict.korean.go.kr/api/search?key=${encodeURIComponent(apiKey)}&q=${encodeURIComponent(w)}&part=word`;
+        const url = `https://krdict.korean.go.kr/api/search?key=${encodeURIComponent(krDictKey)}&q=${encodeURIComponent(w)}&part=word`;
         const res = await fetch(url);
         const xml = await res.text();
         if (!xml.includes("<word>")) {
@@ -202,7 +239,7 @@ async function main() {
     `- 생성 시각: ${new Date().toISOString()}`,
     `- 퍼즐 수: ${archive.length}개`,
     `- 오류(Error): **${errors.length}건** | 경고(Warning): **${warnings.length}건**`,
-    `- 사전 API 검증: ${apiKey ? `실행 완료 (미등재 ${dictMissing.length}건)` : "미실행 (선택: KRDICT_API_KEY 환경변수 설정 시 자동 검사)"}`,
+    `- 사전 API 검증: ${dictRan ? `실행 완료 (미등재 의심 ${dictMissing.length}건)` : "미실행 (로컬 .env에 OPENDICT_API_KEY 설정 시 자동 검사)"}`,
     ""
   ];
 
