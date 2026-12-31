@@ -1104,6 +1104,201 @@ body {
   border-color: #60a5fa;
 }
 
+/* 다크 모드 변수 */
+body.theme-dark {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-subtle: #1e293b;
+  --border: #334155;
+  --border-strong: #475569;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary-soft: #172554;
+  --success-soft: #064e3b;
+  --warning-soft: #451a03;
+  --danger-soft: #450a0a;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  background: radial-gradient(circle at top left, #1e293b 0%, var(--bg) 48%, var(--bg) 100%);
+}
+
+body.theme-dark .modal-card {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+body.theme-dark .text-input,
+body.theme-dark .puzzle-select,
+body.theme-dark .survey-textarea,
+body.theme-dark .help-btn,
+body.theme-dark .stat-chip {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+body.theme-dark .btn-ghost {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+/* 통계 & 업적 모달 */
+.stats-card {
+  max-width: 480px;
+}
+
+.stats-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.kpi-tile {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.kpi-value {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.stats-section-title {
+  margin: 14px 0 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.stats-dist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dist-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.dist-label {
+  width: 34px;
+  color: var(--text-muted);
+}
+
+.dist-bar-wrap {
+  flex: 1;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.dist-bar {
+  height: 100%;
+  min-width: 22px;
+  padding-right: 6px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition: width 0.25s ease;
+}
+
+.dist-bar.is-zero {
+  background: var(--border-strong);
+  color: var(--text-muted);
+}
+
+.dist-bar.is-fail {
+  background: var(--danger);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.badge-item.is-earned {
+  opacity: 1;
+  filter: none;
+  background: var(--primary-soft);
+  border-color: #93c5fd;
+}
+
+.badge-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.badge-meta {
+  min-width: 0;
+}
+
+.badge-name {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.badge-desc {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.stats-note {
+  margin: 14px 0 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .stats-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .badges-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .cw-cell-num {
   position: absolute;
   top: 2px;

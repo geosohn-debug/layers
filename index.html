@@ -19,6 +19,10 @@
 
       <div class="header-stats">
         <div class="stat-chip">
+          <span class="stat-label">시간</span>
+          <strong class="stat-value" id="stat-timer">00:00</strong>
+        </div>
+        <div class="stat-chip">
           <span class="stat-label">해금</span>
           <strong class="stat-value" id="stat-unlocked">0 / 5</strong>
         </div>
@@ -30,6 +34,9 @@
           <span class="stat-label">클리어</span>
           <strong class="stat-value" id="stat-clears">0회</strong>
         </div>
+        <button type="button" class="help-btn" id="stats-open-btn" aria-label="통계 및 업적 보기" title="통계 및 업적">📊</button>
+        <button type="button" class="help-btn" id="sound-toggle-btn" aria-label="효과음 토글" title="효과음 켜기/끄기">🔊</button>
+        <button type="button" class="help-btn" id="theme-toggle-btn" aria-label="다크 모드 전환" title="다크/라이트 모드">🌙</button>
         <button type="button" class="help-btn" id="help-open-btn" aria-label="게임 방법 보기" title="게임 방법">?</button>
       </div>
     </header>
@@ -273,6 +280,31 @@
       <div class="modal-footer hidden" id="modal-unlocked-footer">
         <button type="button" class="btn btn-success" id="modal-return-btn">보드로 돌아가기 (Enter)</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 통계 및 업적 모달 -->
+  <div id="stats-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+    <div class="modal-card stats-card">
+      <div class="modal-topbar">
+        <div class="modal-meta">
+          <span class="modal-badge">통계 &amp; 업적</span>
+          <span class="modal-progress" id="stats-badge-progress">0 / 8</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="stats-close-btn" aria-label="통계 닫기">×</button>
+      </div>
+
+      <h2 class="game-title" id="stats-modal-title" style="margin-bottom:12px;">내 플레이 기록</h2>
+
+      <div class="stats-kpi-grid" id="stats-kpi-grid"></div>
+
+      <h3 class="stats-section-title">오답 횟수 분포</h3>
+      <div class="stats-dist" id="stats-dist"></div>
+
+      <h3 class="stats-section-title">업적 배지</h3>
+      <div class="badges-grid" id="badges-grid"></div>
+
+      <p class="stats-note">실시간 전체 랭킹·통계는 Supabase 연동 후 자동으로 활성화됩니다.</p>
     </div>
   </div>
 

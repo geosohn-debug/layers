@@ -266,6 +266,92 @@
   const STORAGE_KEY_SELECTED_PUZZLE = window.PUZZLE_SELECTED_KEY || "kr_layers_selected_puzzle";
   const STORAGE_KEY_ONBOARDING = "kr_layers_onboarding_seen_v1";
   const STORAGE_KEY_SURVEY = "kr_layers_survey_v1";
+  const STORAGE_KEY_PREFS = "kr_layers_prefs_v1";
+
+  const BADGE_DEFS = [
+    { id: "first_clear", icon: "🎉", name: "첫 클리어", desc: "첫 퍼즐 해결" },
+    { id: "streak_3", icon: "🔥", name: "3연승 달성", desc: "연속 3회 클리어" },
+    { id: "streak_7", icon: "👑", name: "7연승 달성", desc: "연속 7회 클리어" },
+    { id: "perfect", icon: "💎", name: "무실수 퍼펙트", desc: "보드 오답 0회" },
+    { id: "no_hint", icon: "🧠", name: "노힌트 마스터", desc: "자모·단어찾기 힌트 미사용" },
+    { id: "cw_oneshot", icon: "✏️", name: "가로세로 원샷", desc: "가로세로 오답 0회" },
+    { id: "speed_3m", icon: "⚡", name: "스피드 러너", desc: "3분 이내 클리어" },
+    { id: "all_clear", icon: "🏆", name: "전 퍼즐 제패", desc: "수록 퍼즐 모두 클리어" }
+  ];
+
+  let prefs = { theme: "light", sound: true };
+  let audioCtx = null;
+  let timerInterval = null;
+
+  function loadPrefs() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_PREFS);
+      if (!raw) return { theme: "light", sound: true };
+      return Object.assign({ theme: "light", sound: true }, JSON.parse(raw));
+    } catch (_) {
+      return { theme: "light", sound: true };
+    }
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify(prefs));
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  function applyPrefs() {
+    document.body.classList.toggle("theme-dark", prefs.theme === "dark");
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    const soundBtn = document.getElementById("sound-toggle-btn");
+    if (themeBtn) themeBtn.textContent = prefs.theme === "dark" ? "☀️" : "🌙";
+    if (soundBtn) soundBtn.textContent = prefs.sound ? "🔊" : "🔇";
+  }
+
+  function playSound(kind) {
+    if (!prefs.sound) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const tone = (freq, start, dur, type = "sine", vol = 0.08) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(vol, now + start);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur);
+      };
+      if (kind === "unlock") {
+        tone(523.25, 0, 0.12);
+        tone(659.25, 0.09, 0.16);
+      } else if (kind === "win") {
+        tone(523.25, 0, 0.12);
+        tone(659.25, 0.1, 0.12);
+        tone(783.99, 0.2, 0.16);
+        tone(1046.5, 0.32, 0.28);
+      } else if (kind === "error") {
+        tone(190, 0, 0.14, "triangle", 0.09);
+        tone(150, 0.1, 0.16, "triangle", 0.08);
+      }
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  function formatDuration(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const mm = String(Math.floor(s / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return `${mm}:${ss}`;
+  }
   const MINIGAME_ORDER = ["jamoMix", "chosung", "crossword", "commonChar", "wordSearch"];
   const MINIGAME_LABELS = {
     jamoMix: "① 자모 섞기",
@@ -308,14 +394,29 @@
   }
 
   function createDefaultStats() {
-    return { streak: 0, clears: 0, lastClearedDate: null };
+    return {
+      streak: 0,
+      bestStreak: 0,
+      clears: 0,
+      attempts: 0,
+      lastClearedDate: null,
+      mistakeDist: { "0": 0, "1": 0, "2": 0, "3": 0, fail: 0 },
+      totalClearSec: 0,
+      bestClearSec: null,
+      badges: []
+    };
   }
 
   function loadStats() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY_STATS);
       if (!raw) return createDefaultStats();
-      return Object.assign(createDefaultStats(), JSON.parse(raw));
+      const base = createDefaultStats();
+      const parsed = JSON.parse(raw);
+      return Object.assign(base, parsed, {
+        mistakeDist: Object.assign(base.mistakeDist, parsed.mistakeDist || {}),
+        badges: Array.isArray(parsed.badges) ? parsed.badges : []
+      });
     } catch (_) {
       return createDefaultStats();
     }
@@ -347,6 +448,8 @@
       },
       crosswordSolvedIds: [],
       crosswordWrongCounts: {},
+      elapsedSec: 0,
+      usedAnyHint: false,
       final: {
         solvedGroupIndices: [],
         guessHistory: [],
@@ -455,10 +558,119 @@
       state.stats.clears += 1;
       state.stats.lastClearedDate = DATA.date;
     }
+    state.stats.attempts = (state.stats.attempts || 0) + 1;
+    state.stats.bestStreak = Math.max(state.stats.bestStreak || 0, state.stats.streak);
+
+    const mKey = String(Math.min(3, Math.max(0, state.daily.final.mistakes || 0)));
+    state.stats.mistakeDist[mKey] = (state.stats.mistakeDist[mKey] || 0) + 1;
+
+    const elapsed = Math.max(1, Math.floor(Number(state.daily.elapsedSec) || 0));
+    state.stats.totalClearSec = (state.stats.totalClearSec || 0) + elapsed;
+    if (state.stats.bestClearSec === null || elapsed < state.stats.bestClearSec) {
+      state.stats.bestClearSec = elapsed;
+    }
+
+    // 업적 판정
+    const earned = new Set(state.stats.badges || []);
+    earned.add("first_clear");
+    if (state.stats.streak >= 3) earned.add("streak_3");
+    if (state.stats.streak >= 7) earned.add("streak_7");
+    if ((state.daily.final.mistakes || 0) === 0) earned.add("perfect");
+    if (!state.daily.usedAnyHint) earned.add("no_hint");
+    const cwWrongs = Object.values(state.daily.crosswordWrongCounts || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    if (cwWrongs === 0) earned.add("cw_oneshot");
+    if (elapsed <= 180) earned.add("speed_3m");
+    const archive = getPuzzleArchive();
+    if (archive.length > 0 && archive.every((p) => p.id === DATA.id || isPuzzleCleared(p))) {
+      earned.add("all_clear");
+    }
+    state.stats.badges = [...earned];
+
+    saveStats();
+    saveDaily();
+    playSound("win");
+    renderHeaderStats();
+    renderPuzzleSwitcher();
+  }
+
+  function recordDailyLoss() {
+    if (state.daily.final.recordedLoss) return;
+    state.daily.final.recordedLoss = true;
+    state.stats.attempts = (state.stats.attempts || 0) + 1;
+    state.stats.mistakeDist.fail = (state.stats.mistakeDist.fail || 0) + 1;
+    state.stats.streak = 0;
     saveStats();
     saveDaily();
     renderHeaderStats();
-    renderPuzzleSwitcher();
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      if (document.hidden) return;
+      if (!state.daily || state.daily.final.status !== "playing") return;
+      state.daily.elapsedSec = (Number(state.daily.elapsedSec) || 0) + 1;
+      const timerEl = $("stat-timer");
+      if (timerEl) timerEl.textContent = formatDuration(state.daily.elapsedSec);
+      if (state.daily.elapsedSec % 5 === 0) saveDaily();
+    }, 1000);
+  }
+
+  function renderStatsModal() {
+    const kpiWrap = $("stats-kpi-grid");
+    const distWrap = $("stats-dist");
+    const badgeWrap = $("badges-grid");
+    const badgeProg = $("stats-badge-progress");
+    if (!kpiWrap || !distWrap || !badgeWrap) return;
+
+    const attempts = state.stats.attempts || 0;
+    const clears = state.stats.clears || 0;
+    const winRate = attempts > 0 ? Math.round((clears / attempts) * 100) : 0;
+    const avgSec = clears > 0 ? Math.round((state.stats.totalClearSec || 0) / clears) : null;
+
+    const kpis = [
+      { label: "총 클리어", value: `${clears}회` },
+      { label: "승률", value: `${winRate}%` },
+      { label: "현재 연승", value: `${state.stats.streak || 0}일` },
+      { label: "최장 연승", value: `${state.stats.bestStreak || 0}일` },
+      { label: "평균 시간", value: avgSec !== null ? formatDuration(avgSec) : "-" },
+      { label: "최단 기록", value: state.stats.bestClearSec !== null ? formatDuration(state.stats.bestClearSec) : "-" }
+    ];
+    kpiWrap.innerHTML = kpis
+      .map((k) => `<div class="kpi-tile"><span class="kpi-value">${k.value}</span><span class="kpi-label">${k.label}</span></div>`)
+      .join("");
+
+    const dist = state.stats.mistakeDist || { "0": 0, "1": 0, "2": 0, "3": 0, fail: 0 };
+    const rows = [
+      { key: "0", label: "0오답", cls: "" },
+      { key: "1", label: "1오답", cls: "" },
+      { key: "2", label: "2오답", cls: "" },
+      { key: "3", label: "3오답", cls: "" },
+      { key: "fail", label: "실패", cls: "is-fail" }
+    ];
+    const maxVal = Math.max(1, ...rows.map((r) => Number(dist[r.key]) || 0));
+    distWrap.innerHTML = rows
+      .map((r) => {
+        const val = Number(dist[r.key]) || 0;
+        const pct = val > 0 ? Math.max(12, Math.round((val / maxVal) * 100)) : 8;
+        const zeroCls = val === 0 ? " is-zero" : "";
+        return `<div class="dist-row"><span class="dist-label">${r.label}</span><div class="dist-bar-wrap"><div class="dist-bar ${r.cls}${zeroCls}" style="width:${pct}%">${val}</div></div></div>`;
+      })
+      .join("");
+
+    const earnedSet = new Set(state.stats.badges || []);
+    if (badgeProg) badgeProg.textContent = `${earnedSet.size} / ${BADGE_DEFS.length}`;
+    badgeWrap.innerHTML = BADGE_DEFS
+      .map((b) => `
+        <div class="badge-item${earnedSet.has(b.id) ? " is-earned" : ""}">
+          <span class="badge-icon">${b.icon}</span>
+          <span class="badge-meta">
+            <span class="badge-name">${b.name}</span>
+            <span class="badge-desc">${b.desc}</span>
+          </span>
+        </div>
+      `)
+      .join("");
   }
 
   const state = {
@@ -579,6 +791,8 @@
       metaParts.push(`${currentIdx + 1}번 퍼즐`);
     }
     $("puzzle-date").textContent = metaParts.join(" · ");
+    const timerEl = $("stat-timer");
+    if (timerEl) timerEl.textContent = formatDuration(state.daily ? state.daily.elapsedSec : 0);
     $("stat-unlocked").textContent = `${getUnlockedCount()} / ${getActiveMinigameKeys().length}`;
     $("stat-streak").textContent = `${state.stats.streak}일`;
     $("stat-clears").textContent = `${state.stats.clears}회`;
@@ -650,6 +864,7 @@
   function markMinigameUnlocked(key) {
     state.daily.unlocked[key] = true;
     saveDaily();
+    playSound("unlock");
     renderHeaderStats();
     updateModalHeader(key);
     renderFinalBoard();
@@ -1799,11 +2014,15 @@
     if (remaining <= 0) {
       state.daily.final.status = "lost";
       state.selectedWords = [];
+      recordDailyLoss();
+      playSound("error");
       setFeedback("board-feedback", "기회를 모두 사용했습니다. 정답 그룹이 공개되었습니다.", "error");
     } else if (bestOverlap === 3) {
+      playSound("error");
       setFeedback("board-feedback", `아깝습니다! 한 단어만 달라요. (남은 기회 ${remaining}회)`, "warning");
     } else {
       state.selectedWords = [];
+      playSound("error");
       setFeedback("board-feedback", `일치하는 그룹이 아닙니다. (남은 기회 ${remaining}회)`, "error");
     }
     saveDaily();
@@ -1833,7 +2052,7 @@
     const statusLabel = state.daily.final.status === "won" ? "클리어" : "도전 종료";
     const lines = [
       `한국어판 Layers · ${DATA.id || DATA.date} (${statusLabel})`,
-      `오답 ${state.daily.final.mistakes}회`
+      `오답 ${state.daily.final.mistakes}회 · 시간 ${formatDuration(state.daily.elapsedSec || 0)}`
     ];
     const history = Array.isArray(state.daily.final.guessHistory) ? state.daily.final.guessHistory : [];
     if (history.length > 0) {
@@ -2296,6 +2515,8 @@
     if (jamoHintBtn) {
       jamoHintBtn.addEventListener("click", () => {
         state.jamo.hintShown = true;
+        state.daily.usedAnyHint = true;
+        saveDaily();
         renderJamoGame();
       });
     }
@@ -2325,6 +2546,8 @@
     // ⑤ 단어 찾기
     $("ws-hint-btn").addEventListener("click", () => {
       state.ws.hintShown = true;
+      state.daily.usedAnyHint = true;
+      saveDaily();
       renderWordSearchGame();
       setFeedback("ws-feedback", "의미 힌트가 공개되었습니다!", "warning");
     });
@@ -2363,12 +2586,51 @@
     $("dev-reset-all-btn").addEventListener("click", resetAllData);
     $("dev-unlock-all-btn").addEventListener("click", devUnlockAll);
 
+    // 설정 / 통계 모달
+    prefs = loadPrefs();
+    applyPrefs();
+    const themeBtn = $("theme-toggle-btn");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        prefs.theme = prefs.theme === "dark" ? "light" : "dark";
+        savePrefs();
+        applyPrefs();
+      });
+    }
+    const soundBtn = $("sound-toggle-btn");
+    if (soundBtn) {
+      soundBtn.addEventListener("click", () => {
+        prefs.sound = !prefs.sound;
+        savePrefs();
+        applyPrefs();
+        if (prefs.sound) playSound("unlock");
+      });
+    }
+    const statsModal = $("stats-modal");
+    const statsOpenBtn = $("stats-open-btn");
+    const statsCloseBtn = $("stats-close-btn");
+    if (statsOpenBtn && statsModal) {
+      statsOpenBtn.addEventListener("click", () => {
+        renderStatsModal();
+        statsModal.classList.remove("hidden");
+      });
+    }
+    if (statsCloseBtn && statsModal) {
+      statsCloseBtn.addEventListener("click", () => statsModal.classList.add("hidden"));
+    }
+    if (statsModal) {
+      statsModal.addEventListener("click", (e) => {
+        if (e.target === statsModal) statsModal.classList.add("hidden");
+      });
+    }
+
     // 초기 렌더링
     bindSurveyControls();
     renderHeaderStats();
     renderPuzzleSwitcher();
     renderFinalBoard();
     renderSurveyForCurrentPuzzle();
+    startTimer();
     setupOnboarding();
   }
 
