@@ -1,16 +1,17 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-31T05:14:42.841Z",
+  "generatedAt": "2026-12-31T06:10:43.577Z",
   "note": "groups-pool.json 기반 단어 단위 다중 분류 역인덱스. 수동으로 extraTags를 추가해 의미를 보강할 수 있으며, build-word-labels.mjs 재실행 시 extraTags는 보존됩니다.",
   "stats": {
-    "totalWords": 586,
-    "multiLabelCount": 77
+    "totalWords": 625,
+    "multiLabelCount": 92
   },
   "topMultiLabel": [
     {
       "word": "길",
-      "count": 5,
+      "count": 6,
       "groups": [
+        "surf_05",
         "surf_16",
         "void_03",
         "void_04",
@@ -19,13 +20,89 @@
       ]
     },
     {
+      "word": "대구",
+      "count": 6,
+      "groups": [
+        "moss_01",
+        "moss_02",
+        "moss_03",
+        "moss_04",
+        "moss_08",
+        "void_06"
+      ]
+    },
+    {
       "word": "꽃",
-      "count": 4,
+      "count": 5,
       "groups": [
         "void_01",
+        "void_02",
         "void_03",
         "void_04",
         "void_16"
+      ]
+    },
+    {
+      "word": "바다",
+      "count": 5,
+      "groups": [
+        "void_01",
+        "void_02",
+        "void_03",
+        "void_04",
+        "void_07"
+      ]
+    },
+    {
+      "word": "장난",
+      "count": 5,
+      "groups": [
+        "surf_14",
+        "void_01",
+        "void_02",
+        "void_06",
+        "void_11"
+      ]
+    },
+    {
+      "word": "제주",
+      "count": 5,
+      "groups": [
+        "moss_01",
+        "moss_02",
+        "moss_08",
+        "moss_12",
+        "moss_16"
+      ]
+    },
+    {
+      "word": "고기",
+      "count": 4,
+      "groups": [
+        "void_01",
+        "void_02",
+        "void_06",
+        "void_11"
+      ]
+    },
+    {
+      "word": "김치",
+      "count": 4,
+      "groups": [
+        "amber_01",
+        "amber_02",
+        "amber_03",
+        "void_02"
+      ]
+    },
+    {
+      "word": "바람",
+      "count": 4,
+      "groups": [
+        "surf_01",
+        "void_04",
+        "void_07",
+        "void_15"
       ]
     },
     {
@@ -49,12 +126,13 @@
       ]
     },
     {
-      "word": "고기",
-      "count": 3,
+      "word": "오징어",
+      "count": 4,
       "groups": [
-        "void_01",
-        "void_06",
-        "void_11"
+        "amber_01",
+        "amber_02",
+        "amber_03",
+        "surf_07"
       ]
     },
     {
@@ -67,30 +145,39 @@
       ]
     },
     {
-      "word": "김치",
-      "count": 3,
-      "groups": [
-        "amber_02",
-        "amber_03",
-        "void_02"
-      ]
-    },
-    {
-      "word": "대구",
-      "count": 3,
-      "groups": [
-        "moss_02",
-        "moss_04",
-        "moss_08"
-      ]
-    },
-    {
-      "word": "바람",
+      "word": "기차",
       "count": 3,
       "groups": [
         "void_04",
-        "void_07",
-        "void_15"
+        "void_06",
+        "void_08"
+      ]
+    },
+    {
+      "word": "배",
+      "count": 3,
+      "groups": [
+        "amber_07",
+        "amber_12",
+        "void_04"
+      ]
+    },
+    {
+      "word": "병",
+      "count": 3,
+      "groups": [
+        "void_02",
+        "void_03",
+        "void_14"
+      ]
+    },
+    {
+      "word": "부추",
+      "count": 3,
+      "groups": [
+        "amber_01",
+        "amber_03",
+        "amber_09"
       ]
     },
     {
@@ -130,6 +217,15 @@
       ]
     },
     {
+      "word": "수건",
+      "count": 3,
+      "groups": [
+        "amber_14",
+        "surf_05",
+        "void_02"
+      ]
+    },
+    {
       "word": "안개",
       "count": 3,
       "groups": [
@@ -155,81 +251,6 @@
         "moss_08",
         "moss_12"
       ]
-    },
-    {
-      "word": "장난",
-      "count": 3,
-      "groups": [
-        "surf_14",
-        "void_01",
-        "void_11"
-      ]
-    },
-    {
-      "word": "제주",
-      "count": 3,
-      "groups": [
-        "moss_08",
-        "moss_12",
-        "moss_16"
-      ]
-    },
-    {
-      "word": "호랑이",
-      "count": 3,
-      "groups": [
-        "amber_05",
-        "moss_05",
-        "void_15"
-      ]
-    },
-    {
-      "word": "가방",
-      "count": 2,
-      "groups": [
-        "surf_05",
-        "void_07"
-      ]
-    },
-    {
-      "word": "감",
-      "count": 2,
-      "groups": [
-        "amber_12",
-        "void_02"
-      ]
-    },
-    {
-      "word": "건축",
-      "count": 2,
-      "groups": [
-        "surf_02",
-        "void_13"
-      ]
-    },
-    {
-      "word": "경주",
-      "count": 2,
-      "groups": [
-        "moss_03",
-        "moss_12"
-      ]
-    },
-    {
-      "word": "계란",
-      "count": 2,
-      "groups": [
-        "amber_11",
-        "amber_16"
-      ]
-    },
-    {
-      "word": "공연",
-      "count": 2,
-      "groups": [
-        "surf_03",
-        "surf_04"
-      ]
     }
   ],
   "words": {
@@ -238,12 +259,17 @@
       "backupGroups": [
         "void_14"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
       "decoyGroups": [],
       "tags": [
+        "말장난",
         "복합어",
         "빈칸",
-        "자연"
+        "자연",
+        "한글",
+        "회문"
       ]
     },
     "가격": {
@@ -373,6 +399,19 @@
         "말장난"
       ]
     },
+    "가지": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
+      ]
+    },
     "간호": {
       "groups": [],
       "backupGroups": [
@@ -464,7 +503,9 @@
         "amber_01"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -478,13 +519,18 @@
         "amber_07"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_09"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
+        "말장난",
+        "모음",
         "성씨",
         "신체",
-        "자연"
+        "자연",
+        "한글"
       ]
     },
     "강남": {
@@ -554,7 +600,9 @@
       "backupGroups": [
         "amber_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -582,7 +630,9 @@
       "backupGroups": [
         "void_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -617,6 +667,21 @@
         "추상"
       ]
     },
+    "갤러리아": {
+      "groups": [
+        "moss_04"
+      ],
+      "backupGroups": [],
+      "trueConflictGroups": [],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "브랜드",
+        "영화",
+        "유통",
+        "지역"
+      ]
+    },
     "거문": {
       "groups": [],
       "backupGroups": [
@@ -636,7 +701,9 @@
       "backupGroups": [
         "moss_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "동물",
@@ -676,7 +743,9 @@
       "backupGroups": [
         "moss_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "기차역",
@@ -745,20 +814,14 @@
       ]
     },
     "겨울": {
-      "groups": [
-        "surf_07"
-      ],
+      "groups": [],
       "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [
         "surf_13",
         "void_03"
       ],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
-      ]
+      "tags": []
     },
     "결": {
       "groups": [
@@ -795,7 +858,9 @@
       "backupGroups": [
         "moss_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -808,7 +873,9 @@
       "backupGroups": [
         "void_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -851,7 +918,9 @@
       "backupGroups": [
         "moss_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_03"
+      ],
       "decoyGroups": [
         "moss_03",
         "moss_08",
@@ -899,7 +968,9 @@
       "backupGroups": [
         "moss_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "기차역",
@@ -951,6 +1022,19 @@
         "생활"
       ]
     },
+    "계시": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
+      ]
+    },
     "고": {
       "groups": [],
       "backupGroups": [
@@ -973,7 +1057,9 @@
         "void_06",
         "void_11"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_02"
+      ],
       "decoyGroups": [
         "surf_15",
         "void_02",
@@ -983,6 +1069,7 @@
       "tags": [
         "다의어",
         "말장난",
+        "물",
         "복합어",
         "빈칸",
         "언어",
@@ -1006,12 +1093,27 @@
         "한식"
       ]
     },
+    "고래": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
+      ]
+    },
     "고려": {
       "groups": [],
       "backupGroups": [
         "moss_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "기차역",
@@ -1081,11 +1183,14 @@
       "backupGroups": [
         "amber_09"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_01"
+      ],
       "decoyGroups": [
         "amber_01"
       ],
       "tags": [
+        "다의어",
         "음식",
         "채소",
         "한식"
@@ -1096,7 +1201,9 @@
       "backupGroups": [
         "amber_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_03"
+      ],
       "decoyGroups": [
         "amber_09"
       ],
@@ -1168,7 +1275,9 @@
       "backupGroups": [
         "moss_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "동물",
@@ -1254,6 +1363,20 @@
         "장소"
       ]
     },
+    "광명": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "moss_03"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "기차역",
+        "대학",
+        "은행",
+        "지역"
+      ]
+    },
     "광안리": {
       "groups": [
         "moss_13"
@@ -1274,7 +1397,9 @@
         "moss_02",
         "moss_08"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "교통",
@@ -1285,12 +1410,28 @@
         "지역"
       ]
     },
+    "광주송정": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "moss_03"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "기차역",
+        "대학",
+        "은행",
+        "지역"
+      ]
+    },
     "광해": {
       "groups": [],
       "backupGroups": [
         "surf_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -1332,7 +1473,9 @@
       "backupGroups": [
         "void_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -1354,6 +1497,19 @@
         "신체"
       ]
     },
+    "구대": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
+      ]
+    },
     "구덩이": {
       "groups": [],
       "backupGroups": [
@@ -1366,6 +1522,32 @@
         "빈칸",
         "음식",
         "자연"
+      ]
+    },
+    "구두": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
+      ]
+    },
+    "구리": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_09"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "모음",
+        "한글"
       ]
     },
     "구조": {
@@ -1479,7 +1661,9 @@
       "backupGroups": [
         "moss_04"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_04"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -1569,17 +1753,19 @@
         "회문"
       ]
     },
-    "기억": {
+    "기생충": {
       "groups": [],
       "backupGroups": [
-        "surf_07"
+        "surf_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
-        "드라마",
-        "문화"
+        "문화",
+        "영화"
       ]
     },
     "기업": {
@@ -1614,7 +1800,9 @@
         "void_04",
         "void_08"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -1623,7 +1811,8 @@
         "빈칸",
         "시간",
         "음식",
-        "한글"
+        "한글",
+        "회문"
       ]
     },
     "기타": {
@@ -1652,6 +1841,20 @@
         "추상"
       ]
     },
+    "긴장": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_10"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "금속",
+        "다의어",
+        "복합어",
+        "빈칸"
+      ]
+    },
     "길": {
       "groups": [
         "void_14",
@@ -1662,7 +1865,11 @@
         "void_03",
         "void_04"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_05",
+        "void_03",
+        "void_04"
+      ],
       "decoyGroups": [
         "void_14"
       ],
@@ -1703,10 +1910,12 @@
         "amber_02",
         "void_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_01",
+        "amber_02"
+      ],
       "decoyGroups": [
         "amber_01",
-        "amber_02",
         "amber_04",
         "amber_15",
         "void_02"
@@ -1721,6 +1930,7 @@
         "음식",
         "자연",
         "지역",
+        "채소",
         "한식"
       ]
     },
@@ -1802,7 +2012,11 @@
         "void_03",
         "void_04"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_02",
+        "void_03",
+        "void_04"
+      ],
       "decoyGroups": [
         "void_02",
         "void_03",
@@ -1811,6 +2025,7 @@
       "tags": [
         "날씨",
         "다의어",
+        "물",
         "복합어",
         "빈칸",
         "시간",
@@ -1832,17 +2047,33 @@
         "음식"
       ]
     },
-    "나라": {
+    "꿈": {
       "groups": [],
-      "backupGroups": [
-        "void_07"
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_09"
       ],
-      "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
         "말장난",
         "모음",
         "한글"
+      ]
+    },
+    "나라": {
+      "groups": [],
+      "backupGroups": [
+        "void_07"
+      ],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "모음",
+        "한글",
+        "회문"
       ]
     },
     "나무": {
@@ -1892,7 +2123,9 @@
       "backupGroups": [
         "void_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -1914,6 +2147,19 @@
         "말장난",
         "받침",
         "한글"
+      ]
+    },
+    "난장": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
       ]
     },
     "남해": {
@@ -1967,8 +2213,7 @@
       "trueConflictGroups": [],
       "decoyGroups": [
         "amber_05",
-        "moss_05",
-        "surf_07"
+        "moss_05"
       ],
       "tags": [
         "다의어",
@@ -2053,7 +2298,9 @@
       "backupGroups": [
         "moss_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -2094,6 +2341,19 @@
         "자연"
       ]
     },
+    "눈물": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "surf_07"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "드라마",
+        "문화"
+      ]
+    },
     "눈치": {
       "groups": [
         "surf_16"
@@ -2105,6 +2365,19 @@
         "다의어",
         "동작",
         "추상"
+      ]
+    },
+    "다리": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
       ]
     },
     "다발": {
@@ -2180,11 +2453,18 @@
       "backupGroups": [
         "amber_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_05",
+        "void_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "동물",
+        "복합어",
+        "빈칸",
+        "음식",
+        "자연",
         "전통"
       ]
     },
@@ -2219,24 +2499,33 @@
       ]
     },
     "대구": {
-      "groups": [
-        "moss_04"
-      ],
+      "groups": [],
       "backupGroups": [
         "moss_02",
         "moss_08"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01",
+        "moss_02",
+        "moss_03",
+        "moss_04",
+        "void_06"
+      ],
       "decoyGroups": [],
       "tags": [
         "교통",
+        "기차역",
         "다의어",
+        "대학",
+        "말장난",
         "브랜드",
         "여행",
         "영화",
         "유통",
         "은행",
-        "지역"
+        "지역",
+        "한글",
+        "회문"
       ]
     },
     "대기": {
@@ -2370,7 +2659,9 @@
       "backupGroups": [
         "surf_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -2511,7 +2802,9 @@
       "backupGroups": [
         "moss_04"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_04"
+      ],
       "decoyGroups": [
         "moss_04"
       ],
@@ -2545,7 +2838,9 @@
         "amber_03",
         "amber_15"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -2586,14 +2881,19 @@
         "amber_03"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
       "decoyGroups": [
         "amber_09",
         "amber_15"
       ],
       "tags": [
         "다의어",
+        "동물",
+        "브랜드",
         "음식",
+        "지역",
         "한식"
       ]
     },
@@ -2602,12 +2902,15 @@
       "backupGroups": [
         "void_08"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
       "decoyGroups": [],
       "tags": [
         "말장난",
         "받침",
-        "한글"
+        "한글",
+        "회문"
       ]
     },
     "드럼": {
@@ -2628,7 +2931,9 @@
       "backupGroups": [
         "surf_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -2677,6 +2982,19 @@
         "음식"
       ]
     },
+    "떡": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_09"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "모음",
+        "한글"
+      ]
+    },
     "떡볶이": {
       "groups": [],
       "backupGroups": [
@@ -2718,6 +3036,19 @@
         "간식",
         "분식",
         "음식"
+      ]
+    },
+    "래고": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
       ]
     },
     "레몬": {
@@ -3110,10 +3441,10 @@
       ]
     },
     "명량": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_01"
       ],
+      "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
@@ -3220,6 +3551,20 @@
         "지역"
       ]
     },
+    "무": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "amber_01"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "음식",
+        "채소",
+        "한식"
+      ]
+    },
     "무등": {
       "groups": [],
       "backupGroups": [
@@ -3232,6 +3577,19 @@
         "산",
         "자연",
         "지역"
+      ]
+    },
+    "무빙": {
+      "groups": [
+        "surf_07"
+      ],
+      "backupGroups": [],
+      "trueConflictGroups": [],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "드라마",
+        "문화"
       ]
     },
     "무생채": {
@@ -3281,7 +3639,9 @@
       "backupGroups": [
         "void_06"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
       "decoyGroups": [],
       "tags": [
         "말장난",
@@ -3345,10 +3705,10 @@
       ]
     },
     "미생": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_07"
       ],
+      "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
@@ -3477,7 +3837,11 @@
         "void_07"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_02",
+        "void_03",
+        "void_04"
+      ],
       "decoyGroups": [
         "surf_05",
         "void_02",
@@ -3485,10 +3849,15 @@
         "void_08"
       ],
       "tags": [
+        "날씨",
+        "다의어",
         "말장난",
         "모음",
+        "물",
         "복합어",
         "빈칸",
+        "시간",
+        "신체",
         "음식",
         "자연",
         "한글"
@@ -3529,7 +3898,9 @@
         "void_07",
         "void_15"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_01"
+      ],
       "decoyGroups": [
         "void_15"
       ],
@@ -3537,10 +3908,12 @@
         "다의어",
         "말장난",
         "모음",
+        "문화",
         "복합어",
         "빈칸",
         "산",
         "시간",
+        "영화",
         "음식",
         "자연",
         "한글"
@@ -3567,14 +3940,16 @@
         "surf_14"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
-      "decoyGroups": [
+      "trueConflictGroups": [
         "void_06"
       ],
+      "decoyGroups": [],
       "tags": [
         "다의어",
         "동작",
-        "말장난"
+        "말장난",
+        "한글",
+        "회문"
       ]
     },
     "박자": {
@@ -3628,7 +4003,9 @@
         "void_10",
         "void_16"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_05"
+      ],
       "decoyGroups": [
         "amber_07",
         "surf_05",
@@ -3754,16 +4131,34 @@
         "amber_12"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_04"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "명절",
+        "빈칸",
         "성씨",
+        "시간",
         "신체",
         "음식",
         "자연",
         "전통"
+      ]
+    },
+    "배신": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_10"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "금속",
+        "다의어",
+        "복합어",
+        "빈칸"
       ]
     },
     "배추": {
@@ -3912,10 +4307,10 @@
       ]
     },
     "베테랑": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_01"
       ],
+      "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
@@ -3974,16 +4369,21 @@
         "void_14"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_03"
+      ],
       "decoyGroups": [
         "void_01",
         "void_03",
         "void_14"
       ],
       "tags": [
+        "날씨",
+        "다의어",
         "물",
         "복합어",
         "빈칸",
+        "신체",
         "자연"
       ]
     },
@@ -3993,7 +4393,9 @@
         "moss_06",
         "void_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "교통",
@@ -4088,12 +4490,30 @@
         "amber_03"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
+        "동물",
+        "브랜드",
         "음식",
+        "지역",
         "한식"
+      ]
+    },
+    "부두": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
       ]
     },
     "부산": {
@@ -4102,10 +4522,12 @@
         "moss_03"
       ],
       "backupGroups": [
+        "moss_02"
+      ],
+      "trueConflictGroups": [
         "moss_02",
         "surf_01"
       ],
-      "trueConflictGroups": [],
       "decoyGroups": [
         "amber_02",
         "moss_02",
@@ -4115,8 +4537,7 @@
         "moss_12",
         "moss_13",
         "moss_16",
-        "surf_01",
-        "surf_07"
+        "surf_01"
       ],
       "tags": [
         "기차역",
@@ -4136,7 +4557,10 @@
       "backupGroups": [
         "amber_09"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_01",
+        "amber_03"
+      ],
       "decoyGroups": [
         "amber_03",
         "amber_09"
@@ -4228,6 +4652,35 @@
         "자연"
       ]
     },
+    "불닭": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "동물",
+        "브랜드",
+        "음식",
+        "지역"
+      ]
+    },
+    "불안": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_10"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "금속",
+        "다의어",
+        "복합어",
+        "빈칸"
+      ]
+    },
     "붕어": {
       "groups": [
         "void_10"
@@ -4248,7 +4701,9 @@
         "void_04",
         "void_14"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_04"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -4257,19 +4712,6 @@
         "시간",
         "음식",
         "자연"
-      ]
-    },
-    "비밀": {
-      "groups": [],
-      "backupGroups": [
-        "surf_07"
-      ],
-      "trueConflictGroups": [],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
       ]
     },
     "비빔": {
@@ -4306,7 +4748,9 @@
       "backupGroups": [
         "amber_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -4346,7 +4790,10 @@
         "void_01",
         "void_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_01",
+        "void_03"
+      ],
       "decoyGroups": [
         "void_10"
       ],
@@ -4381,6 +4828,19 @@
         "한글"
       ]
     },
+    "사기": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
+      ]
+    },
     "사람": {
       "groups": [
         "void_03"
@@ -4404,19 +4864,6 @@
         "신체",
         "자연",
         "한글"
-      ]
-    },
-    "사랑": {
-      "groups": [],
-      "backupGroups": [
-        "surf_07"
-      ],
-      "trueConflictGroups": [],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
       ]
     },
     "사리": {
@@ -4470,7 +4917,9 @@
       "backupGroups": [
         "void_06"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
       "decoyGroups": [
         "amber_02",
         "amber_05",
@@ -4531,12 +4980,27 @@
         "자연"
       ]
     },
+    "살": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_09"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "모음",
+        "한글"
+      ]
+    },
     "삼양": {
       "groups": [],
       "backupGroups": [
         "amber_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -4553,7 +5017,9 @@
         "void_05",
         "void_12"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [
         "void_12"
       ],
@@ -4562,19 +5028,6 @@
         "빈칸",
         "장소",
         "직업"
-      ]
-    },
-    "상속자": {
-      "groups": [],
-      "backupGroups": [
-        "surf_07"
-      ],
-      "trueConflictGroups": [],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
       ]
     },
     "상추": {
@@ -4590,6 +5043,20 @@
         "음식",
         "채소",
         "한식"
+      ]
+    },
+    "새": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_04"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "빈칸",
+        "시간",
+        "음식"
       ]
     },
     "새우깡": {
@@ -4794,7 +5261,9 @@
       "backupGroups": [
         "amber_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -4834,7 +5303,9 @@
         "void_02",
         "void_08"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "말장난",
@@ -4871,6 +5342,19 @@
         "말장난",
         "모음",
         "한글"
+      ]
+    },
+    "소화": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
       ]
     },
     "속": {
@@ -4988,6 +5472,19 @@
         "지역"
       ]
     },
+    "수": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_09"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "모음",
+        "한글"
+      ]
+    },
     "수건": {
       "groups": [
         "surf_05"
@@ -4995,18 +5492,35 @@
       "backupGroups": [
         "amber_14"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_02"
+      ],
       "decoyGroups": [
         "amber_14",
         "void_06"
       ],
       "tags": [
         "문화",
+        "물",
         "복합어",
         "빈칸",
         "생활",
         "신체",
-        "음식"
+        "음식",
+        "자연"
+      ]
+    },
+    "수고": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
       ]
     },
     "수도": {
@@ -5027,7 +5541,9 @@
         "void_06"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
       "decoyGroups": [
         "surf_14"
       ],
@@ -5069,7 +5585,9 @@
       "backupGroups": [
         "moss_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "기차역",
@@ -5104,6 +5622,19 @@
         "직업"
       ]
     },
+    "수협": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "moss_02"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "브랜드",
+        "은행"
+      ]
+    },
     "순대": {
       "groups": [
         "amber_04"
@@ -5122,11 +5653,16 @@
         "amber_03"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
+        "동물",
+        "브랜드",
         "음식",
+        "지역",
         "한식"
       ]
     },
@@ -5190,6 +5726,19 @@
         "브랜드"
       ]
     },
+    "승무": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "복합어",
+        "빈칸",
+        "직업"
+      ]
+    },
     "승차": {
       "groups": [
         "surf_12"
@@ -5202,6 +5751,19 @@
         "복합어",
         "빈칸",
         "생활"
+      ]
+    },
+    "시": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_09"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "모음",
+        "한글"
       ]
     },
     "시간": {
@@ -5239,10 +5801,10 @@
       ]
     },
     "시그널": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_07"
       ],
+      "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
@@ -5309,20 +5871,14 @@
       ]
     },
     "시장": {
-      "groups": [
-        "surf_01"
-      ],
+      "groups": [],
       "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [
         "surf_03",
         "surf_16"
       ],
-      "tags": [
-        "다의어",
-        "문화",
-        "영화"
-      ]
+      "tags": []
     },
     "시험": {
       "groups": [
@@ -5370,7 +5926,9 @@
       "backupGroups": [
         "void_06"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
       "decoyGroups": [],
       "tags": [
         "말장난",
@@ -5403,13 +5961,19 @@
       "backupGroups": [
         "amber_07"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
+        "동물",
+        "브랜드",
         "성씨",
         "신체",
-        "자연"
+        "음식",
+        "자연",
+        "지역"
       ]
     },
     "신세계": {
@@ -5417,7 +5981,9 @@
         "moss_04"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_01"
+      ],
       "decoyGroups": [
         "moss_10",
         "surf_01",
@@ -5425,6 +5991,7 @@
       ],
       "tags": [
         "다의어",
+        "문화",
         "브랜드",
         "영화",
         "유통",
@@ -5449,7 +6016,9 @@
       "backupGroups": [
         "moss_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_02"
+      ],
       "decoyGroups": [
         "moss_01"
       ],
@@ -5574,7 +6143,9 @@
         "void_01",
         "void_14"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -5646,7 +6217,9 @@
         "void_04",
         "void_15"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_04"
+      ],
       "decoyGroups": [
         "void_04",
         "void_15"
@@ -5705,10 +6278,10 @@
       ]
     },
     "암살": {
-      "groups": [],
-      "backupGroups": [
+      "groups": [
         "surf_01"
       ],
+      "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [],
       "tags": [
@@ -5941,11 +6514,17 @@
       "backupGroups": [
         "void_08"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "말장난",
         "받침",
+        "복합어",
+        "빈칸",
+        "음식",
+        "자연",
         "한글"
       ]
     },
@@ -5954,7 +6533,9 @@
       "backupGroups": [
         "void_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -6033,7 +6614,9 @@
       "backupGroups": [
         "moss_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "기차역",
@@ -6061,12 +6644,32 @@
       "backupGroups": [
         "surf_13"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
+        "동물",
         "동작",
-        "말장난"
+        "말장난",
+        "브랜드",
+        "음식",
+        "지역"
+      ]
+    },
+    "열등": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_10"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "금속",
+        "다의어",
+        "복합어",
+        "빈칸"
       ]
     },
     "열무": {
@@ -6074,7 +6677,9 @@
       "backupGroups": [
         "amber_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -6181,7 +6786,9 @@
       "backupGroups": [
         "moss_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "기차역",
@@ -6196,7 +6803,9 @@
         "amber_01",
         "void_08"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_01"
+      ],
       "decoyGroups": [
         "amber_01"
       ],
@@ -6211,15 +6820,17 @@
       ]
     },
     "오징어": {
-      "groups": [
-        "surf_07"
-      ],
+      "groups": [],
       "backupGroups": [
         "amber_02"
       ],
-      "trueConflictGroups": [],
-      "decoyGroups": [
+      "trueConflictGroups": [
+        "amber_01",
         "amber_02",
+        "amber_03",
+        "surf_07"
+      ],
+      "decoyGroups": [
         "amber_03",
         "moss_11",
         "surf_15"
@@ -6231,7 +6842,9 @@
         "문화",
         "브랜드",
         "음식",
-        "지역"
+        "지역",
+        "채소",
+        "한식"
       ]
     },
     "오징어땅콩": {
@@ -6338,7 +6951,9 @@
       "backupGroups": [
         "moss_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_05"
+      ],
       "decoyGroups": [
         "moss_05"
       ],
@@ -6463,7 +7078,9 @@
         "moss_03",
         "moss_08"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "교통",
@@ -6529,6 +7146,20 @@
         "복합어",
         "빈칸",
         "장소"
+      ]
+    },
+    "위화": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_10"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "금속",
+        "다의어",
+        "복합어",
+        "빈칸"
       ]
     },
     "유과": {
@@ -6618,7 +7249,6 @@
       "trueConflictGroups": [],
       "decoyGroups": [
         "moss_02",
-        "surf_01",
         "surf_02"
       ],
       "tags": [
@@ -6722,12 +7352,28 @@
         "지역"
       ]
     },
+    "인물": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_02"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "물",
+        "복합어",
+        "빈칸",
+        "자연"
+      ]
+    },
     "인사": {
       "groups": [],
       "backupGroups": [
         "void_06"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
       "decoyGroups": [],
       "tags": [
         "말장난",
@@ -6754,7 +7400,9 @@
         "moss_08"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01"
+      ],
       "decoyGroups": [
         "moss_03",
         "moss_12",
@@ -6762,7 +7410,10 @@
       ],
       "tags": [
         "교통",
+        "기차역",
+        "대학",
         "여행",
+        "은행",
         "지역"
       ]
     },
@@ -6951,17 +7602,22 @@
       "backupGroups": [
         "amber_07"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_09"
+      ],
       "decoyGroups": [
         "amber_07"
       ],
       "tags": [
         "다의어",
         "동작",
+        "말장난",
+        "모음",
         "성씨",
         "신체",
         "자연",
-        "추상"
+        "추상",
+        "한글"
       ]
     },
     "장난": {
@@ -6971,7 +7627,10 @@
         "void_11"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_02",
+        "void_06"
+      ],
       "decoyGroups": [
         "amber_08",
         "void_01",
@@ -6981,11 +7640,14 @@
         "다의어",
         "동작",
         "말장난",
+        "물",
         "복합어",
         "빈칸",
         "언어",
         "음식",
-        "자연"
+        "자연",
+        "한글",
+        "회문"
       ]
     },
     "재미": {
@@ -7006,7 +7668,9 @@
       "backupGroups": [
         "moss_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -7143,7 +7807,10 @@
         "moss_16"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01",
+        "moss_02"
+      ],
       "decoyGroups": [
         "moss_03",
         "moss_13",
@@ -7151,9 +7818,14 @@
       ],
       "tags": [
         "교통",
+        "기차역",
+        "다의어",
+        "대학",
         "문화",
         "바다",
+        "브랜드",
         "여행",
+        "은행",
         "자연",
         "지역"
       ]
@@ -7307,7 +7979,9 @@
       "backupGroups": [
         "void_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "물",
@@ -7342,7 +8016,9 @@
       "backupGroups": [
         "amber_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -7392,19 +8068,28 @@
       ]
     },
     "직업": {
-      "groups": [
-        "surf_01"
-      ],
+      "groups": [],
       "backupGroups": [],
       "trueConflictGroups": [],
       "decoyGroups": [
         "surf_02",
         "void_05"
       ],
+      "tags": []
+    },
+    "진": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
+      "decoyGroups": [],
       "tags": [
         "다의어",
-        "문화",
-        "영화"
+        "동물",
+        "브랜드",
+        "음식",
+        "지역"
       ]
     },
     "진도": {
@@ -7435,7 +8120,9 @@
       "backupGroups": [
         "surf_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -7457,16 +8144,35 @@
         "자연"
       ]
     },
+    "짓": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "surf_05"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "복합어",
+        "빈칸",
+        "신체"
+      ]
+    },
     "짜장": {
       "groups": [
         "amber_13"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_02"
+      ],
       "decoyGroups": [],
       "tags": [
+        "다의어",
+        "동물",
+        "브랜드",
         "음식",
-        "중식"
+        "중식",
+        "지역"
       ]
     },
     "짬뽕": {
@@ -7512,6 +8218,19 @@
         "성씨",
         "신체",
         "자연"
+      ]
+    },
+    "차기": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_06"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "말장난",
+        "한글",
+        "회문"
       ]
     },
     "착수": {
@@ -7565,7 +8284,9 @@
         "amber_03",
         "amber_16"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -7588,12 +8309,28 @@
         "장소"
       ]
     },
+    "천안아산": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "moss_03"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "기차역",
+        "대학",
+        "은행",
+        "지역"
+      ]
+    },
     "청국장": {
       "groups": [],
       "backupGroups": [
         "amber_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -7633,13 +8370,18 @@
         "moss_08"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01"
+      ],
       "decoyGroups": [
         "moss_03"
       ],
       "tags": [
         "교통",
+        "기차역",
+        "대학",
         "여행",
+        "은행",
         "지역"
       ]
     },
@@ -7742,6 +8484,21 @@
         "음식",
         "채소",
         "한식"
+      ]
+    },
+    "추노": {
+      "groups": [],
+      "backupGroups": [
+        "surf_07"
+      ],
+      "trueConflictGroups": [
+        "surf_07"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "드라마",
+        "문화"
       ]
     },
     "출발": {
@@ -7899,14 +8656,32 @@
         "amber_15"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_03"
+      ],
       "decoyGroups": [
         "amber_16"
       ],
       "tags": [
+        "다의어",
         "음식",
         "채소",
         "한식"
+      ]
+    },
+    "킹덤": {
+      "groups": [],
+      "backupGroups": [
+        "surf_07"
+      ],
+      "trueConflictGroups": [
+        "surf_07"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "드라마",
+        "문화"
       ]
     },
     "타조": {
@@ -7948,19 +8723,6 @@
         "지역"
       ]
     },
-    "태양": {
-      "groups": [
-        "surf_07"
-      ],
-      "backupGroups": [],
-      "trueConflictGroups": [],
-      "decoyGroups": [],
-      "tags": [
-        "다의어",
-        "드라마",
-        "문화"
-      ]
-    },
     "태평양": {
       "groups": [],
       "backupGroups": [
@@ -7977,9 +8739,7 @@
       ]
     },
     "택시": {
-      "groups": [
-        "surf_01"
-      ],
+      "groups": [],
       "backupGroups": [
         "surf_15"
       ],
@@ -7992,8 +8752,6 @@
       "tags": [
         "다의어",
         "동작",
-        "문화",
-        "영화",
         "추상"
       ]
     },
@@ -8041,7 +8799,9 @@
       "backupGroups": [
         "surf_05"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
@@ -8120,11 +8880,18 @@
     "파": {
       "groups": [],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "amber_01"
+      ],
       "decoyGroups": [
         "amber_01"
       ],
-      "tags": []
+      "tags": [
+        "다의어",
+        "음식",
+        "채소",
+        "한식"
+      ]
     },
     "파도": {
       "groups": [],
@@ -8167,6 +8934,21 @@
         "한글"
       ]
     },
+    "파묘": {
+      "groups": [],
+      "backupGroups": [
+        "surf_01"
+      ],
+      "trueConflictGroups": [
+        "surf_01"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "문화",
+        "영화"
+      ]
+    },
     "파채": {
       "groups": [],
       "backupGroups": [
@@ -8183,11 +8965,17 @@
     "판": {
       "groups": [],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_09"
+      ],
       "decoyGroups": [
         "amber_08"
       ],
-      "tags": []
+      "tags": [
+        "말장난",
+        "모음",
+        "한글"
+      ]
     },
     "판매": {
       "groups": [],
@@ -8293,7 +9081,9 @@
       "backupGroups": [
         "moss_03"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "기차역",
@@ -8316,6 +9106,20 @@
         "복합어",
         "빈칸",
         "장소"
+      ]
+    },
+    "피로": {
+      "groups": [],
+      "backupGroups": [],
+      "trueConflictGroups": [
+        "void_10"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "금속",
+        "다의어",
+        "복합어",
+        "빈칸"
       ]
     },
     "피아노": {
@@ -8446,7 +9250,9 @@
       "backupGroups": [
         "moss_01"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "기차역",
@@ -8460,7 +9266,9 @@
       "backupGroups": [
         "moss_04"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "moss_04"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -8500,16 +9308,10 @@
       "groups": [
         "moss_13"
       ],
-      "backupGroups": [
-        "surf_01"
-      ],
+      "backupGroups": [],
       "trueConflictGroups": [],
-      "decoyGroups": [
-        "surf_01"
-      ],
+      "decoyGroups": [],
       "tags": [
-        "다의어",
-        "문화",
         "바다",
         "여행",
         "영화",
@@ -8710,6 +9512,21 @@
         "전통"
       ]
     },
+    "환혼": {
+      "groups": [],
+      "backupGroups": [
+        "surf_07"
+      ],
+      "trueConflictGroups": [
+        "surf_07"
+      ],
+      "decoyGroups": [],
+      "tags": [
+        "다의어",
+        "드라마",
+        "문화"
+      ]
+    },
     "황금": {
       "groups": [],
       "backupGroups": [
@@ -8772,7 +9589,6 @@
       "trueConflictGroups": [],
       "decoyGroups": [
         "moss_02",
-        "surf_01",
         "surf_02",
         "void_12"
       ],

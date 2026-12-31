@@ -3,6 +3,11 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **64개 그룹 `trueConflictWords` 복구 + `void_06` 역순 단어 자동 차단 (`박수↔수박`, `장난↔난장` 해결):**
+  - 64개 그룹 확장 과정에서 누락됐던 `trueConflictWords`를 전면 복구 (`amber_01~05`, `moss_01~05`, `surf_01/05/07`, `void_01~06/09/10`)
+  - `moss_04`(백화점) `대구→갤러리아`, `surf_01`(천만 영화) 단일 명사 제목 전체(`괴물, 명량, 베테랑, 암살`), `surf_07`(드라마) 단일 명사 제목 전체(`도깨비, 시그널, 미생, 무빙`) 재적용
+  - `generate-puzzles.mjs` `checkTrueConflictWords()`에 **`void_06` 역순 단어 자동 검사** 추가 → 규칙 충돌 `6,750` + 중복정답 **`3,531`**조합 자동 탈락
+  - 30일치 퍼즐(`gen_001`~`gen_030`) 재생성 및 `minigame-templates.json` 보강 (`sync-puzzles.mjs` 경고 0개 통과)
 - **한 달치(30일) 퍼즐 업데이트 완료 (64개 그룹 / 680단어 기반):**
   - 확장된 `groups-pool.json`(Amber 16 / Moss 16 / Surf 16 / Void 16)에서 `build-word-labels.mjs` → `generate-puzzles.mjs --count=30 --maxReuse=3 --maxOverlap=1 --minScore=0` → `sync-puzzles.mjs` 파이프라인 실행
   - 65,536조합 탐색 → 규칙 충돌 6,761 탈락 → **상위 30개 퍼즐 (`gen_001`~`gen_030`) + `classic_001` = 총 31개 플레이 가능**

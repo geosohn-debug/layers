@@ -21,7 +21,7 @@ const TARGET_COUNT = Number(args.count || 10);
 const MAX_GROUP_REUSE = Number(args.maxReuse || 2);
 const MAX_GROUP_OVERLAP = args.maxOverlap !== undefined ? Number(args.maxOverlap) : 1;
 const ALLOW_BACKUP_SWAP = args.noSwap ? false : true;
-const MIN_DECOY_SCORE = Number(args.minScore || 6);
+const MIN_DECOY_SCORE = args.minScore !== undefined ? Number(args.minScore) : 6;
 
 // -----------------------------
 // 한글 유니코드 유틸
@@ -51,6 +51,11 @@ function isHangulWord(word) {
 function isAllVowelA(word) {
   if (!isHangulWord(word)) return false;
   return [...word].every((ch) => decomposeChar(ch)?.jungChar === "ㅏ");
+}
+
+function isAllVowelO(word) {
+  if (!isHangulWord(word)) return false;
+  return [...word].every((ch) => decomposeChar(ch)?.jungChar === "ㅗ");
 }
 
 function isTwoCharNoBatchim(word) {
@@ -96,13 +101,9 @@ const RULE_VALIDATORS = {
     label: "받침이 전혀 없는 두 글자 말",
     check: isTwoCharNoBatchim
   },
-  void_11: {
-    label: "모든 글자의 받침이 'ㅇ'인 두 글자 말",
-    check: isTwoCharAllJongO
-  },
-  void_12: {
-    label: "첫 글자와 끝 글자가 같은 세 글자 말",
-    check: isThreeCharSameEnds
+  void_09: {
+    label: "모든 글자의 모음이 'ㅗ'",
+    check: isAllVowelO
   }
 };
 
@@ -200,6 +201,11 @@ let WORD_LABEL_INDEX = {};
 
 function checkTrueConflictWords(groups) {
   const conflicts = [];
+  const void06 = groups.find((g) => g.id === "void_06");
+  const void06Reversed = void06
+    ? new Set(void06.words.map((w) => Array.from(w).reverse().join("")))
+    : new Set();
+
   for (let i = 0; i < groups.length; i++) {
     for (let j = 0; j < groups.length; j++) {
       if (i === j) continue;
@@ -209,6 +215,10 @@ function checkTrueConflictWords(groups) {
       for (const w of gA.words) {
         if (forbidden.has(w)) {
           conflicts.push(`${w}(${gA.id} ∈ ${gB.id}의 중복정답)`);
+          continue;
+        }
+        if (gB.id === "void_06" && void06Reversed.has(w)) {
+          conflicts.push(`${w}(${gA.id} ↔ void_06 역순 단어)`);
           continue;
         }
         const label = WORD_LABEL_INDEX[w];
@@ -426,9 +436,14 @@ function main() {
     4: activeGroups.filter((g) => g.difficulty === 4)
   };
 
+  const totalWordPool = activeGroups.reduce(
+    (sum, g) => sum + g.words.length + (g.backupWords?.length || 0),
+    0
+  );
   console.log(
     `[풀 현황] 활성 그룹 총 ${activeGroups.length}개 ` +
-      `(Amber ${byTier[1].length} / Moss ${byTier[2].length} / Surf ${byTier[3].length} / Void ${byTier[4].length})`
+      `(Amber ${byTier[1].length} / Moss ${byTier[2].length} / Surf ${byTier[3].length} / Void ${byTier[4].length}) ` +
+      `| 총 확보 단어 ${totalWordPool}개(코어+백업)`
   );
 
   const candidates = [];
