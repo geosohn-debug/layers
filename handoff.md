@@ -3,6 +3,12 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **Supabase 연동 완료 (`kr-layers`, 리전 `ap-northeast-2` 서울, ref `htcrikhqsjituqfuhogz`):**
+  - DB 테이블·RLS·뷰 구축: `public.puzzle_scores`(랭킹·통계, `anon` SELECT/INSERT), `public.puzzle_stats_view`(`security_invoker = true`), `public.puzzle_feedback`(설문 자동 수집, `anon` INSERT 전용)
+  - 프런트엔드 연동 (`supabase-config.js`, `index.html`, `style.css`, `app.js`):
+    - **6. 실시간 랭킹보드:** 클리어 후 닉네임 입력·등록 → 통계 모달(`📊`)에서 현재 퍼즐 TOP 10 확인
+    - **7. 전체 플레이어 통계:** `puzzle_stats_view` 기반 도전 수, 클리어율, 평균 오답, 평균 시간
+    - **설문란 자동 수집:** `피드백 저장 및 복사` 클릭 시 `puzzle_feedback` 테이블 자동 저장 + 로컬 저장 + 클립보드 복사
 - **업적 배지 8종 · 통계 대시보드 · 클리어 타이머 · 다크 모드 · 효과음 토글 추가 (`index.html`, `style.css`, `app.js`):**
   - **업적 배지 8종:** `첫 클리어`, `3연승`, `7연승`, `무실수 퍼펙트`, `노힌트 마스터`, `가로세로 원샷`, `스피드 러너(3분)`, `전 퍼즐 제패`
   - **통계 모달 (`📊`):** 총 클리어, 승률, 현재/최장 연승, 평균/최단 시간, 오답 횟수 분포 막대 그래프(`0~3오답`, `실패`), 업적 배지 진열장

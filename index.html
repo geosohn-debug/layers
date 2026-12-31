@@ -81,6 +81,15 @@
           <button type="button" class="btn btn-primary" id="next-puzzle-result-btn">다음 퍼즐 풀기 ›</button>
         </div>
 
+        <div class="lb-submit-box hidden" id="lb-submit-box">
+          <span class="lb-submit-label">실시간 랭킹 등록</span>
+          <div class="lb-submit-row">
+            <input type="text" id="lb-nickname-input" class="text-input text-input-sm" placeholder="닉네임 (최대 16자)" maxlength="16">
+            <button type="button" class="btn btn-primary btn-sm" id="lb-submit-btn">등록</button>
+          </div>
+          <div class="feedback" id="lb-submit-feedback" role="status" aria-live="polite"></div>
+        </div>
+
         <section class="survey-box" id="survey-box" aria-label="퍼즐 평가 설문">
           <h4 class="survey-title">이 퍼즐은 어떠셨나요?</h4>
           <p class="survey-sub">별점과 간단한 의견을 남겨주시면 다음 퍼즐 난이도·주제 개선에 반영합니다.</p>
@@ -304,7 +313,15 @@
       <h3 class="stats-section-title">업적 배지</h3>
       <div class="badges-grid" id="badges-grid"></div>
 
-      <p class="stats-note">실시간 전체 랭킹·통계는 Supabase 연동 후 자동으로 활성화됩니다.</p>
+      <h3 class="stats-section-title">현재 퍼즐 전체 통계</h3>
+      <div class="global-stats-grid" id="global-stats-grid">
+        <p class="lb-empty">불러오는 중...</p>
+      </div>
+
+      <h3 class="stats-section-title">현재 퍼즐 실시간 TOP 10</h3>
+      <div class="leaderboard-list" id="leaderboard-list">
+        <p class="lb-empty">불러오는 중...</p>
+      </div>
     </div>
   </div>
 
@@ -380,6 +397,7 @@
     </div>
   </div>
 
+  <script src="supabase-config.js"></script>
   <script src="puzzle-archive.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>

@@ -267,6 +267,140 @@
   const STORAGE_KEY_ONBOARDING = "kr_layers_onboarding_seen_v1";
   const STORAGE_KEY_SURVEY = "kr_layers_survey_v1";
   const STORAGE_KEY_PREFS = "kr_layers_prefs_v1";
+  const STORAGE_KEY_NICKNAME = "kr_layers_nickname_v1";
+
+  function getSupabaseConfig() {
+    const cfg = window.SUPABASE_CONFIG;
+    if (!cfg || !cfg.url || !cfg.publishableKey) return null;
+    return cfg;
+  }
+
+  async function supabaseRequest(path, options = {}) {
+    const cfg = getSupabaseConfig();
+    if (!cfg) return null;
+    const headers = Object.assign(
+      {
+        apikey: cfg.publishableKey,
+        "Content-Type": "application/json"
+      },
+      options.headers || {}
+    );
+    const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
+      ...options,
+      headers
+    });
+    if (!res.ok) {
+      throw new Error(`Supabase HTTP ${res.status}`);
+    }
+    if (res.status === 204) return null;
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  }
+
+  async function loadGlobalStatsAndLeaderboard() {
+    const gWrap = $("global-stats-grid");
+    const lWrap = $("leaderboard-list");
+    if (!gWrap || !lWrap) return;
+
+    if (!getSupabaseConfig()) {
+      gWrap.innerHTML = `<p class="lb-empty">Supabase 설정이 필요합니다.</p>`;
+      lWrap.innerHTML = `<p class="lb-empty">Supabase 설정이 필요합니다.</p>`;
+      return;
+    }
+
+    const pid = encodeURIComponent(DATA.id || DATA.date);
+    gWrap.innerHTML = `<p class="lb-empty">불러오는 중...</p>`;
+    lWrap.innerHTML = `<p class="lb-empty">불러오는 중...</p>`;
+
+    try {
+      const [statsRows, scoreRows] = await Promise.all([
+        supabaseRequest(`puzzle_stats_view?puzzle_id=eq.${pid}&select=*`),
+        supabaseRequest(`puzzle_scores?puzzle_id=eq.${pid}&status=eq.won&order=mistakes.asc,elapsed_sec.asc&limit=10&select=nickname,mistakes,elapsed_sec,used_hint`)
+      ]);
+
+      const st = Array.isArray(statsRows) && statsRows[0] ? statsRows[0] : null;
+      if (!st) {
+        gWrap.innerHTML = `<p class="lb-empty" style="grid-column:1/-1;">아직 등록된 기록이 없습니다. 첫 번째 기록을 남겨보세요!</p>`;
+      } else {
+        const items = [
+          { label: "도전 수", value: `${st.total_attempts}회` },
+          { label: "클리어율", value: `${st.clear_rate ?? 0}%` },
+          { label: "평균 오답", value: `${st.avg_mistakes ?? "-"}` },
+          { label: "평균 시간", value: st.avg_elapsed_sec ? formatDuration(st.avg_elapsed_sec) : "-" }
+        ];
+        gWrap.innerHTML = items
+          .map((i) => `<div class="kpi-tile"><span class="kpi-value">${i.value}</span><span class="kpi-label">${i.label}</span></div>`)
+          .join("");
+      }
+
+      if (!Array.isArray(scoreRows) || scoreRows.length === 0) {
+        lWrap.innerHTML = `<p class="lb-empty">아직 랭킹이 비어 있습니다. 클리어 후 등록해 보세요!</p>`;
+      } else {
+        lWrap.innerHTML = "";
+        scoreRows.forEach((row, idx) => {
+          const el = document.createElement("div");
+          el.className = "lb-row";
+          const rank = document.createElement("span");
+          rank.className = "lb-rank";
+          rank.textContent = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : String(idx + 1);
+          const name = document.createElement("span");
+          name.className = "lb-name";
+          name.textContent = row.nickname || "익명";
+          const meta = document.createElement("span");
+          meta.className = "lb-meta";
+          meta.textContent = `오답 ${row.mistakes} · ${formatDuration(row.elapsed_sec)}${row.used_hint ? " · 힌트" : ""}`;
+          el.appendChild(rank);
+          el.appendChild(name);
+          el.appendChild(meta);
+          lWrap.appendChild(el);
+        });
+      }
+    } catch (_) {
+      gWrap.innerHTML = `<p class="lb-empty" style="grid-column:1/-1;">전체 통계를 불러오지 못했습니다.</p>`;
+      lWrap.innerHTML = `<p class="lb-empty">랭킹을 불러오지 못했습니다.</p>`;
+    }
+  }
+
+  async function submitLeaderboardScore() {
+    const input = $("lb-nickname-input");
+    const btn = $("lb-submit-btn");
+    if (!input || !btn) return;
+    if (state.daily.final.status !== "won") return;
+
+    const nickname = HangulUtil.normalize(input.value).slice(0, 16);
+    if (!nickname) {
+      setFeedback("lb-submit-feedback", "닉네임을 입력해 주세요.", "warning");
+      return;
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY_NICKNAME, nickname);
+    } catch (_) {
+      // ignore
+    }
+
+    btn.disabled = true;
+    try {
+      await supabaseRequest("puzzle_scores", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({
+          puzzle_id: DATA.id || DATA.date,
+          nickname,
+          status: "won",
+          mistakes: Math.min(10, Math.max(0, Number(state.daily.final.mistakes) || 0)),
+          elapsed_sec: Math.min(86400, Math.max(1, Math.floor(Number(state.daily.elapsedSec) || 1))),
+          used_hint: Boolean(state.daily.usedAnyHint)
+        })
+      });
+      state.daily.final.submittedLeaderboard = true;
+      saveDaily();
+      setFeedback("lb-submit-feedback", `"${nickname}" 기록이 실시간 랭킹에 등록되었습니다!`, "success");
+    } catch (_) {
+      btn.disabled = false;
+      setFeedback("lb-submit-feedback", "랭킹 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.", "error");
+    }
+  }
 
   const BADGE_DEFS = [
     { id: "first_clear", icon: "🎉", name: "첫 클리어", desc: "첫 퍼즐 해결" },
@@ -1937,6 +2071,26 @@
 
     const resultPanel = $("final-result-panel");
     resultPanel.classList.toggle("hidden", !isGameOver);
+    const lbBox = $("lb-submit-box");
+    if (lbBox) {
+      const showLb = finalState.status === "won" && Boolean(getSupabaseConfig());
+      lbBox.classList.toggle("hidden", !showLb);
+      if (showLb) {
+        const nickInput = $("lb-nickname-input");
+        const lbBtn = $("lb-submit-btn");
+        if (nickInput && !nickInput.value) {
+          try {
+            nickInput.value = localStorage.getItem(STORAGE_KEY_NICKNAME) || "";
+          } catch (_) {
+            // ignore
+          }
+        }
+        if (lbBtn) lbBtn.disabled = Boolean(finalState.submittedLeaderboard);
+        if (finalState.submittedLeaderboard) {
+          setFeedback("lb-submit-feedback", "이미 실시간 랭킹에 등록된 기록입니다.", "success");
+        }
+      }
+    }
     if (finalState.status === "won") {
       $("final-result-title").textContent = "축하합니다! 오늘의 Layers를 클리어했습니다!";
       $("final-result-desc").textContent = `오답 ${finalState.mistakes}회 · 현재 연승 ${state.stats.streak}일 · 누적 클리어 ${state.stats.clears}회`;
@@ -2427,6 +2581,25 @@
       // ignore
     }
 
+    let remoteSaved = false;
+    if (getSupabaseConfig()) {
+      try {
+        await supabaseRequest("puzzle_feedback", {
+          method: "POST",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({
+            puzzle_id: key,
+            rating: surveyState.rating > 0 ? surveyState.rating : null,
+            tags: surveyState.tags.slice(),
+            comment: comment.slice(0, 400)
+          })
+        });
+        remoteSaved = true;
+      } catch (_) {
+        remoteSaved = false;
+      }
+    }
+
     const starsText = surveyState.rating > 0
       ? "★".repeat(surveyState.rating) + "☆".repeat(5 - surveyState.rating) + ` (${surveyState.rating}/5)`
       : "미선택";
@@ -2443,9 +2616,21 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
       }
-      setFeedback("survey-feedback", "저장 및 복사 완료! 카톡/메시지에 붙여넣어 전달해 주세요.", "success");
+      setFeedback(
+        "survey-feedback",
+        remoteSaved
+          ? "피드백이 서버에 전송되었고 클립보드에도 복사되었습니다. 감사합니다!"
+          : "저장 및 복사 완료! 카톡/메시지에 붙여넣어 전달해 주세요.",
+        "success"
+      );
     } catch (_) {
-      setFeedback("survey-feedback", "이 기기에 저장되었습니다. (자동 복사는 브라우저 권한으로 차단됨)", "success");
+      setFeedback(
+        "survey-feedback",
+        remoteSaved
+          ? "피드백이 서버에 성공적으로 전송되었습니다. 감사합니다!"
+          : "이 기기에 저장되었습니다. (자동 복사는 브라우저 권한으로 차단됨)",
+        "success"
+      );
     }
   }
 
@@ -2613,8 +2798,11 @@
       statsOpenBtn.addEventListener("click", () => {
         renderStatsModal();
         statsModal.classList.remove("hidden");
+        loadGlobalStatsAndLeaderboard();
       });
     }
+    const lbSubmitBtn = $("lb-submit-btn");
+    if (lbSubmitBtn) lbSubmitBtn.addEventListener("click", submitLeaderboardScore);
     if (statsCloseBtn && statsModal) {
       statsCloseBtn.addEventListener("click", () => statsModal.classList.add("hidden"));
     }
