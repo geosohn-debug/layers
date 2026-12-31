@@ -178,7 +178,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_002",
-    "revision": "rev_f10c1b67",
+    "revision": "rev_7d5b7fba",
     "date": "2026-12-31",
     "score": 39,
     "sharedTags": [
@@ -280,10 +280,10 @@ window.PUZZLE_ARCHIVE = [
           },
           {
             "words": [
-              "음□",
+              "최□",
               "성□",
               "□기",
-              "□당포"
+              "음□회"
             ],
             "common": "악",
             "hint": "2번째 글자"
