@@ -3,6 +3,7 @@
 - **GitHub 저장소:** `https://github.com/geosohn-debug/layers` (`main` 브랜치, 루트에 `kr-hiddenlayer-web/` 파일 배치)
 
 ## [완료한 작업]
+- **`void_11`(앞에 '말') `말장난` 중복 정답 차단:** `void_11.trueConflictWords`에 `장난`, `다툼`, `실수`, `솜씨` 추가 → 중복정답 탈락 `3,531` → **`3,786`조합**으로 강화, 30일치 퍼즐 재생성 및 `중앙`/`조선` 템플릿 보강
 - **자동 QA 검증기(`verify-all.mjs`) 및 검수 리포트(`qa-report.md`) 추가:**
   - 구조/중복/`trueConflictWords`/`void_06` 역순/힌트 누락/예문(`___`)/`2,2,2,3` 비율 전수 검사 + `commonChar` 완성 단어 30초 눈검수 목록 자동 생성
   - 국립국어원 API 키(`KRDICT_API_KEY`)는 선택 사항으로 지원 (설정 시 사전 등재 여부 자동 검증)

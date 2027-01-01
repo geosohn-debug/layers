@@ -2280,7 +2280,13 @@
         "싸움",
         "웃음"
       ],
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "trueConflictWords": [
+        "장난",
+        "다툼",
+        "실수",
+        "솜씨"
+      ]
     },
     {
       "id": "void_12",

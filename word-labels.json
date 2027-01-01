@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-31T06:10:43.577Z",
+  "generatedAt": "2027-01-01T02:01:52.160Z",
   "note": "groups-pool.json 기반 단어 단위 다중 분류 역인덱스. 수동으로 extraTags를 추가해 의미를 보강할 수 있으며, build-word-labels.mjs 재실행 시 extraTags는 보존됩니다.",
   "stats": {
     "totalWords": 625,
@@ -2411,7 +2411,9 @@
         "void_11"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_11"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -5435,7 +5437,9 @@
         "void_11"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_11"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -6046,7 +6050,9 @@
         "void_11"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_11"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
@@ -7629,7 +7635,8 @@
       "backupGroups": [],
       "trueConflictGroups": [
         "void_02",
-        "void_06"
+        "void_06",
+        "void_11"
       ],
       "decoyGroups": [
         "amber_08",
