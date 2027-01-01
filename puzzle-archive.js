@@ -178,45 +178,45 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_002",
-    "revision": "rev_7d5b7fba",
+    "revision": "rev_11003945",
     "date": "2026-12-31",
-    "score": 39,
+    "score": 37,
     "sharedTags": [
-      "자연",
-      "다의어",
-      "말장난"
+      "동물",
+      "빈칸",
+      "복합어"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "솜씨",
-        "hint": "손이나 몸을 써서 무언가를 잘 해내는 재주",
+        "unlockWord": "영화",
+        "hint": "스크린에 상영되는 이야기 영상 작품",
         "rounds": [
           {
-            "answer": "솜씨"
+            "answer": "영화"
           }
         ]
       },
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "지리",
+        "unlockWord": "독수리",
         "rounds": [
           {
-            "answer": "지리",
-            "chosung": "ㅈㄹ",
-            "hint": "땅의 생김새와 지역 특성을 다루는 학문"
+            "answer": "독수리",
+            "chosung": "ㄷㅅㄹ",
+            "hint": "넓은 날개로 높이 날아다니는 대형 맹금류"
           }
         ]
       },
       "crossword": {
         "title": "미니 가로세로",
         "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 4,
+        "rows": 3,
         "cols": 3,
         "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "테니스",
+        "unlockWord": "너구리",
         "clues": [
           {
             "id": "across-target",
@@ -224,20 +224,20 @@ window.PUZZLE_ARCHIVE = [
             "number": 1,
             "row": 1,
             "col": 0,
-            "answer": "테니스",
-            "hint": "라켓으로 공을 넘겨 치는 구기 종목",
+            "answer": "너구리",
+            "hint": "얼굴에 검은 무늬가 있는 야행성 포유류 동물",
             "isUnlockTarget": true
           },
           {
             "id": "down-1",
             "direction": "down",
             "number": 1,
-            "row": 1,
+            "row": 0,
             "col": 0,
-            "answer": "테두리",
-            "hint": "물건의 바깥쪽 가장자리 선",
+            "answer": "비너스",
+            "hint": "로마 신화의 사랑과 미의 여신",
             "isUnlockTarget": false,
-            "example": "사진 둘레에 흰 ___를 둘러 꾸몄다."
+            "example": "미술관에서 아름다운 ___ 석상을 감상했다."
           },
           {
             "id": "down-2",
@@ -245,10 +245,10 @@ window.PUZZLE_ARCHIVE = [
             "number": 2,
             "row": 0,
             "col": 1,
-            "answer": "모니터",
-            "hint": "컴퓨터 화면을 보여 주는 장치",
+            "answer": "지구본",
+            "hint": "지구의 모습을 공 모양으로 줄여 만든 모형",
             "isUnlockTarget": false,
-            "example": "듀얼 ___를 쓰니 작업이 훨씬 편하다."
+            "example": "책상 위 ___을 돌리며 세계 여러 나라를 찾아보았다."
           },
           {
             "id": "down-3",
@@ -256,36 +256,36 @@ window.PUZZLE_ARCHIVE = [
             "number": 3,
             "row": 0,
             "col": 2,
-            "answer": "버스",
-            "hint": "노선을 따라 여럿이 타는 대중교통",
+            "answer": "요리사",
+            "hint": "음식을 전문적으로 만드는 직업",
             "isUnlockTarget": false,
-            "example": "정류장에서 10분 기다려 ___를 탔다."
+            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
           }
         ]
       },
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "설악",
+        "unlockWord": "심리",
         "rounds": [
           {
             "words": [
-              "전□",
-              "소□",
-              "건□",
-              "□명서"
+              "중□",
+              "□장",
+              "관□",
+              "□부름"
             ],
-            "common": "설",
+            "common": "심",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "최□",
-              "성□",
-              "□기",
-              "음□회"
+              "유□",
+              "소□",
+              "머□",
+              "□본끈"
             ],
-            "common": "악",
+            "common": "리",
             "hint": "2번째 글자"
           }
         ]
@@ -294,59 +294,59 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "피아노",
-        "hint": "흰 건반과 검은 건반을 눌러 연주하는 악기"
+        "unlockWord": "호랑이",
+        "hint": "몸에 검은 줄무늬가 있는 큰 고양이과 맹수"
       }
     },
     "finalBoard": {
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_07",
+          "groupId": "amber_02",
           "difficulty": 1,
-          "theme": "흔한 성씨이면서 다른 뜻이 있는 말",
+          "theme": "대표 라면 이름의 키워드",
           "color": "yellow",
           "words": [
-            "강",
-            "배",
-            "차",
-            "박"
+            "너구리",
+            "참깨",
+            "안성",
+            "육개장"
           ]
         },
         {
-          "groupId": "moss_15",
+          "groupId": "moss_05",
           "difficulty": 2,
-          "theme": "국내 대표 국립공원·산 이름",
+          "theme": "프로야구(KBO) 구단 상징 동물",
           "color": "green",
           "words": [
-            "설악",
-            "지리",
-            "한라",
-            "북한"
+            "호랑이",
+            "사자",
+            "곰",
+            "독수리"
           ]
         },
         {
-          "groupId": "surf_14",
+          "groupId": "surf_04",
           "difficulty": 3,
-          "theme": "'치다'와 함께 자주 쓰는 말 (다의 동사)",
+          "theme": "뒤에 '관'을 붙여 시설이 되는 말",
           "color": "blue",
           "words": [
-            "피아노",
-            "박수",
-            "테니스",
-            "장난"
+            "미술",
+            "도서",
+            "영화",
+            "과학"
           ]
         },
         {
-          "groupId": "void_11",
+          "groupId": "void_13",
           "difficulty": 4,
-          "theme": "앞에 '말'을 붙일 수 있는 말 (언어·동물 혼합)",
+          "theme": "뒤에 '학'을 붙이면 학문이 되는 말",
           "color": "purple",
           "words": [
-            "다툼",
-            "밥",
-            "실수",
-            "솜씨"
+            "심리",
+            "생물",
+            "물리",
+            "경제"
           ]
         }
       ]
@@ -530,184 +530,8 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_004",
-    "revision": "rev_11003945",
+    "revision": "rev_eb1690ea",
     "date": "2027-01-02",
-    "score": 37,
-    "sharedTags": [
-      "동물",
-      "빈칸",
-      "복합어"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "영화",
-        "hint": "스크린에 상영되는 이야기 영상 작품",
-        "rounds": [
-          {
-            "answer": "영화"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "독수리",
-        "rounds": [
-          {
-            "answer": "독수리",
-            "chosung": "ㄷㅅㄹ",
-            "hint": "넓은 날개로 높이 날아다니는 대형 맹금류"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 3,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "너구리",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "너구리",
-            "hint": "얼굴에 검은 무늬가 있는 야행성 포유류 동물",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 0,
-            "col": 0,
-            "answer": "비너스",
-            "hint": "로마 신화의 사랑과 미의 여신",
-            "isUnlockTarget": false,
-            "example": "미술관에서 아름다운 ___ 석상을 감상했다."
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 0,
-            "col": 1,
-            "answer": "지구본",
-            "hint": "지구의 모습을 공 모양으로 줄여 만든 모형",
-            "isUnlockTarget": false,
-            "example": "책상 위 ___을 돌리며 세계 여러 나라를 찾아보았다."
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "요리사",
-            "hint": "음식을 전문적으로 만드는 직업",
-            "isUnlockTarget": false,
-            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "심리",
-        "rounds": [
-          {
-            "words": [
-              "중□",
-              "□장",
-              "관□",
-              "□부름"
-            ],
-            "common": "심",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "유□",
-              "소□",
-              "머□",
-              "□본끈"
-            ],
-            "common": "리",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "호랑이",
-        "hint": "몸에 검은 줄무늬가 있는 큰 고양이과 맹수"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_02",
-          "difficulty": 1,
-          "theme": "대표 라면 이름의 키워드",
-          "color": "yellow",
-          "words": [
-            "너구리",
-            "참깨",
-            "안성",
-            "육개장"
-          ]
-        },
-        {
-          "groupId": "moss_05",
-          "difficulty": 2,
-          "theme": "프로야구(KBO) 구단 상징 동물",
-          "color": "green",
-          "words": [
-            "호랑이",
-            "사자",
-            "곰",
-            "독수리"
-          ]
-        },
-        {
-          "groupId": "surf_04",
-          "difficulty": 3,
-          "theme": "뒤에 '관'을 붙여 시설이 되는 말",
-          "color": "blue",
-          "words": [
-            "미술",
-            "도서",
-            "영화",
-            "과학"
-          ]
-        },
-        {
-          "groupId": "void_13",
-          "difficulty": 4,
-          "theme": "뒤에 '학'을 붙이면 학문이 되는 말",
-          "color": "purple",
-          "words": [
-            "심리",
-            "생물",
-            "물리",
-            "경제"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_005",
-    "revision": "rev_f1661753",
-    "date": "2027-01-03",
     "score": 36,
     "sharedTags": [
       "다의어"
@@ -869,8 +693,8 @@ window.PUZZLE_ARCHIVE = [
           "theme": "앞에 '말'을 붙일 수 있는 말 (언어·동물 혼합)",
           "color": "purple",
           "words": [
-            "고기",
-            "대꾸",
+            "다툼",
+            "장난",
             "실수",
             "솜씨"
           ]
@@ -879,34 +703,36 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_006",
-    "revision": "rev_416bd688",
-    "date": "2027-01-04",
-    "score": 34,
+    "id": "gen_005",
+    "revision": "rev_3d8f8bfe",
+    "date": "2027-01-03",
+    "score": 35,
     "sharedTags": [
-      "다의어"
+      "자연",
+      "다의어",
+      "신체"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "회사",
-        "hint": "일정한 목적 아래 여러 사람이 모여 일하는 사업체",
+        "unlockWord": "싸움",
+        "hint": "의견이나 힘이 충돌해 서로 맞서 겨루는 일",
         "rounds": [
           {
-            "answer": "회사"
+            "answer": "싸움"
           }
         ]
       },
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "기업",
+        "unlockWord": "지리",
         "rounds": [
           {
-            "answer": "기업",
-            "chosung": "ㄱㅇ",
-            "hint": "재화나 서비스를 만들어 파는 경제 조직"
+            "answer": "지리",
+            "chosung": "ㅈㄹ",
+            "hint": "땅의 생김새와 지역 특성을 다루는 학문"
           }
         ]
       },
@@ -966,26 +792,26 @@ window.PUZZLE_ARCHIVE = [
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "국민",
+        "unlockWord": "설악",
         "rounds": [
           {
             "words": [
-              "한□",
-              "외□",
-              "□가",
-              "□어책"
+              "전□",
+              "소□",
+              "건□",
+              "□명서"
             ],
-            "common": "국",
+            "common": "설",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "시□",
-              "□족",
-              "주□",
-              "□속촌"
+              "최□",
+              "성□",
+              "□기",
+              "음□회"
             ],
-            "common": "민",
+            "common": "악",
             "hint": "2번째 글자"
           }
         ]
@@ -1002,27 +828,27 @@ window.PUZZLE_ARCHIVE = [
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_05",
+          "groupId": "amber_07",
           "difficulty": 1,
-          "theme": "12지신(띠)에 나오는 동물",
+          "theme": "흔한 성씨이면서 다른 뜻이 있는 말",
           "color": "yellow",
           "words": [
-            "용",
-            "뱀",
-            "말",
-            "양"
+            "강",
+            "배",
+            "차",
+            "박"
           ]
         },
         {
-          "groupId": "moss_02",
+          "groupId": "moss_15",
           "difficulty": 2,
-          "theme": "은행 이름에 들어가는 말",
+          "theme": "국내 대표 국립공원·산 이름",
           "color": "green",
           "words": [
-            "국민",
-            "기업",
-            "우리",
-            "하나"
+            "설악",
+            "지리",
+            "한라",
+            "북한"
           ]
         },
         {
@@ -1032,30 +858,30 @@ window.PUZZLE_ARCHIVE = [
           "color": "blue",
           "words": [
             "피아노",
-            "기타",
+            "박수",
             "테니스",
-            "드럼"
+            "장난"
           ]
         },
         {
-          "groupId": "void_05",
+          "groupId": "void_03",
           "difficulty": 4,
-          "theme": "뒤에 '원'을 붙이면 직업·직원이 되는 말",
+          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
           "color": "purple",
           "words": [
-            "회사",
-            "공무",
-            "은행",
-            "연구"
+            "사람",
+            "싸움",
+            "웃음",
+            "물"
           ]
         }
       ]
     }
   },
   {
-    "id": "gen_007",
+    "id": "gen_006",
     "revision": "rev_b3a04d27",
-    "date": "2027-01-05",
+    "date": "2027-01-04",
     "score": 33,
     "sharedTags": [
       "지역"
@@ -1227,35 +1053,209 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_008",
-    "revision": "rev_d5edc348",
-    "date": "2027-01-06",
-    "score": 33,
+    "id": "gen_007",
+    "revision": "rev_416bd688",
+    "date": "2027-01-05",
+    "score": 34,
     "sharedTags": [
-      "다의어",
-      "신체"
+      "다의어"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "싸움",
-        "hint": "의견이나 힘이 충돌해 서로 맞서 겨루는 일",
+        "unlockWord": "회사",
+        "hint": "일정한 목적 아래 여러 사람이 모여 일하는 사업체",
         "rounds": [
           {
-            "answer": "싸움"
+            "answer": "회사"
           }
         ]
       },
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "롯데",
+        "unlockWord": "기업",
         "rounds": [
           {
-            "answer": "롯데",
-            "chosung": "ㄹㄷ",
-            "hint": "잠실 초고층 타워와 놀이공원으로 잘 알려진 대기업"
+            "answer": "기업",
+            "chosung": "ㄱㅇ",
+            "hint": "재화나 서비스를 만들어 파는 경제 조직"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 4,
+        "cols": 3,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "테니스",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "테니스",
+            "hint": "라켓으로 공을 넘겨 치는 구기 종목",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "테두리",
+            "hint": "물건의 바깥쪽 가장자리 선",
+            "isUnlockTarget": false,
+            "example": "사진 둘레에 흰 ___를 둘러 꾸몄다."
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "모니터",
+            "hint": "컴퓨터 화면을 보여 주는 장치",
+            "isUnlockTarget": false,
+            "example": "듀얼 ___를 쓰니 작업이 훨씬 편하다."
+          },
+          {
+            "id": "down-3",
+            "direction": "down",
+            "number": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "버스",
+            "hint": "노선을 따라 여럿이 타는 대중교통",
+            "isUnlockTarget": false,
+            "example": "정류장에서 10분 기다려 ___를 탔다."
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "국민",
+        "rounds": [
+          {
+            "words": [
+              "한□",
+              "외□",
+              "□가",
+              "□어책"
+            ],
+            "common": "국",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "시□",
+              "□족",
+              "주□",
+              "□속촌"
+            ],
+            "common": "민",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "피아노",
+        "hint": "흰 건반과 검은 건반을 눌러 연주하는 악기"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_05",
+          "difficulty": 1,
+          "theme": "12지신(띠)에 나오는 동물",
+          "color": "yellow",
+          "words": [
+            "용",
+            "뱀",
+            "말",
+            "양"
+          ]
+        },
+        {
+          "groupId": "moss_02",
+          "difficulty": 2,
+          "theme": "은행 이름에 들어가는 말",
+          "color": "green",
+          "words": [
+            "국민",
+            "기업",
+            "우리",
+            "하나"
+          ]
+        },
+        {
+          "groupId": "surf_14",
+          "difficulty": 3,
+          "theme": "'치다'와 함께 자주 쓰는 말 (다의 동사)",
+          "color": "blue",
+          "words": [
+            "피아노",
+            "기타",
+            "테니스",
+            "드럼"
+          ]
+        },
+        {
+          "groupId": "void_05",
+          "difficulty": 4,
+          "theme": "뒤에 '원'을 붙이면 직업·직원이 되는 말",
+          "color": "purple",
+          "words": [
+            "회사",
+            "공무",
+            "은행",
+            "연구"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_008",
+    "revision": "rev_afc531a3",
+    "date": "2027-01-06",
+    "score": 31,
+    "sharedTags": [
+      "다의어",
+      "자연"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "롯데",
+        "hint": "유통·식품·호텔 등으로 잘 알려진 국내 대기업",
+        "rounds": [
+          {
+            "answer": "롯데"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "시험",
+        "rounds": [
+          {
+            "answer": "시험",
+            "chosung": "ㅅㅎ",
+            "hint": "실력이나 지식을 확인하기 위해 치르는 평가"
           }
         ]
       },
@@ -1315,26 +1315,26 @@ window.PUZZLE_ARCHIVE = [
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "시험",
+        "unlockWord": "지름",
         "rounds": [
           {
             "words": [
-              "도□",
-              "□간",
-              "□장",
-              "□계탑"
+              "편□",
+              "토□",
+              "□도",
+              "□하철"
             ],
-            "common": "시",
+            "common": "지",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "위□",
-              "경□",
-              "□난",
-              "보□료"
+              "이□",
+              "구□",
+              "여□",
+              "이□표"
             ],
-            "common": "험",
+            "common": "름",
             "hint": "2번째 글자"
           }
         ]
@@ -1387,15 +1387,15 @@ window.PUZZLE_ARCHIVE = [
           ]
         },
         {
-          "groupId": "void_03",
+          "groupId": "void_16",
           "difficulty": 4,
-          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
+          "theme": "뒤에 '길'을 붙일 수 있는 말",
           "color": "purple",
           "words": [
-            "사람",
-            "싸움",
-            "웃음",
-            "물"
+            "지름",
+            "산",
+            "밤",
+            "꽃"
           ]
         }
       ]
@@ -1403,7 +1403,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_009",
-    "revision": "rev_e0c006e9",
+    "revision": "rev_56ef3b51",
     "date": "2027-01-07",
     "score": 30,
     "sharedTags": [
@@ -1545,9 +1545,9 @@ window.PUZZLE_ARCHIVE = [
           "theme": "국내 대표 자동차 차종 이름",
           "color": "green",
           "words": [
-            "그랜저",
+            "쏘나타",
             "카니발",
-            "투싼",
+            "아반떼",
             "스파크"
           ]
         },
@@ -1580,7 +1580,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_010",
-    "revision": "rev_aedd800d",
+    "revision": "rev_ff80720e",
     "date": "2027-01-08",
     "score": 28,
     "sharedTags": [
@@ -1590,11 +1590,185 @@ window.PUZZLE_ARCHIVE = [
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "한화",
-        "hint": "유통·금융·야구단 등으로 잘 알려진 국내 그룹 이름",
+        "unlockWord": "주황",
+        "hint": "빨강과 노랑의 중간빛 색깔",
         "rounds": [
           {
-            "answer": "한화"
+            "answer": "주황"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "제기",
+        "rounds": [
+          {
+            "answer": "제기",
+            "chosung": "ㅈㄱ",
+            "hint": "추를 한지로 싸서 발로 차며 노는 전통 놀이 도구"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 4,
+        "cols": 3,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "테니스",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "테니스",
+            "hint": "라켓으로 공을 넘겨 치는 구기 종목",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "테두리",
+            "hint": "물건의 바깥쪽 가장자리 선",
+            "isUnlockTarget": false,
+            "example": "사진 둘레에 흰 ___를 둘러 꾸몄다."
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "모니터",
+            "hint": "컴퓨터 화면을 보여 주는 장치",
+            "isUnlockTarget": false,
+            "example": "듀얼 ___를 쓰니 작업이 훨씬 편하다."
+          },
+          {
+            "id": "down-3",
+            "direction": "down",
+            "number": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "버스",
+            "hint": "노선을 따라 여럿이 타는 대중교통",
+            "isUnlockTarget": false,
+            "example": "정류장에서 10분 기다려 ___를 탔다."
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "송이",
+        "rounds": [
+          {
+            "words": [
+              "방□",
+              "운□",
+              "□별",
+              "□아지"
+            ],
+            "common": "송",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "아□",
+              "나□",
+              "□름",
+              "□야기"
+            ],
+            "common": "이",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "피아노",
+        "hint": "흰 건반과 검은 건반을 눌러 연주하는 악기"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_08",
+          "difficulty": 1,
+          "theme": "한국 명절 전통 놀이의 도구",
+          "color": "yellow",
+          "words": [
+            "연",
+            "제기",
+            "딱지",
+            "팽이"
+          ]
+        },
+        {
+          "groupId": "moss_06",
+          "difficulty": 2,
+          "theme": "서울 지하철 1~4호선 노선색",
+          "color": "green",
+          "words": [
+            "파랑",
+            "초록",
+            "주황",
+            "하늘"
+          ]
+        },
+        {
+          "groupId": "surf_14",
+          "difficulty": 3,
+          "theme": "'치다'와 함께 자주 쓰는 말 (다의 동사)",
+          "color": "blue",
+          "words": [
+            "피아노",
+            "북",
+            "테니스",
+            "거짓말"
+          ]
+        },
+        {
+          "groupId": "void_04",
+          "difficulty": 4,
+          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
+          "color": "purple",
+          "words": [
+            "비",
+            "송이",
+            "나무",
+            "양갱"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_011",
+    "revision": "rev_b5d9f0f0",
+    "date": "2027-01-09",
+    "score": 30,
+    "sharedTags": [
+      "다의어"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "괴물",
+        "hint": "보통 사람이나 동물과 달리 무섭게 생긴 상상 속 존재",
+        "rounds": [
+          {
+            "answer": "괴물"
           }
         ]
       },
@@ -1607,180 +1781,6 @@ window.PUZZLE_ARCHIVE = [
             "answer": "대추",
             "chosung": "ㄷㅊ",
             "hint": "가을에 빨갛게 익는 달콤한 열매"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 3,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "신세계",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "신세계",
-            "hint": "완전히 새롭고 낯선 세상이나 경지",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 0,
-            "col": 0,
-            "answer": "배신감",
-            "hint": "믿었던 사람에게 속아 상처받는 마음",
-            "isUnlockTarget": false,
-            "example": "믿었던 친구가 거짓말을 해 큰 ___을 느꼈다."
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 0,
-            "col": 1,
-            "answer": "전세금",
-            "hint": "집을 전세로 빌리며 맡기는 보증금",
-            "isUnlockTarget": false,
-            "example": "계약이 끝나 집주인에게 ___을 돌려받았다."
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "기계음",
-            "hint": "기계가 돌아가며 내는 소리",
-            "isUnlockTarget": false,
-            "example": "공장 안에서 규칙적인 ___이 울려 퍼졌다."
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "지름",
-        "rounds": [
-          {
-            "words": [
-              "편□",
-              "토□",
-              "□도",
-              "□하철"
-            ],
-            "common": "지",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "이□",
-              "구□",
-              "여□",
-              "이□표"
-            ],
-            "common": "름",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "물고기",
-        "hint": "아가미로 숨 쉬며 물속에서 헤엄치는 동물"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_12",
-          "difficulty": 1,
-          "theme": "전통 제사·혼례상에 오르는 과일·음식",
-          "color": "yellow",
-          "words": [
-            "대추",
-            "밤",
-            "감",
-            "배"
-          ]
-        },
-        {
-          "groupId": "moss_04",
-          "difficulty": 2,
-          "theme": "국내 주요 백화점 이름",
-          "color": "green",
-          "words": [
-            "신세계",
-            "한화",
-            "그랜드",
-            "갤러리아"
-          ]
-        },
-        {
-          "groupId": "surf_15",
-          "difficulty": 3,
-          "theme": "'잡다'와 함께 자주 쓰는 말 (다의 동사)",
-          "color": "blue",
-          "words": [
-            "물고기",
-            "균형",
-            "약속",
-            "마음"
-          ]
-        },
-        {
-          "groupId": "void_16",
-          "difficulty": 4,
-          "theme": "뒤에 '길'을 붙일 수 있는 말",
-          "color": "purple",
-          "words": [
-            "지름",
-            "산",
-            "눈",
-            "꽃"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_011",
-    "revision": "rev_9dbaa6f0",
-    "date": "2027-01-09",
-    "score": 31,
-    "sharedTags": [
-      "다의어"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "싸움",
-        "hint": "의견이나 힘이 충돌해 서로 맞서 겨루는 일",
-        "rounds": [
-          {
-            "answer": "싸움"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "스파크",
-        "rounds": [
-          {
-            "answer": "스파크",
-            "chosung": "ㅅㅍㅋ",
-            "hint": "전기가 튀며 번쩍이는 불꽃"
           }
         ]
       },
@@ -1840,26 +1840,26 @@ window.PUZZLE_ARCHIVE = [
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "제기",
+        "unlockWord": "지름",
         "rounds": [
           {
             "words": [
-              "문□",
-              "□목",
+              "편□",
+              "토□",
               "□도",
-              "□품명"
+              "□하철"
             ],
-            "common": "제",
+            "common": "지",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "일□",
-              "□차",
-              "공□",
-              "□억력"
+              "이□",
+              "구□",
+              "여□",
+              "이□표"
             ],
-            "common": "기",
+            "common": "름",
             "hint": "2번째 글자"
           }
         ]
@@ -1868,23 +1868,23 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "피아노",
-        "hint": "흰 건반과 검은 건반을 눌러 연주하는 악기"
+        "unlockWord": "베테랑",
+        "hint": "오랜 경험으로 숙련된 전문가"
       }
     },
     "finalBoard": {
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_08",
+          "groupId": "amber_12",
           "difficulty": 1,
-          "theme": "한국 명절 전통 놀이의 도구",
+          "theme": "전통 제사·혼례상에 오르는 과일·음식",
           "color": "yellow",
           "words": [
-            "연",
-            "제기",
-            "딱지",
-            "팽이"
+            "대추",
+            "밤",
+            "감",
+            "배"
           ]
         },
         {
@@ -1893,34 +1893,34 @@ window.PUZZLE_ARCHIVE = [
           "theme": "국내 대표 자동차 차종 이름",
           "color": "green",
           "words": [
-            "쏘나타",
+            "그랜저",
             "카니발",
-            "아반떼",
+            "투싼",
             "스파크"
           ]
         },
         {
-          "groupId": "surf_14",
+          "groupId": "surf_01",
           "difficulty": 3,
-          "theme": "'치다'와 함께 자주 쓰는 말 (다의 동사)",
+          "theme": "천만 관객 한국 영화 제목",
           "color": "blue",
           "words": [
-            "피아노",
-            "북",
-            "거짓말",
-            "장난"
+            "괴물",
+            "명량",
+            "베테랑",
+            "암살"
           ]
         },
         {
-          "groupId": "void_03",
+          "groupId": "void_16",
           "difficulty": 4,
-          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
+          "theme": "뒤에 '길'을 붙일 수 있는 말",
           "color": "purple",
           "words": [
-            "보라",
-            "싸움",
-            "길",
-            "물"
+            "지름",
+            "발",
+            "고향",
+            "꽃"
           ]
         }
       ]
@@ -2104,7 +2104,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_013",
-    "revision": "rev_47f23795",
+    "revision": "rev_adbdf257",
     "date": "2027-01-11",
     "score": 26,
     "sharedTags": [
@@ -2232,9 +2232,9 @@ window.PUZZLE_ARCHIVE = [
           "theme": "찌개 앞에 자주 붙는 말",
           "color": "yellow",
           "words": [
-            "김치",
+            "청국장",
             "된장",
-            "부대",
+            "동태",
             "순두부"
           ]
         },
@@ -2455,8 +2455,183 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_015",
-    "revision": "rev_7e9b9139",
+    "revision": "rev_51bbe133",
     "date": "2027-01-13",
+    "score": 26,
+    "sharedTags": [
+      "다의어",
+      "음식"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "된장",
+        "hint": "메주를 발효시켜 만든 한국의 전통 구수한 장",
+        "rounds": [
+          {
+            "answer": "된장"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "갤러리아",
+        "rounds": [
+          {
+            "answer": "갤러리아",
+            "chosung": "ㄱㄹㄹㅇ",
+            "hint": "압구정 명품관의 비늘 모양 외관으로 기억되는 쇼핑몰"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 3,
+        "cols": 3,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "신세계",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "신세계",
+            "hint": "완전히 새롭고 낯선 세상이나 경지",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "배신감",
+            "hint": "믿었던 사람에게 속아 상처받는 마음",
+            "isUnlockTarget": false,
+            "example": "믿었던 친구가 거짓말을 해 큰 ___을 느꼈다."
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "전세금",
+            "hint": "집을 전세로 빌리며 맡기는 보증금",
+            "isUnlockTarget": false,
+            "example": "계약이 끝나 집주인에게 ___을 돌려받았다."
+          },
+          {
+            "id": "down-3",
+            "direction": "down",
+            "number": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "기계음",
+            "hint": "기계가 돌아가며 내는 소리",
+            "isUnlockTarget": false,
+            "example": "공장 안에서 규칙적인 ___이 울려 퍼졌다."
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "고기",
+        "rounds": [
+          {
+            "words": [
+              "□향",
+              "창□",
+              "□장",
+              "□구마"
+            ],
+            "common": "고",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "일□",
+              "□차",
+              "공□",
+              "□억력"
+            ],
+            "common": "기",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "물고기",
+        "hint": "아가미로 숨 쉬며 물속에서 헤엄치는 동물"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_03",
+          "difficulty": 1,
+          "theme": "찌개 앞에 자주 붙는 말",
+          "color": "yellow",
+          "words": [
+            "김치",
+            "된장",
+            "부대",
+            "순두부"
+          ]
+        },
+        {
+          "groupId": "moss_04",
+          "difficulty": 2,
+          "theme": "국내 주요 백화점 이름",
+          "color": "green",
+          "words": [
+            "신세계",
+            "한화",
+            "그랜드",
+            "갤러리아"
+          ]
+        },
+        {
+          "groupId": "surf_15",
+          "difficulty": 3,
+          "theme": "'잡다'와 함께 자주 쓰는 말 (다의 동사)",
+          "color": "blue",
+          "words": [
+            "물고기",
+            "균형",
+            "약속",
+            "마음"
+          ]
+        },
+        {
+          "groupId": "void_01",
+          "difficulty": 4,
+          "theme": "앞에 '불'을 붙여 새로운 말이 되는 단어",
+          "color": "purple",
+          "words": [
+            "고기",
+            "구덩이",
+            "빛",
+            "장난"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_016",
+    "revision": "rev_7e9b9139",
+    "date": "2027-01-14",
     "score": 26,
     "sharedTags": [
       "음식",
@@ -2629,182 +2804,7 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_016",
-    "revision": "rev_a9ea4206",
-    "date": "2027-01-14",
-    "score": 25,
-    "sharedTags": [
-      "다의어",
-      "음식"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "주황",
-        "hint": "빨강과 노랑의 중간빛 색깔",
-        "rounds": [
-          {
-            "answer": "주황"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "파랑",
-        "rounds": [
-          {
-            "answer": "파랑",
-            "chosung": "ㅍㄹ",
-            "hint": "맑은 하늘이나 바다를 닮은 색깔"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 4,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "순두부",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "순두부",
-            "hint": "콩물을 굳힐 때 눌러 짜지 않아 아주 부드러운 두부",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "순수함",
-            "hint": "거짓이나 잡된 것이 섞이지 않은 맑은 마음",
-            "isUnlockTarget": false,
-            "example": "어린아이의 맑은 웃음에는 꾸밈없는 ___이 묻어난다."
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 0,
-            "col": 1,
-            "answer": "만두국",
-            "hint": "속을 채운 밀가루 피를 국물에 끓인 음식",
-            "isUnlockTarget": false,
-            "example": "추운 겨울날 따뜻한 ___을 한 그릇 비웠다."
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "피부과",
-            "hint": "피부 질환을 진료하는 병원 과목",
-            "isUnlockTarget": false,
-            "example": "두드러기가 올라와서 ___에 진료를 받으러 갔다."
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "송이",
-        "rounds": [
-          {
-            "words": [
-              "방□",
-              "운□",
-              "□별",
-              "□아지"
-            ],
-            "common": "송",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "아□",
-              "나□",
-              "□름",
-              "□야기"
-            ],
-            "common": "이",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "물고기",
-        "hint": "아가미로 숨 쉬며 물속에서 헤엄치는 동물"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_03",
-          "difficulty": 1,
-          "theme": "찌개 앞에 자주 붙는 말",
-          "color": "yellow",
-          "words": [
-            "청국장",
-            "동태",
-            "부대",
-            "순두부"
-          ]
-        },
-        {
-          "groupId": "moss_06",
-          "difficulty": 2,
-          "theme": "서울 지하철 1~4호선 노선색",
-          "color": "green",
-          "words": [
-            "파랑",
-            "초록",
-            "주황",
-            "하늘"
-          ]
-        },
-        {
-          "groupId": "surf_15",
-          "difficulty": 3,
-          "theme": "'잡다'와 함께 자주 쓰는 말 (다의 동사)",
-          "color": "blue",
-          "words": [
-            "물고기",
-            "택시",
-            "기회",
-            "마음"
-          ]
-        },
-        {
-          "groupId": "void_04",
-          "difficulty": 4,
-          "theme": "앞에 '밤'을 붙일 수 있는 말 (시간·열매 혼합)",
-          "color": "purple",
-          "words": [
-            "비",
-            "송이",
-            "나무",
-            "양갱"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_017",
+    "id": "gen_018",
     "revision": "rev_bdeca9ec",
     "date": "2027-01-15",
     "score": 22,
@@ -2981,7 +2981,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_019",
-    "revision": "rev_eb11133b",
+    "revision": "rev_f2a51d6b",
     "date": "2027-01-16",
     "score": 21,
     "sharedTags": [
@@ -3003,12 +3003,12 @@ window.PUZZLE_ARCHIVE = [
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "경포",
+        "unlockWord": "제기",
         "rounds": [
           {
-            "answer": "경포",
-            "chosung": "ㄱㅍ",
-            "hint": "강릉의 유명한 호수와 바닷가 지명"
+            "answer": "제기",
+            "chosung": "ㅈㄱ",
+            "hint": "추를 한지로 싸서 발로 차며 노는 전통 놀이 도구"
           }
         ]
       },
@@ -3068,26 +3068,26 @@ window.PUZZLE_ARCHIVE = [
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "다발",
+        "unlockWord": "고기",
         "rounds": [
           {
             "words": [
-              "수□",
-              "□리",
-              "□른",
-              "□람쥐"
+              "□향",
+              "창□",
+              "□장",
+              "□구마"
             ],
-            "common": "다",
+            "common": "고",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "출□",
-              "□명",
-              "개□",
-              "□자국"
+              "일□",
+              "□차",
+              "공□",
+              "□억력"
             ],
-            "common": "발",
+            "common": "기",
             "hint": "2번째 글자"
           }
         ]
@@ -3104,15 +3104,15 @@ window.PUZZLE_ARCHIVE = [
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_05",
+          "groupId": "amber_08",
           "difficulty": 1,
-          "theme": "12지신(띠)에 나오는 동물",
+          "theme": "한국 명절 전통 놀이의 도구",
           "color": "yellow",
           "words": [
-            "쥐",
-            "소",
-            "말",
-            "양"
+            "굴렁쇠",
+            "제기",
+            "자치기",
+            "팽이"
           ]
         },
         {
@@ -3133,22 +3133,22 @@ window.PUZZLE_ARCHIVE = [
           "theme": "천만 관객 한국 영화 제목",
           "color": "blue",
           "words": [
-            "괴물",
-            "명량",
+            "광해",
+            "파묘",
             "베테랑",
             "암살"
           ]
         },
         {
-          "groupId": "void_14",
+          "groupId": "void_01",
           "difficulty": 4,
-          "theme": "앞에 '꽃'을 붙일 수 있는 말",
+          "theme": "앞에 '불'을 붙여 새로운 말이 되는 단어",
           "color": "purple",
           "words": [
-            "병",
-            "다발",
-            "길",
-            "샘"
+            "고기",
+            "씨",
+            "개미",
+            "장난"
           ]
         }
       ]
@@ -3331,35 +3331,34 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_022",
-    "revision": "rev_98aaa19f",
+    "id": "gen_027",
+    "revision": "rev_1871f4e7",
     "date": "2027-01-18",
-    "score": 20,
+    "score": 18,
     "sharedTags": [
-      "빈칸",
-      "복합어"
+      "말장난"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "약과",
-        "hint": "밀가루 반죽을 꿀과 기름으로 만든 전통 과자",
+        "unlockWord": "솜씨",
+        "hint": "손이나 몸을 써서 무언가를 잘 해내는 재주",
         "rounds": [
           {
-            "answer": "약과"
+            "answer": "솜씨"
           }
         ]
       },
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "운동",
+        "unlockWord": "라떼",
         "rounds": [
           {
-            "answer": "운동",
-            "chosung": "ㅇㄷ",
-            "hint": "건강과 체력을 기르기 위해 몸을 움직이는 활동"
+            "answer": "라떼",
+            "chosung": "ㄹㄸ",
+            "hint": "에스프레소에 따뜻한 우유를 섞은 커피"
           }
         ]
       },
@@ -3419,26 +3418,26 @@ window.PUZZLE_ARCHIVE = [
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "지름",
+        "unlockWord": "백조",
         "rounds": [
           {
             "words": [
-              "편□",
-              "토□",
-              "□도",
-              "□하철"
+              "여□",
+              "고□",
+              "□성",
+              "□화점"
             ],
-            "common": "지",
+            "common": "백",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "이□",
-              "구□",
-              "여□",
-              "이□표"
+              "창□",
+              "□합",
+              "□각",
+              "□미료"
             ],
-            "common": "름",
+            "common": "조",
             "hint": "2번째 글자"
           }
         ]
@@ -3455,15 +3454,15 @@ window.PUZZLE_ARCHIVE = [
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_06",
+          "groupId": "amber_10",
           "difficulty": 1,
-          "theme": "전통 한과·주전부리",
+          "theme": "카페 메뉴판에서 자주 보는 음료 키워드",
           "color": "yellow",
           "words": [
-            "약과",
-            "유과",
-            "정과",
-            "다식"
+            "라떼",
+            "말차",
+            "레몬",
+            "유자"
           ]
         },
         {
@@ -3479,35 +3478,35 @@ window.PUZZLE_ARCHIVE = [
           ]
         },
         {
-          "groupId": "surf_03",
+          "groupId": "surf_06",
           "difficulty": 3,
-          "theme": "뒤에 '장'을 붙여 장소·문서가 되는 말",
+          "theme": "첫 글자가 색깔을 뜻하는 한자어",
           "color": "blue",
           "words": [
-            "운동",
-            "주차",
-            "초대",
-            "표창"
+            "백조",
+            "황금",
+            "녹차",
+            "홍차"
           ]
         },
         {
-          "groupId": "void_16",
+          "groupId": "void_11",
           "difficulty": 4,
-          "theme": "뒤에 '길'을 붙일 수 있는 말",
+          "theme": "앞에 '말'을 붙일 수 있는 말 (언어·동물 혼합)",
           "color": "purple",
           "words": [
-            "지름",
-            "발",
-            "고향",
-            "꽃"
+            "밥",
+            "고기",
+            "실수",
+            "솜씨"
           ]
         }
       ]
     }
   },
   {
-    "id": "gen_023",
-    "revision": "rev_5871e24e",
+    "id": "gen_022",
+    "revision": "rev_af4d5c4e",
     "date": "2027-01-19",
     "score": 20,
     "sharedTags": [
@@ -3636,8 +3635,8 @@ window.PUZZLE_ARCHIVE = [
           "color": "yellow",
           "words": [
             "배추",
-            "열무",
-            "오이",
+            "총각",
+            "부추",
             "갓"
           ]
         },
@@ -3681,694 +3680,9 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_024",
-    "revision": "rev_88ed5acf",
+    "id": "gen_026",
+    "revision": "rev_791b4029",
     "date": "2027-01-20",
-    "score": 20,
-    "sharedTags": [
-      "다의어"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "싸움",
-        "hint": "의견이나 힘이 충돌해 서로 맞서 겨루는 일",
-        "rounds": [
-          {
-            "answer": "싸움"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "중앙",
-        "rounds": [
-          {
-            "answer": "중앙",
-            "chosung": "ㅈㅇ",
-            "hint": "사방의 한가운데 자리한 곳"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 4,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "순두부",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "순두부",
-            "hint": "콩물을 굳힐 때 눌러 짜지 않아 아주 부드러운 두부",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "순수함",
-            "hint": "거짓이나 잡된 것이 섞이지 않은 맑은 마음",
-            "isUnlockTarget": false,
-            "example": "어린아이의 맑은 웃음에는 꾸밈없는 ___이 묻어난다."
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 0,
-            "col": 1,
-            "answer": "만두국",
-            "hint": "속을 채운 밀가루 피를 국물에 끓인 음식",
-            "isUnlockTarget": false,
-            "example": "추운 겨울날 따뜻한 ___을 한 그릇 비웠다."
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "피부과",
-            "hint": "피부 질환을 진료하는 병원 과목",
-            "isUnlockTarget": false,
-            "example": "두드러기가 올라와서 ___에 진료를 받으러 갔다."
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "조선",
-        "rounds": [
-          {
-            "words": [
-              "창□",
-              "□합",
-              "□각",
-              "□미료"
-            ],
-            "common": "조",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "우□",
-              "□택",
-              "□생",
-              "□풍기"
-            ],
-            "common": "선",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "베테랑",
-        "hint": "오랜 경험으로 숙련된 전문가"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_03",
-          "difficulty": 1,
-          "theme": "찌개 앞에 자주 붙는 말",
-          "color": "yellow",
-          "words": [
-            "비지",
-            "고추장",
-            "부대",
-            "순두부"
-          ]
-        },
-        {
-          "groupId": "moss_10",
-          "difficulty": 2,
-          "theme": "유명 국내 신문사 이름의 키워드",
-          "color": "green",
-          "words": [
-            "조선",
-            "중앙",
-            "동아",
-            "한국"
-          ]
-        },
-        {
-          "groupId": "surf_01",
-          "difficulty": 3,
-          "theme": "천만 관객 한국 영화 제목",
-          "color": "blue",
-          "words": [
-            "광해",
-            "파묘",
-            "베테랑",
-            "암살"
-          ]
-        },
-        {
-          "groupId": "void_03",
-          "difficulty": 4,
-          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
-          "color": "purple",
-          "words": [
-            "빛",
-            "싸움",
-            "꽃",
-            "물"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_025",
-    "revision": "rev_189e9a50",
-    "date": "2027-01-21",
-    "score": 20,
-    "sharedTags": [
-      "빈칸",
-      "복합어"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "화장",
-        "hint": "얼굴을 꾸미거나 깔끔하게 정돈하는 일",
-        "rounds": [
-          {
-            "answer": "화장"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "배추",
-        "rounds": [
-          {
-            "answer": "배추",
-            "chosung": "ㅂㅊ",
-            "hint": "잎이 겹겹이 모여 자라는 대표적인 잎채소"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 3,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "광안리",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "광안리",
-            "hint": "부산 수영구에 있는 유명한 바닷가 명소",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 0,
-            "col": 0,
-            "answer": "관광",
-            "hint": "여행하며 명소를 둘러보는 일",
-            "isUnlockTarget": false,
-            "example": "외국인 ___객들이 고궁 앞에 모여 있었다."
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 1,
-            "col": 1,
-            "answer": "안경",
-            "hint": "시력을 보완하려 쓰는 도구",
-            "isUnlockTarget": false,
-            "example": "칠판 글씨가 흐려서 ___을 맞추었다."
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "요리",
-            "hint": "재료를 다듬어 음식을 만드는 일",
-            "isUnlockTarget": false,
-            "example": "주말 저녁에는 직접 파스타를 ___해 먹었다."
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "미용",
-        "rounds": [
-          {
-            "words": [
-              "□소",
-              "□래",
-              "의□",
-              "□술관"
-            ],
-            "common": "미",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "사□",
-              "허□",
-              "이□",
-              "□수철"
-            ],
-            "common": "용",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "해운대",
-        "hint": "고층 빌딩과 백사장이 함께 어우러진 부산의 대표 명소"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_01",
-          "difficulty": 1,
-          "theme": "김치 이름에 들어가는 말",
-          "color": "yellow",
-          "words": [
-            "배추",
-            "깻잎",
-            "나박",
-            "갓"
-          ]
-        },
-        {
-          "groupId": "moss_13",
-          "difficulty": 2,
-          "theme": "전국 유명 해수욕장 이름",
-          "color": "green",
-          "words": [
-            "해운대",
-            "속초",
-            "송정",
-            "광안리"
-          ]
-        },
-        {
-          "groupId": "surf_02",
-          "difficulty": 3,
-          "theme": "뒤에 '사'를 붙이면 직업이 되는 말",
-          "color": "blue",
-          "words": [
-            "미용",
-            "간호",
-            "조종",
-            "요리"
-          ]
-        },
-        {
-          "groupId": "void_12",
-          "difficulty": 4,
-          "theme": "뒤에 '실'을 붙여 공간이 되는 말",
-          "color": "purple",
-          "words": [
-            "화장",
-            "사무",
-            "작업",
-            "수술"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_030",
-    "revision": "rev_7bbbd75d",
-    "date": "2027-01-22",
-    "score": 13,
-    "sharedTags": [],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "서울",
-        "hint": "대한민국의 수도",
-        "rounds": [
-          {
-            "answer": "서울"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "수건",
-        "rounds": [
-          {
-            "answer": "수건",
-            "chosung": "ㅅㄱ",
-            "hint": "세수나 샤워 뒤에 물기를 톡톡 닦아내는 천"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 3,
-        "cols": 3,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "고사리",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "고사리",
-            "hint": "나물이나 국에 자주 넣는 산나물",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 0,
-            "col": 0,
-            "answer": "광고",
-            "hint": "상품이나 소식을 널리 알리는 일",
-            "isUnlockTarget": false,
-            "example": "텔레비전 ___에 재미있는 노래가 나왔다."
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 1,
-            "col": 1,
-            "answer": "사과",
-            "hint": "가을에 익는 빨갛고 아삭한 과일",
-            "isUnlockTarget": false,
-            "example": "아침에 아삭한 ___ 한 알을 먹었다."
-          },
-          {
-            "id": "down-3",
-            "direction": "down",
-            "number": 3,
-            "row": 0,
-            "col": 2,
-            "answer": "오리",
-            "hint": "물 위를 헤엄치는 부리 납작한 새",
-            "isUnlockTarget": false,
-            "example": "호수 위에 하얀 ___ 한 마리가 떠 있었다."
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "수박",
-        "rounds": [
-          {
-            "words": [
-              "호□",
-              "가□",
-              "□영",
-              "□족관"
-            ],
-            "common": "수",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "호□",
-              "대□",
-              "□자",
-              "□물관"
-            ],
-            "common": "박",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "동대구",
-        "hint": "대구광역시 동쪽에 자리한 교통 중심지"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_11",
-          "difficulty": 1,
-          "theme": "비빔밥에 들어가는 대표 나물·재료",
-          "color": "yellow",
-          "words": [
-            "고사리",
-            "당근",
-            "무생채",
-            "시금치"
-          ]
-        },
-        {
-          "groupId": "moss_03",
-          "difficulty": 2,
-          "theme": "주요 기차역(KTX) 이름",
-          "color": "green",
-          "words": [
-            "서울",
-            "오송",
-            "동대구",
-            "익산"
-          ]
-        },
-        {
-          "groupId": "surf_05",
-          "difficulty": 3,
-          "theme": "앞에 '손'을 붙여 자주 쓰는 말",
-          "color": "blue",
-          "words": [
-            "수건",
-            "발",
-            "금",
-            "목"
-          ]
-        },
-        {
-          "groupId": "void_06",
-          "difficulty": 4,
-          "theme": "거꾸로 읽어도 다른 뜻이 되는 말",
-          "color": "purple",
-          "words": [
-            "수박",
-            "문어",
-            "인사",
-            "시계"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_018",
-    "revision": "rev_87030dbf",
-    "date": "2027-01-23",
-    "score": 25,
-    "sharedTags": [
-      "다의어",
-      "자연"
-    ],
-    "minigames": {
-      "jamoMix": {
-        "title": "자모 섞기",
-        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "굴렁쇠",
-        "hint": "막대로 둥근 테를 굴리며 노는 전통 놀이 기구",
-        "rounds": [
-          {
-            "answer": "굴렁쇠"
-          }
-        ]
-      },
-      "chosung": {
-        "title": "초성 퀴즈",
-        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "설악",
-        "rounds": [
-          {
-            "answer": "설악",
-            "chosung": "ㅅㅇ",
-            "hint": "강원도에 있는 대한민국 대표 명산 이름"
-          }
-        ]
-      },
-      "crossword": {
-        "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 3,
-        "cols": 2,
-        "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "제기",
-        "clues": [
-          {
-            "id": "across-target",
-            "direction": "across",
-            "number": 1,
-            "row": 1,
-            "col": 0,
-            "answer": "제기",
-            "hint": "추를 한지로 싸서 발로 차며 노는 전통 놀이 도구",
-            "isUnlockTarget": true
-          },
-          {
-            "id": "down-1",
-            "direction": "down",
-            "number": 1,
-            "row": 0,
-            "col": 0,
-            "answer": "숙제",
-            "hint": "수업 후 집에서 해 오는 과제",
-            "isUnlockTarget": false,
-            "example": "오늘 안에 수학 ___를 다 끝내야 한다."
-          },
-          {
-            "id": "down-2",
-            "direction": "down",
-            "number": 2,
-            "row": 0,
-            "col": 1,
-            "answer": "일기",
-            "hint": "하루의 일과 감정을 적은 글",
-            "isUnlockTarget": false,
-            "example": "자기 전에 짧게 ___를 썼다."
-          }
-        ]
-      },
-      "commonChar": {
-        "title": "공통 글자 추리",
-        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "고기",
-        "rounds": [
-          {
-            "words": [
-              "□향",
-              "창□",
-              "□장",
-              "□구마"
-            ],
-            "common": "고",
-            "hint": "1번째 글자"
-          },
-          {
-            "words": [
-              "일□",
-              "□차",
-              "공□",
-              "□억력"
-            ],
-            "common": "기",
-            "hint": "2번째 글자"
-          }
-        ]
-      },
-      "wordSearch": {
-        "title": "단어 찾기",
-        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
-        "gridSize": 5,
-        "unlockWord": "물고기",
-        "hint": "아가미로 숨 쉬며 물속에서 헤엄치는 동물"
-      }
-    },
-    "finalBoard": {
-      "maxMistakes": 3,
-      "groups": [
-        {
-          "groupId": "amber_08",
-          "difficulty": 1,
-          "theme": "한국 명절 전통 놀이의 도구",
-          "color": "yellow",
-          "words": [
-            "굴렁쇠",
-            "제기",
-            "자치기",
-            "팽이"
-          ]
-        },
-        {
-          "groupId": "moss_15",
-          "difficulty": 2,
-          "theme": "국내 대표 국립공원·산 이름",
-          "color": "green",
-          "words": [
-            "설악",
-            "지리",
-            "소백",
-            "태백"
-          ]
-        },
-        {
-          "groupId": "surf_15",
-          "difficulty": 3,
-          "theme": "'잡다'와 함께 자주 쓰는 말 (다의 동사)",
-          "color": "blue",
-          "words": [
-            "물고기",
-            "실마리",
-            "발목",
-            "마음"
-          ]
-        },
-        {
-          "groupId": "void_01",
-          "difficulty": 4,
-          "theme": "앞에 '불'을 붙여 새로운 말이 되는 단어",
-          "color": "purple",
-          "words": [
-            "고기",
-            "구덩이",
-            "빛",
-            "장난"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "gen_028",
-    "revision": "rev_49fd21ba",
-    "date": "2027-01-24",
     "score": 17,
     "sharedTags": [
       "빈칸",
@@ -4497,8 +3811,8 @@ window.PUZZLE_ARCHIVE = [
           "color": "yellow",
           "words": [
             "고사리",
-            "호박",
-            "버섯",
+            "도라지",
+            "콩나물",
             "시금치"
           ]
         },
@@ -4521,8 +3835,8 @@ window.PUZZLE_ARCHIVE = [
           "color": "blue",
           "words": [
             "운동",
-            "수영",
-            "공연",
+            "주차",
+            "초대",
             "표창"
           ]
         },
@@ -4542,12 +3856,13 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_021",
-    "revision": "rev_70658513",
-    "date": "2027-01-25",
-    "score": 20,
+    "id": "gen_017",
+    "revision": "rev_78df5b18",
+    "date": "2027-01-21",
+    "score": 22,
     "sharedTags": [
-      "다의어"
+      "다의어",
+      "자연"
     ],
     "minigames": {
       "jamoMix": {
@@ -4564,22 +3879,22 @@ window.PUZZLE_ARCHIVE = [
       "chosung": {
         "title": "초성 퀴즈",
         "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
-        "unlockWord": "국민",
+        "unlockWord": "설악",
         "rounds": [
           {
-            "answer": "국민",
-            "chosung": "ㄱㅁ",
-            "hint": "나라를 이루는 사람들"
+            "answer": "설악",
+            "chosung": "ㅅㅇ",
+            "hint": "강원도에 있는 대한민국 대표 명산 이름"
           }
         ]
       },
       "crossword": {
         "title": "미니 가로세로",
         "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
-        "rows": 4,
+        "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "배추",
+        "unlockWord": "지리",
         "clues": [
           {
             "id": "across-target",
@@ -4587,8 +3902,8 @@ window.PUZZLE_ARCHIVE = [
             "number": 1,
             "row": 1,
             "col": 0,
-            "answer": "배추",
-            "hint": "김장철에 소금에 절여 빨간 양념을 바르는 채소",
+            "answer": "지리",
+            "hint": "땅의 생김새와 지역 특성을 다루는 학문",
             "isUnlockTarget": true
           },
           {
@@ -4597,47 +3912,47 @@ window.PUZZLE_ARCHIVE = [
             "number": 1,
             "row": 0,
             "col": 0,
-            "answer": "후배님",
-            "hint": "나보다 늦게 들어온 사람을 존중해 부르는 말",
+            "answer": "편지",
+            "hint": "소식을 적어 보내는 글",
             "isUnlockTarget": false,
-            "example": "동아리에서 ___에게 활동 노하우를 친절히 알려 주었다."
+            "example": "오랜만에 친구에게 손___를 써 보냈다."
           },
           {
             "id": "down-2",
             "direction": "down",
             "number": 2,
-            "row": 1,
+            "row": 0,
             "col": 1,
-            "answer": "추석날",
-            "hint": "음력 팔월 보름에 송편을 먹는 큰 명절날",
+            "answer": "요리사",
+            "hint": "음식을 전문적으로 만드는 직업",
             "isUnlockTarget": false,
-            "example": "보름달이 뜬 ___ 온 가족이 송편을 빚었다."
+            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
           }
         ]
       },
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "심리",
+        "unlockWord": "다발",
         "rounds": [
           {
             "words": [
-              "중□",
-              "□장",
-              "관□",
-              "□부름"
+              "수□",
+              "□리",
+              "□른",
+              "□람쥐"
             ],
-            "common": "심",
+            "common": "다",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "유□",
-              "소□",
-              "머□",
-              "□본끈"
+              "출□",
+              "□명",
+              "개□",
+              "□자국"
             ],
-            "common": "리",
+            "common": "발",
             "hint": "2번째 글자"
           }
         ]
@@ -4654,27 +3969,27 @@ window.PUZZLE_ARCHIVE = [
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_01",
+          "groupId": "amber_05",
           "difficulty": 1,
-          "theme": "김치 이름에 들어가는 말",
+          "theme": "12지신(띠)에 나오는 동물",
           "color": "yellow",
           "words": [
-            "배추",
-            "총각",
-            "부추",
-            "갓"
+            "쥐",
+            "소",
+            "말",
+            "양"
           ]
         },
         {
-          "groupId": "moss_02",
+          "groupId": "moss_15",
           "difficulty": 2,
-          "theme": "은행 이름에 들어가는 말",
+          "theme": "국내 대표 국립공원·산 이름",
           "color": "green",
           "words": [
-            "국민",
-            "신한",
-            "광주",
-            "하나"
+            "설악",
+            "지리",
+            "소백",
+            "태백"
           ]
         },
         {
@@ -4690,37 +4005,210 @@ window.PUZZLE_ARCHIVE = [
           ]
         },
         {
-          "groupId": "void_13",
+          "groupId": "void_14",
           "difficulty": 4,
-          "theme": "뒤에 '학'을 붙이면 학문이 되는 말",
+          "theme": "앞에 '꽃'을 붙일 수 있는 말",
           "color": "purple",
           "words": [
-            "심리",
-            "경영",
-            "정치",
-            "경제"
+            "병",
+            "다발",
+            "길",
+            "샘"
           ]
         }
       ]
     }
   },
   {
-    "id": "gen_029",
-    "revision": "rev_b1b60331",
-    "date": "2027-01-26",
-    "score": 14,
+    "id": "gen_024",
+    "revision": "rev_e2e81c6a",
+    "date": "2027-01-22",
+    "score": 20,
     "sharedTags": [
-      "다의어"
+      "빈칸",
+      "복합어"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "동아",
-        "hint": "백화점·출판·제약 등 여러 분야의 이름에 쓰이는 말",
+        "unlockWord": "화장",
+        "hint": "얼굴을 꾸미거나 깔끔하게 정돈하는 일",
         "rounds": [
           {
-            "answer": "동아"
+            "answer": "화장"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "배추",
+        "rounds": [
+          {
+            "answer": "배추",
+            "chosung": "ㅂㅊ",
+            "hint": "잎이 겹겹이 모여 자라는 대표적인 잎채소"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 3,
+        "cols": 3,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "광안리",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "광안리",
+            "hint": "부산 수영구에 있는 유명한 바닷가 명소",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "관광",
+            "hint": "여행하며 명소를 둘러보는 일",
+            "isUnlockTarget": false,
+            "example": "외국인 ___객들이 고궁 앞에 모여 있었다."
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 1,
+            "col": 1,
+            "answer": "안경",
+            "hint": "시력을 보완하려 쓰는 도구",
+            "isUnlockTarget": false,
+            "example": "칠판 글씨가 흐려서 ___을 맞추었다."
+          },
+          {
+            "id": "down-3",
+            "direction": "down",
+            "number": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "요리",
+            "hint": "재료를 다듬어 음식을 만드는 일",
+            "isUnlockTarget": false,
+            "example": "주말 저녁에는 직접 파스타를 ___해 먹었다."
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "미용",
+        "rounds": [
+          {
+            "words": [
+              "□소",
+              "□래",
+              "의□",
+              "□술관"
+            ],
+            "common": "미",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "사□",
+              "허□",
+              "이□",
+              "□수철"
+            ],
+            "common": "용",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "해운대",
+        "hint": "고층 빌딩과 백사장이 함께 어우러진 부산의 대표 명소"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_01",
+          "difficulty": 1,
+          "theme": "김치 이름에 들어가는 말",
+          "color": "yellow",
+          "words": [
+            "배추",
+            "열무",
+            "오이",
+            "갓"
+          ]
+        },
+        {
+          "groupId": "moss_13",
+          "difficulty": 2,
+          "theme": "전국 유명 해수욕장 이름",
+          "color": "green",
+          "words": [
+            "해운대",
+            "속초",
+            "송정",
+            "광안리"
+          ]
+        },
+        {
+          "groupId": "surf_02",
+          "difficulty": 3,
+          "theme": "뒤에 '사'를 붙이면 직업이 되는 말",
+          "color": "blue",
+          "words": [
+            "미용",
+            "간호",
+            "조종",
+            "요리"
+          ]
+        },
+        {
+          "groupId": "void_12",
+          "difficulty": 4,
+          "theme": "뒤에 '실'을 붙여 공간이 되는 말",
+          "color": "purple",
+          "words": [
+            "화장",
+            "사무",
+            "작업",
+            "수술"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_030",
+    "revision": "rev_2f7cd2dc",
+    "date": "2027-01-23",
+    "score": 14,
+    "sharedTags": [],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "서울",
+        "hint": "대한민국의 수도",
+        "rounds": [
+          {
+            "answer": "서울"
           }
         ]
       },
@@ -4738,11 +4226,11 @@ window.PUZZLE_ARCHIVE = [
       },
       "crossword": {
         "title": "미니 가로세로",
-        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "subtitle": "세로 단어 3개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
         "rows": 3,
-        "cols": 2,
+        "cols": 3,
         "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "조선",
+        "unlockWord": "고사리",
         "clues": [
           {
             "id": "across-target",
@@ -4750,8 +4238,8 @@ window.PUZZLE_ARCHIVE = [
             "number": 1,
             "row": 1,
             "col": 0,
-            "answer": "조선",
-            "hint": "한성(서울)을 도읍으로 삼았던 옛 왕조",
+            "answer": "고사리",
+            "hint": "나물이나 국에 자주 넣는 산나물",
             "isUnlockTarget": true
           },
           {
@@ -4760,10 +4248,10 @@ window.PUZZLE_ARCHIVE = [
             "number": 1,
             "row": 0,
             "col": 0,
-            "answer": "백조",
-            "hint": "깃털이 새하얀 우아한 물새",
+            "answer": "광고",
+            "hint": "상품이나 소식을 널리 알리는 일",
             "isUnlockTarget": false,
-            "example": "잔잔한 호수 위로 우아한 ___가 지나갔다."
+            "example": "텔레비전 ___에 재미있는 노래가 나왔다."
           },
           {
             "id": "down-2",
@@ -4771,10 +4259,21 @@ window.PUZZLE_ARCHIVE = [
             "number": 2,
             "row": 1,
             "col": 1,
-            "answer": "선물",
-            "hint": "고마운 마음을 담아 건네는 물건",
+            "answer": "사과",
+            "hint": "가을에 익는 빨갛고 아삭한 과일",
             "isUnlockTarget": false,
-            "example": "생일 파티에서 깜짝 ___을 받았다."
+            "example": "아침에 아삭한 ___ 한 알을 먹었다."
+          },
+          {
+            "id": "down-3",
+            "direction": "down",
+            "number": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "오리",
+            "hint": "물 위를 헤엄치는 부리 납작한 새",
+            "isUnlockTarget": false,
+            "example": "호수 위에 하얀 ___ 한 마리가 떠 있었다."
           }
         ]
       },
@@ -4809,35 +4308,35 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "중앙",
-        "hint": "사방의 한가운데 자리한 곳"
+        "unlockWord": "동대구",
+        "hint": "대구광역시 동쪽에 자리한 교통 중심지"
       }
     },
     "finalBoard": {
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_05",
+          "groupId": "amber_11",
           "difficulty": 1,
-          "theme": "12지신(띠)에 나오는 동물",
+          "theme": "비빔밥에 들어가는 대표 나물·재료",
           "color": "yellow",
           "words": [
-            "개",
-            "닭",
-            "말",
-            "양"
+            "고사리",
+            "당근",
+            "무생채",
+            "시금치"
           ]
         },
         {
-          "groupId": "moss_10",
+          "groupId": "moss_03",
           "difficulty": 2,
-          "theme": "유명 국내 신문사 이름의 키워드",
+          "theme": "주요 기차역(KTX) 이름",
           "color": "green",
           "words": [
-            "조선",
-            "중앙",
-            "동아",
-            "한겨레"
+            "서울",
+            "오송",
+            "동대구",
+            "익산"
           ]
         },
         {
@@ -4868,10 +4367,173 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_026",
-    "revision": "rev_744b88cb",
-    "date": "2027-01-27",
-    "score": 18,
+    "id": "gen_021",
+    "revision": "rev_f74913a9",
+    "date": "2027-01-24",
+    "score": 20,
+    "sharedTags": [
+      "다의어"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "약과",
+        "hint": "밀가루 반죽을 꿀과 기름으로 만든 전통 과자",
+        "rounds": [
+          {
+            "answer": "약과"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "국민",
+        "rounds": [
+          {
+            "answer": "국민",
+            "chosung": "ㄱㅁ",
+            "hint": "나라를 이루는 사람들"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 3,
+        "cols": 2,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "기업",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "기업",
+            "hint": "재화나 서비스를 만들어 파는 경제 조직",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "전기차",
+            "hint": "배터리 힘으로 조용히 달리는 탈것",
+            "isUnlockTarget": false,
+            "example": "충전소에서 ___ 배터리를 채운 뒤 출발했다."
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "수업료",
+            "hint": "배움을 위해 학교나 학원에 내는 비용",
+            "isUnlockTarget": false,
+            "example": "새 학기 등록 기간에 맞춰 ___를 납부했다."
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "지름",
+        "rounds": [
+          {
+            "words": [
+              "편□",
+              "토□",
+              "□도",
+              "□하철"
+            ],
+            "common": "지",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "이□",
+              "구□",
+              "여□",
+              "이□표"
+            ],
+            "common": "름",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "물고기",
+        "hint": "아가미로 숨 쉬며 물속에서 헤엄치는 동물"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_06",
+          "difficulty": 1,
+          "theme": "전통 한과·주전부리",
+          "color": "yellow",
+          "words": [
+            "약과",
+            "유과",
+            "정과",
+            "다식"
+          ]
+        },
+        {
+          "groupId": "moss_02",
+          "difficulty": 2,
+          "theme": "은행 이름에 들어가는 말",
+          "color": "green",
+          "words": [
+            "국민",
+            "기업",
+            "신한",
+            "부산"
+          ]
+        },
+        {
+          "groupId": "surf_15",
+          "difficulty": 3,
+          "theme": "'잡다'와 함께 자주 쓰는 말 (다의 동사)",
+          "color": "blue",
+          "words": [
+            "물고기",
+            "택시",
+            "기회",
+            "마음"
+          ]
+        },
+        {
+          "groupId": "void_16",
+          "difficulty": 4,
+          "theme": "뒤에 '길'을 붙일 수 있는 말",
+          "color": "purple",
+          "words": [
+            "지름",
+            "눈",
+            "귀성",
+            "꽃"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_023",
+    "revision": "rev_a0bfa847",
+    "date": "2027-01-25",
+    "score": 19,
     "sharedTags": [
       "대학"
     ],
@@ -4972,23 +4634,23 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "고사리",
-        "hint": "나물이나 국에 자주 넣는 산나물"
+        "unlockWord": "순두부",
+        "hint": "콩물을 굳힐 때 눌러 짜지 않아 아주 부드러운 두부"
       }
     },
     "finalBoard": {
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_11",
+          "groupId": "amber_03",
           "difficulty": 1,
-          "theme": "비빔밥에 들어가는 대표 나물·재료",
+          "theme": "찌개 앞에 자주 붙는 말",
           "color": "yellow",
           "words": [
-            "고사리",
-            "도라지",
-            "콩나물",
-            "시금치"
+            "비지",
+            "고추장",
+            "부대",
+            "순두부"
           ]
         },
         {
@@ -5022,8 +4684,8 @@ window.PUZZLE_ARCHIVE = [
           "color": "purple",
           "words": [
             "심리",
-            "사회",
-            "언어",
+            "경영",
+            "정치",
             "경제"
           ]
         }
@@ -5031,24 +4693,186 @@ window.PUZZLE_ARCHIVE = [
     }
   },
   {
-    "id": "gen_027",
-    "revision": "rev_4c8b19d1",
-    "date": "2027-01-28",
-    "score": 15,
+    "id": "gen_028",
+    "revision": "rev_9ca47862",
+    "date": "2027-01-26",
+    "score": 16,
     "sharedTags": [
-      "브랜드",
-      "다의어",
-      "말장난"
+      "다의어"
     ],
     "minigames": {
       "jamoMix": {
         "title": "자모 섞기",
         "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
-        "unlockWord": "솜씨",
-        "hint": "손이나 몸을 써서 무언가를 잘 해내는 재주",
+        "unlockWord": "싸움",
+        "hint": "의견이나 힘이 충돌해 서로 맞서 겨루는 일",
         "rounds": [
           {
-            "answer": "솜씨"
+            "answer": "싸움"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "배추",
+        "rounds": [
+          {
+            "answer": "배추",
+            "chosung": "ㅂㅊ",
+            "hint": "잎이 겹겹이 모여 자라는 대표적인 잎채소"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 3,
+        "cols": 2,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "중앙",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "중앙",
+            "hint": "사방의 한가운데 자리한 곳",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "집중",
+            "hint": "마음과 힘을 한곳으로 모음",
+            "isUnlockTarget": false,
+            "example": "시험 시간에 문제 풀이에만 ___했다."
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 1,
+            "col": 1,
+            "answer": "앙금",
+            "hint": "액체 바닥에 가라앉은 찌꺼기나 팥소",
+            "isUnlockTarget": false,
+            "example": "찐빵 속에 달콤한 팥 ___이 가득 들었다."
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "조선",
+        "rounds": [
+          {
+            "words": [
+              "창□",
+              "□합",
+              "□각",
+              "□미료"
+            ],
+            "common": "조",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "우□",
+              "□택",
+              "□생",
+              "□풍기"
+            ],
+            "common": "선",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "물고기",
+        "hint": "아가미로 숨 쉬며 물속에서 헤엄치는 동물"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_01",
+          "difficulty": 1,
+          "theme": "김치 이름에 들어가는 말",
+          "color": "yellow",
+          "words": [
+            "배추",
+            "깻잎",
+            "나박",
+            "갓"
+          ]
+        },
+        {
+          "groupId": "moss_10",
+          "difficulty": 2,
+          "theme": "유명 국내 신문사 이름의 키워드",
+          "color": "green",
+          "words": [
+            "조선",
+            "중앙",
+            "동아",
+            "한국"
+          ]
+        },
+        {
+          "groupId": "surf_15",
+          "difficulty": 3,
+          "theme": "'잡다'와 함께 자주 쓰는 말 (다의 동사)",
+          "color": "blue",
+          "words": [
+            "물고기",
+            "실마리",
+            "발목",
+            "마음"
+          ]
+        },
+        {
+          "groupId": "void_03",
+          "difficulty": 4,
+          "theme": "앞에 '눈'을 붙일 수 있는 말 (날씨·신체 혼합)",
+          "color": "purple",
+          "words": [
+            "보라",
+            "싸움",
+            "길",
+            "물"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_029",
+    "revision": "rev_45a41efb",
+    "date": "2027-01-27",
+    "score": 16,
+    "sharedTags": [
+      "빈칸",
+      "복합어"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "회계",
+        "hint": "돈과 재산의 출입을 계산하고 기록하는 일",
+        "rounds": [
+          {
+            "answer": "회계"
           }
         ]
       },
@@ -5070,7 +4894,7 @@ window.PUZZLE_ARCHIVE = [
         "rows": 3,
         "cols": 2,
         "unlockAcrossHintAfterVerticals": true,
-        "unlockWord": "라떼",
+        "unlockWord": "기업",
         "clues": [
           {
             "id": "across-target",
@@ -5078,8 +4902,8 @@ window.PUZZLE_ARCHIVE = [
             "number": 1,
             "row": 1,
             "col": 0,
-            "answer": "라떼",
-            "hint": "에스프레소에 따뜻한 우유를 섞은 커피",
+            "answer": "기업",
+            "hint": "재화나 서비스를 만들어 파는 경제 조직",
             "isUnlockTarget": true
           },
           {
@@ -5088,47 +4912,47 @@ window.PUZZLE_ARCHIVE = [
             "number": 1,
             "row": 0,
             "col": 0,
-            "answer": "나라",
-            "hint": "주권과 국민을 가진 국가",
+            "answer": "전기차",
+            "hint": "배터리 힘으로 조용히 달리는 탈것",
             "isUnlockTarget": false,
-            "example": "여러 ___를 여행하며 문화를 배웠다."
+            "example": "충전소에서 ___ 배터리를 채운 뒤 출발했다."
           },
           {
             "id": "down-2",
             "direction": "down",
             "number": 2,
-            "row": 1,
+            "row": 0,
             "col": 1,
-            "answer": "떼창",
-            "hint": "관객이 한목소리로 함께 부르는 노래",
+            "answer": "수업료",
+            "hint": "배움을 위해 학교나 학원에 내는 비용",
             "isUnlockTarget": false,
-            "example": "콘서트 마지막 곡에서 관객의 ___이 터져 나왔다."
+            "example": "새 학기 등록 기간에 맞춰 ___를 납부했다."
           }
         ]
       },
       "commonChar": {
         "title": "공통 글자 추리",
         "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
-        "unlockWord": "백조",
+        "unlockWord": "심리",
         "rounds": [
           {
             "words": [
-              "여□",
-              "고□",
-              "□성",
-              "□화점"
+              "중□",
+              "□장",
+              "관□",
+              "□부름"
             ],
-            "common": "백",
+            "common": "심",
             "hint": "1번째 글자"
           },
           {
             "words": [
-              "창□",
-              "□합",
-              "□각",
-              "□미료"
+              "유□",
+              "소□",
+              "머□",
+              "□본끈"
             ],
-            "common": "조",
+            "common": "리",
             "hint": "2번째 글자"
           }
         ]
@@ -5137,23 +4961,23 @@ window.PUZZLE_ARCHIVE = [
         "title": "단어 찾기",
         "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
         "gridSize": 5,
-        "unlockWord": "기업",
-        "hint": "재화나 서비스를 만들어 파는 경제 조직"
+        "unlockWord": "고사리",
+        "hint": "나물이나 국에 자주 넣는 산나물"
       }
     },
     "finalBoard": {
       "maxMistakes": 3,
       "groups": [
         {
-          "groupId": "amber_10",
+          "groupId": "amber_11",
           "difficulty": 1,
-          "theme": "카페 메뉴판에서 자주 보는 음료 키워드",
+          "theme": "비빔밥에 들어가는 대표 나물·재료",
           "color": "yellow",
           "words": [
-            "라떼",
-            "말차",
-            "레몬",
-            "유자"
+            "고사리",
+            "호박",
+            "버섯",
+            "시금치"
           ]
         },
         {
@@ -5164,20 +4988,184 @@ window.PUZZLE_ARCHIVE = [
           "words": [
             "국민",
             "기업",
-            "부산",
+            "광주",
             "대구"
           ]
         },
         {
-          "groupId": "surf_06",
+          "groupId": "surf_02",
           "difficulty": 3,
-          "theme": "첫 글자가 색깔을 뜻하는 한자어",
+          "theme": "뒤에 '사'를 붙이면 직업이 되는 말",
           "color": "blue",
           "words": [
-            "백조",
-            "황금",
-            "녹차",
-            "홍차"
+            "상담",
+            "통역",
+            "회계",
+            "요리"
+          ]
+        },
+        {
+          "groupId": "void_13",
+          "difficulty": 4,
+          "theme": "뒤에 '학'을 붙이면 학문이 되는 말",
+          "color": "purple",
+          "words": [
+            "심리",
+            "사회",
+            "언어",
+            "경제"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gen_025",
+    "revision": "rev_a194dbaf",
+    "date": "2027-01-28",
+    "score": 14,
+    "sharedTags": [
+      "다의어",
+      "말장난"
+    ],
+    "minigames": {
+      "jamoMix": {
+        "title": "자모 섞기",
+        "subtitle": "흩어진 자모를 조합해 숨겨진 단어를 완성하세요. (ㅗ+ㅏ=ㅘ, ㄱ+ㄱ=ㄲ, ㄱ+ㅅ=ㄳ 자동 결합)",
+        "unlockWord": "솜씨",
+        "hint": "손이나 몸을 써서 무언가를 잘 해내는 재주",
+        "rounds": [
+          {
+            "answer": "솜씨"
+          }
+        ]
+      },
+      "chosung": {
+        "title": "초성 퀴즈",
+        "subtitle": "초성과 한 줄 힌트를 보고 숨겨진 단어를 맞히세요.",
+        "unlockWord": "조선",
+        "rounds": [
+          {
+            "answer": "조선",
+            "chosung": "ㅈㅅ",
+            "hint": "한성(서울)을 도읍으로 삼았던 옛 왕조"
+          }
+        ]
+      },
+      "crossword": {
+        "title": "미니 가로세로",
+        "subtitle": "세로 단어 2개를 모두 맞혀 가로(해금 단어)를 자동으로 완성하세요.",
+        "rows": 3,
+        "cols": 2,
+        "unlockAcrossHintAfterVerticals": true,
+        "unlockWord": "중앙",
+        "clues": [
+          {
+            "id": "across-target",
+            "direction": "across",
+            "number": 1,
+            "row": 1,
+            "col": 0,
+            "answer": "중앙",
+            "hint": "사방의 한가운데 자리한 곳",
+            "isUnlockTarget": true
+          },
+          {
+            "id": "down-1",
+            "direction": "down",
+            "number": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "집중",
+            "hint": "마음과 힘을 한곳으로 모음",
+            "isUnlockTarget": false,
+            "example": "시험 시간에 문제 풀이에만 ___했다."
+          },
+          {
+            "id": "down-2",
+            "direction": "down",
+            "number": 2,
+            "row": 1,
+            "col": 1,
+            "answer": "앙금",
+            "hint": "액체 바닥에 가라앉은 찌꺼기나 팥소",
+            "isUnlockTarget": false,
+            "example": "찐빵 속에 달콤한 팥 ___이 가득 들었다."
+          }
+        ]
+      },
+      "commonChar": {
+        "title": "공통 글자 추리",
+        "subtitle": "제시어 4개에 공통으로 들어갈 글자를 모아 핵심 단어를 완성하세요.",
+        "unlockWord": "버스",
+        "rounds": [
+          {
+            "words": [
+              "□터",
+              "□릇",
+              "□섯",
+              "어□이"
+            ],
+            "common": "버",
+            "hint": "1번째 글자"
+          },
+          {
+            "words": [
+              "□키",
+              "□프",
+              "가□",
+              "□피커"
+            ],
+            "common": "스",
+            "hint": "2번째 글자"
+          }
+        ]
+      },
+      "wordSearch": {
+        "title": "단어 찾기",
+        "subtitle": "의미 힌트를 보고 가로·세로·대각선 한 줄로 이어진 단어를 찾으세요.",
+        "gridSize": 5,
+        "unlockWord": "동아",
+        "hint": "백화점·출판·제약 등 여러 분야 이름에 쓰이는 말"
+      }
+    },
+    "finalBoard": {
+      "maxMistakes": 3,
+      "groups": [
+        {
+          "groupId": "amber_05",
+          "difficulty": 1,
+          "theme": "12지신(띠)에 나오는 동물",
+          "color": "yellow",
+          "words": [
+            "개",
+            "닭",
+            "말",
+            "양"
+          ]
+        },
+        {
+          "groupId": "moss_10",
+          "difficulty": 2,
+          "theme": "유명 국내 신문사 이름의 키워드",
+          "color": "green",
+          "words": [
+            "조선",
+            "중앙",
+            "동아",
+            "한겨레"
+          ]
+        },
+        {
+          "groupId": "surf_13",
+          "difficulty": 3,
+          "theme": "'타다'와 함께 자주 쓰는 말 (다의 동사)",
+          "color": "blue",
+          "words": [
+            "버스",
+            "자전거",
+            "비행기",
+            "커피"
           ]
         },
         {
@@ -5186,8 +5174,8 @@ window.PUZZLE_ARCHIVE = [
           "theme": "앞에 '말'을 붙일 수 있는 말 (언어·동물 혼합)",
           "color": "purple",
           "words": [
+            "대꾸",
             "버릇",
-            "씨름",
             "실수",
             "솜씨"
           ]
