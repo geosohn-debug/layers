@@ -1054,7 +1054,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_007",
-    "revision": "rev_21ae649a",
+    "revision": "rev_e3da32b2",
     "date": "2027-01-05",
     "score": 34,
     "sharedTags": [
@@ -1146,7 +1146,7 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "한□",
               "외□",
-              "□가",
+              "□수",
               "□어책"
             ],
             "common": "국",
@@ -2104,7 +2104,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_013",
-    "revision": "rev_f5815fa7",
+    "revision": "rev_065bb797",
     "date": "2027-01-11",
     "score": 26,
     "sharedTags": [
@@ -2207,7 +2207,7 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "□인",
               "□발",
-              "□구",
+              "□최",
               "□나리"
             ],
             "common": "개",
@@ -2630,7 +2630,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_016",
-    "revision": "rev_06c3a7e8",
+    "revision": "rev_cead8681",
     "date": "2027-01-14",
     "score": 26,
     "sharedTags": [
@@ -2721,10 +2721,10 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "공□",
-              "□장",
               "□구",
-              "□스터"
+              "□기",
+              "대□",
+              "□장지"
             ],
             "common": "포",
             "hint": "1번째 글자"
@@ -3156,7 +3156,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_020",
-    "revision": "rev_9fecc57f",
+    "revision": "rev_bbabb53d",
     "date": "2027-01-17",
     "score": 21,
     "sharedTags": [
@@ -3258,9 +3258,9 @@ window.PUZZLE_ARCHIVE = [
           },
           {
             "words": [
-              "□리",
               "□풍",
               "미□",
+              "□금",
               "□화기"
             ],
             "common": "소",
@@ -3332,7 +3332,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_027",
-    "revision": "rev_1b392712",
+    "revision": "rev_27cd8706",
     "date": "2027-01-18",
     "score": 18,
     "sharedTags": [
@@ -3422,9 +3422,9 @@ window.PUZZLE_ARCHIVE = [
         "rounds": [
           {
             "words": [
-              "여□",
               "고□",
-              "□성",
+              "□색",
+              "□지",
               "□화점"
             ],
             "common": "백",
@@ -3506,7 +3506,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_022",
-    "revision": "rev_a52c0f5b",
+    "revision": "rev_75a91edd",
     "date": "2027-01-19",
     "score": 20,
     "sharedTags": [
@@ -3607,9 +3607,9 @@ window.PUZZLE_ARCHIVE = [
           },
           {
             "words": [
-              "□리",
               "□풍",
               "미□",
+              "□금",
               "□화기"
             ],
             "common": "소",
@@ -3681,7 +3681,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_026",
-    "revision": "rev_b62906f4",
+    "revision": "rev_7b0a4b96",
     "date": "2027-01-20",
     "score": 17,
     "sharedTags": [
@@ -3775,7 +3775,7 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "□전",
               "행□",
-              "□명",
+              "□치",
               "□동장"
             ],
             "common": "운",
@@ -3785,7 +3785,7 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "□물",
               "□작",
-              "이□",
+              "행□",
               "□화책"
             ],
             "common": "동",
@@ -4196,7 +4196,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_030",
-    "revision": "rev_8ff91467",
+    "revision": "rev_af611aa7",
     "date": "2027-01-23",
     "score": 14,
     "sharedTags": [],
@@ -4296,7 +4296,7 @@ window.PUZZLE_ARCHIVE = [
             "words": [
               "호□",
               "대□",
-              "□자",
+              "□쥐",
               "□물관"
             ],
             "common": "박",
