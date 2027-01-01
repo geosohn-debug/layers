@@ -520,6 +520,7 @@
       ],
       "backupGroups": [],
       "trueConflictGroups": [
+        "void_03",
         "void_09"
       ],
       "decoyGroups": [],
@@ -530,7 +531,11 @@
         "성씨",
         "신체",
         "자연",
-        "한글"
+        "한글",
+        "앞에 '눈'"
+      ],
+      "extraTags": [
+        "앞에 '눈'(눈강)"
       ]
     },
     "강남": {
@@ -601,13 +606,18 @@
         "amber_05"
       ],
       "trueConflictGroups": [
-        "amber_05"
+        "amber_05",
+        "void_11"
       ],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "동물",
-        "전통"
+        "전통",
+        "앞에 '말'"
+      ],
+      "extraTags": [
+        "앞에 '말'(말개)"
       ]
     },
     "개막": {
@@ -902,13 +912,22 @@
         "void_13"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02",
+        "surf_04"
+      ],
       "decoyGroups": [],
       "tags": [
         "대학",
         "복합어",
         "빈칸",
-        "학문"
+        "학문",
+        "뒤에 '관'",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '관'(경제관)",
+        "뒤에 '사'(경제사)"
       ]
     },
     "경주": {
@@ -1351,7 +1370,9 @@
         "surf_04"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [
         "surf_03",
         "void_13"
@@ -1360,7 +1381,11 @@
         "문화",
         "복합어",
         "빈칸",
-        "장소"
+        "장소",
+        "뒤에 '원'"
+      ],
+      "extraTags": [
+        "뒤에 '원'(과학원)"
       ]
     },
     "광명": {
@@ -1635,12 +1660,18 @@
         "surf_15"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_01"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "동작",
-        "추상"
+        "추상",
+        "앞에 '불'"
+      ],
+      "extraTags": [
+        "앞에 '불'(불균형)"
       ]
     },
     "그네": {
@@ -1773,12 +1804,18 @@
         "moss_02"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "브랜드",
-        "은행"
+        "은행",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(기업사)"
       ]
     },
     "기준": {
@@ -1866,6 +1903,7 @@
         "void_04"
       ],
       "trueConflictGroups": [
+        "surf_02",
         "surf_05",
         "void_03",
         "void_04"
@@ -1884,7 +1922,11 @@
         "신체",
         "음식",
         "자연",
-        "추상"
+        "추상",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(길사)"
       ]
     },
     "김밥": {
@@ -2398,12 +2440,18 @@
         "amber_06"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_04"
+      ],
       "decoyGroups": [],
       "tags": [
         "간식",
         "음식",
-        "전통"
+        "전통",
+        "앞에 '밤'"
+      ],
+      "extraTags": [
+        "앞에 '밤'(밤다식)"
       ]
     },
     "다툼": {
@@ -2934,13 +2982,18 @@
         "surf_05"
       ],
       "trueConflictGroups": [
-        "surf_05"
+        "surf_05",
+        "void_01"
       ],
       "decoyGroups": [],
       "tags": [
         "복합어",
         "빈칸",
-        "신체"
+        "신체",
+        "앞에 '불'"
+      ],
+      "extraTags": [
+        "앞에 '불'(불등)"
       ]
     },
     "딱지": {
@@ -3516,14 +3569,23 @@
         "surf_05"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_01",
+        "void_10"
+      ],
       "decoyGroups": [
         "void_10"
       ],
       "tags": [
         "복합어",
         "빈칸",
-        "신체"
+        "신체",
+        "뒤에 '감'",
+        "앞에 '불'"
+      ],
+      "extraTags": [
+        "뒤에 '감'(목감)",
+        "앞에 '불'(불목)"
       ]
     },
     "목소리": {
@@ -3724,7 +3786,10 @@
         "surf_04"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05",
+        "void_13"
+      ],
       "decoyGroups": [
         "surf_03",
         "void_13"
@@ -3733,7 +3798,13 @@
         "문화",
         "복합어",
         "빈칸",
-        "장소"
+        "장소",
+        "뒤에 '학'",
+        "뒤에 '원'"
+      ],
+      "extraTags": [
+        "뒤에 '학'(미술학)",
+        "뒤에 '원'(미술원)"
       ]
     },
     "미역": {
@@ -3926,7 +3997,9 @@
         "amber_07"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [
         "surf_14"
       ],
@@ -3934,7 +4007,11 @@
         "다의어",
         "성씨",
         "신체",
-        "자연"
+        "자연",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(박사)"
       ]
     },
     "박수": {
@@ -4134,7 +4211,8 @@
       ],
       "backupGroups": [],
       "trueConflictGroups": [
-        "void_04"
+        "void_04",
+        "void_09"
       ],
       "decoyGroups": [],
       "tags": [
@@ -4146,7 +4224,11 @@
         "신체",
         "음식",
         "자연",
-        "전통"
+        "전통",
+        "앞에 '개'"
+      ],
+      "extraTags": [
+        "앞에 '개'(개배)"
       ]
     },
     "배신": {
@@ -4466,13 +4548,19 @@
         "surf_11"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "기기",
         "복합어",
         "빈칸",
-        "생활"
+        "생활",
+        "뒤에 '원'"
+      ],
+      "extraTags": [
+        "뒤에 '원'(복사원)"
       ]
     },
     "볶음밥": {
@@ -4645,13 +4733,19 @@
         "void_15"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
         "빈칸",
         "산",
-        "자연"
+        "자연",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(불사)"
       ]
     },
     "불닭": {
@@ -4873,7 +4967,9 @@
       "backupGroups": [
         "amber_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_10"
+      ],
       "decoyGroups": [
         "amber_02"
       ],
@@ -4882,7 +4978,11 @@
         "동물",
         "브랜드",
         "음식",
-        "지역"
+        "지역",
+        "뒤에 '감'"
+      ],
+      "extraTags": [
+        "뒤에 '감'(사리감)"
       ]
     },
     "사무": {
@@ -4890,12 +4990,18 @@
       "backupGroups": [
         "void_12"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
         "빈칸",
-        "장소"
+        "장소",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(사무사)"
       ]
     },
     "사우나": {
@@ -4920,6 +5026,7 @@
         "void_06"
       ],
       "trueConflictGroups": [
+        "surf_04",
         "void_06"
       ],
       "decoyGroups": [
@@ -4936,7 +5043,11 @@
         "스포츠",
         "야구",
         "한글",
-        "회문"
+        "회문",
+        "뒤에 '관'"
+      ],
+      "extraTags": [
+        "뒤에 '관'(사자관)"
       ]
     },
     "사진": {
@@ -4957,13 +5068,19 @@
       "backupGroups": [
         "void_13"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "대학",
         "복합어",
         "빈칸",
-        "학문"
+        "학문",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(사회사)"
       ]
     },
     "산": {
@@ -5020,7 +5137,9 @@
         "void_12"
       ],
       "trueConflictGroups": [
-        "void_05"
+        "surf_03",
+        "void_05",
+        "void_13"
       ],
       "decoyGroups": [
         "void_12"
@@ -5029,7 +5148,13 @@
         "복합어",
         "빈칸",
         "장소",
-        "직업"
+        "직업",
+        "뒤에 '장'",
+        "뒤에 '학'"
+      ],
+      "extraTags": [
+        "뒤에 '장'(상담장)",
+        "뒤에 '학'(상담학)"
       ]
     },
     "상추": {
@@ -5497,6 +5622,7 @@
         "amber_14"
       ],
       "trueConflictGroups": [
+        "surf_04",
         "void_02"
       ],
       "decoyGroups": [
@@ -5511,7 +5637,11 @@
         "생활",
         "신체",
         "음식",
-        "자연"
+        "자연",
+        "뒤에 '관'"
+      ],
+      "extraTags": [
+        "뒤에 '관'(수건관)"
       ]
     },
     "수고": {
@@ -5562,12 +5692,18 @@
         "void_12"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
         "빈칸",
-        "장소"
+        "장소",
+        "뒤에 '장'"
+      ],
+      "extraTags": [
+        "뒤에 '장'(수술장)"
       ]
     },
     "수영": {
@@ -6079,13 +6215,19 @@
         "void_13"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "대학",
         "복합어",
         "빈칸",
-        "학문"
+        "학문",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(심리사)"
       ]
     },
     "싸움": {
@@ -6206,13 +6348,19 @@
       "backupGroups": [
         "amber_07"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "성씨",
         "신체",
-        "자연"
+        "자연",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(안사)"
       ]
     },
     "안개": {
@@ -6362,14 +6510,20 @@
         "amber_05"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [
         "moss_05"
       ],
       "tags": [
         "다의어",
         "동물",
-        "전통"
+        "전통",
+        "뒤에 '원'"
+      ],
+      "extraTags": [
+        "뒤에 '원'(양원)"
       ]
     },
     "양갱": {
@@ -6483,13 +6637,19 @@
       "backupGroups": [
         "void_13"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "대학",
         "복합어",
         "빈칸",
-        "학문"
+        "학문",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(언어사)"
       ]
     },
     "여수": {
@@ -6588,7 +6748,9 @@
         "void_12"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_04"
+      ],
       "decoyGroups": [
         "surf_02",
         "surf_04",
@@ -6599,7 +6761,11 @@
         "복합어",
         "빈칸",
         "장소",
-        "직업"
+        "직업",
+        "뒤에 '관'"
+      ],
+      "extraTags": [
+        "뒤에 '관'(연구관)"
       ]
     },
     "연남": {
@@ -6715,12 +6881,18 @@
         "amber_06"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_04"
+      ],
       "decoyGroups": [],
       "tags": [
         "간식",
         "음식",
-        "전통"
+        "전통",
+        "앞에 '밤'"
+      ],
+      "extraTags": [
+        "앞에 '밤'(밤엿)"
       ]
     },
     "영동": {
@@ -6744,7 +6916,9 @@
       "backupGroups": [
         "surf_16"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_13"
+      ],
       "decoyGroups": [
         "surf_03",
         "surf_16"
@@ -6756,7 +6930,11 @@
         "복합어",
         "빈칸",
         "장소",
-        "추상"
+        "추상",
+        "뒤에 '학'"
+      ],
+      "extraTags": [
+        "뒤에 '학'(영화학)"
       ]
     },
     "오": {
@@ -6764,13 +6942,19 @@
       "backupGroups": [
         "amber_07"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "성씨",
         "신체",
-        "자연"
+        "자연",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '사'(오사)"
       ]
     },
     "오대": {
@@ -6925,7 +7109,9 @@
         "surf_02"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_13"
+      ],
       "decoyGroups": [
         "surf_11",
         "void_05"
@@ -6933,7 +7119,11 @@
       "tags": [
         "복합어",
         "빈칸",
-        "직업"
+        "직업",
+        "뒤에 '학'"
+      ],
+      "extraTags": [
+        "뒤에 '학'(요리학)"
       ]
     },
     "요일": {
@@ -6958,7 +7148,8 @@
         "moss_05"
       ],
       "trueConflictGroups": [
-        "moss_05"
+        "moss_05",
+        "void_05"
       ],
       "decoyGroups": [
         "moss_05"
@@ -6968,7 +7159,11 @@
         "동물",
         "스포츠",
         "야구",
-        "전통"
+        "전통",
+        "뒤에 '원'"
+      ],
+      "extraTags": [
+        "뒤에 '원'(용원)"
       ]
     },
     "우동": {
@@ -7634,6 +7829,7 @@
       ],
       "backupGroups": [],
       "trueConflictGroups": [
+        "surf_05",
         "void_02",
         "void_06",
         "void_11"
@@ -7654,7 +7850,11 @@
         "음식",
         "자연",
         "한글",
-        "회문"
+        "회문",
+        "앞에 '손'"
+      ],
+      "extraTags": [
+        "앞에 '손'(손장난)"
       ]
     },
     "재미": {
@@ -8128,13 +8328,18 @@
         "surf_05"
       ],
       "trueConflictGroups": [
-        "surf_05"
+        "surf_05",
+        "void_01"
       ],
       "decoyGroups": [],
       "tags": [
         "복합어",
         "빈칸",
-        "신체"
+        "신체",
+        "앞에 '불'"
+      ],
+      "extraTags": [
+        "앞에 '불'(불질)"
       ]
     },
     "짐승": {
@@ -8218,13 +8423,22 @@
         "amber_07"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02",
+        "void_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "다의어",
         "성씨",
         "신체",
-        "자연"
+        "자연",
+        "앞에 '눈'",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "앞에 '눈'(눈차)",
+        "뒤에 '사'(차사)"
       ]
     },
     "차기": {
@@ -8363,13 +8577,19 @@
         "surf_11"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [],
       "tags": [
         "기기",
         "복합어",
         "빈칸",
-        "생활"
+        "생활",
+        "뒤에 '원'"
+      ],
+      "extraTags": [
+        "뒤에 '원'(청소원)"
       ]
     },
     "청주": {
@@ -8835,12 +9055,18 @@
       "backupGroups": [
         "surf_02"
       ],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_13"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
         "빈칸",
-        "직업"
+        "직업",
+        "뒤에 '학'"
+      ],
+      "extraTags": [
+        "뒤에 '학'(통역학)"
       ]
     },
     "통영": {
@@ -9014,13 +9240,19 @@
         "amber_08"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_11"
+      ],
       "decoyGroups": [],
       "tags": [
         "놀이",
         "다의어",
         "명절",
-        "전통"
+        "전통",
+        "앞에 '말'"
+      ],
+      "extraTags": [
+        "앞에 '말'(말팽이)"
       ]
     },
     "폐막": {
@@ -9147,14 +9379,20 @@
         "moss_02"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_05"
+      ],
       "decoyGroups": [
         "moss_01"
       ],
       "tags": [
         "다의어",
         "브랜드",
-        "은행"
+        "은행",
+        "뒤에 '원'"
+      ],
+      "extraTags": [
+        "뒤에 '원'(하나원)"
       ]
     },
     "하늘": {
@@ -9163,7 +9401,9 @@
         "void_04"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_04"
+      ],
       "decoyGroups": [
         "surf_06",
         "void_04"
@@ -9175,7 +9415,11 @@
         "색깔",
         "서울",
         "시간",
-        "음식"
+        "음식",
+        "앞에 '밤'"
+      ],
+      "extraTags": [
+        "앞에 '밤'(밤하늘)"
       ]
     },
     "하마": {
@@ -9498,12 +9742,21 @@
         "void_12"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "surf_02",
+        "surf_03"
+      ],
       "decoyGroups": [],
       "tags": [
         "복합어",
         "빈칸",
-        "장소"
+        "장소",
+        "뒤에 '장'",
+        "뒤에 '사'"
+      ],
+      "extraTags": [
+        "뒤에 '장'(화장장)",
+        "뒤에 '사'(화장사)"
       ]
     },
     "화전": {
@@ -9578,14 +9831,20 @@
         "surf_02"
       ],
       "backupGroups": [],
-      "trueConflictGroups": [],
+      "trueConflictGroups": [
+        "void_13"
+      ],
       "decoyGroups": [
         "void_05"
       ],
       "tags": [
         "복합어",
         "빈칸",
-        "직업"
+        "직업",
+        "뒤에 '학'"
+      ],
+      "extraTags": [
+        "뒤에 '학'(회계학)"
       ]
     },
     "회사": {

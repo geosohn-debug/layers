@@ -3,7 +3,7 @@
 window.PUZZLE_ARCHIVE = [
   {
     "id": "gen_001",
-    "revision": "rev_d83d370a",
+    "revision": "rev_79174c71",
     "date": "2026-12-30",
     "score": 44,
     "sharedTags": [
@@ -61,7 +61,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "새벽",
             "hint": "해가 뜨기 전 이른 아침",
             "isUnlockTarget": false,
-            "example": "___ 공기가 아직 차갑게 느껴졌다."
+            "example": "___을 알리는 닭 울음소리."
           },
           {
             "id": "down-2",
@@ -72,7 +72,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "우산",
             "hint": "비 오는 날 펼쳐 쓰는 물건",
             "isUnlockTarget": false,
-            "example": "갑자기 비가 내려 ___을 펼쳤다."
+            "example": "나는 접어 든 ___에 묻은 물을 홱홱 뿌리면서 집으로 돌아왔다."
           },
           {
             "id": "down-3",
@@ -83,7 +83,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "깡통",
             "hint": "음료나 식품을 담는 금속 통",
             "isUnlockTarget": false,
-            "example": "다 마신 ___은 찌그러뜨려 분리배출했다."
+            "example": "___에 든 맥주를 마시다."
           }
         ]
       },
@@ -178,7 +178,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_002",
-    "revision": "rev_11003945",
+    "revision": "rev_08c5928c",
     "date": "2026-12-31",
     "score": 37,
     "sharedTags": [
@@ -248,7 +248,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "지구본",
             "hint": "지구의 모습을 공 모양으로 줄여 만든 모형",
             "isUnlockTarget": false,
-            "example": "책상 위 ___을 돌리며 세계 여러 나라를 찾아보았다."
+            "example": "책상 위에 놓인 ___을 돌리다가 우리나라를 찾아냈다."
           },
           {
             "id": "down-3",
@@ -259,7 +259,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "요리사",
             "hint": "음식을 전문적으로 만드는 직업",
             "isUnlockTarget": false,
-            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
+            "example": "그들은 군에 입대하기 전에는 대개 중국집이나 요릿집에서 ___로 일한 경력들을 가지고 있었다."
           }
         ]
       },
@@ -354,7 +354,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_003",
-    "revision": "rev_77e841de",
+    "revision": "rev_79117ee8",
     "date": "2027-01-01",
     "score": 43,
     "sharedTags": [
@@ -435,7 +435,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "포크",
             "hint": "음식을 찍어 먹는 식기",
             "isUnlockTarget": false,
-            "example": "케이크를 먹을 때 작은 ___를 사용했다."
+            "example": "동생은 과일 접시에서 배 한 조각을 ___로 찍어 입에 넣었다."
           }
         ]
       },
@@ -530,7 +530,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_004",
-    "revision": "rev_eb1690ea",
+    "revision": "rev_5590b238",
     "date": "2027-01-02",
     "score": 36,
     "sharedTags": [
@@ -587,7 +587,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "배신감",
             "hint": "믿었던 사람에게 속아 상처받는 마음",
             "isUnlockTarget": false,
-            "example": "믿었던 친구가 거짓말을 해 큰 ___을 느꼈다."
+            "example": "나는 친구가 나를 고발하였다는 ___에 사로잡혀 잠을 이루지 못하였다."
           },
           {
             "id": "down-2",
@@ -598,7 +598,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "전세금",
             "hint": "집을 전세로 빌리며 맡기는 보증금",
             "isUnlockTarget": false,
-            "example": "계약이 끝나 집주인에게 ___을 돌려받았다."
+            "example": "이사철을 맞아 신도시 지역의 ___이 오름세를 타고 있다."
           },
           {
             "id": "down-3",
@@ -609,7 +609,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "기계음",
             "hint": "기계가 돌아가며 내는 소리",
             "isUnlockTarget": false,
-            "example": "공장 안에서 규칙적인 ___이 울려 퍼졌다."
+            "example": "발굴 장비가 요란한 ___을 내며 돌아가고 있다."
           }
         ]
       },
@@ -704,7 +704,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_005",
-    "revision": "rev_3d8f8bfe",
+    "revision": "rev_091f2e50",
     "date": "2027-01-03",
     "score": 35,
     "sharedTags": [
@@ -763,7 +763,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "테두리",
             "hint": "물건의 바깥쪽 가장자리 선",
             "isUnlockTarget": false,
-            "example": "사진 둘레에 흰 ___를 둘러 꾸몄다."
+            "example": "그는 책의 중요한 부분에 붉은 연필로 ___를 쳐 두었다."
           },
           {
             "id": "down-2",
@@ -774,7 +774,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "모니터",
             "hint": "컴퓨터 화면을 보여 주는 장치",
             "isUnlockTarget": false,
-            "example": "듀얼 ___를 쓰니 작업이 훨씬 편하다."
+            "example": "___의 의견을 수렴해 프로그램의 방향을 수정하였다."
           },
           {
             "id": "down-3",
@@ -880,7 +880,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_006",
-    "revision": "rev_b3a04d27",
+    "revision": "rev_dba7b980",
     "date": "2027-01-04",
     "score": 33,
     "sharedTags": [
@@ -948,7 +948,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "지구본",
             "hint": "지구의 모습을 공 모양으로 줄여 만든 모형",
             "isUnlockTarget": false,
-            "example": "책상 위 ___을 돌리며 세계 여러 나라를 찾아보았다."
+            "example": "책상 위에 놓인 ___을 돌리다가 우리나라를 찾아냈다."
           },
           {
             "id": "down-3",
@@ -959,7 +959,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "요리사",
             "hint": "음식을 전문적으로 만드는 직업",
             "isUnlockTarget": false,
-            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
+            "example": "그들은 군에 입대하기 전에는 대개 중국집이나 요릿집에서 ___로 일한 경력들을 가지고 있었다."
           }
         ]
       },
@@ -1054,7 +1054,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_007",
-    "revision": "rev_416bd688",
+    "revision": "rev_21ae649a",
     "date": "2027-01-05",
     "score": 34,
     "sharedTags": [
@@ -1111,7 +1111,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "테두리",
             "hint": "물건의 바깥쪽 가장자리 선",
             "isUnlockTarget": false,
-            "example": "사진 둘레에 흰 ___를 둘러 꾸몄다."
+            "example": "그는 책의 중요한 부분에 붉은 연필로 ___를 쳐 두었다."
           },
           {
             "id": "down-2",
@@ -1122,7 +1122,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "모니터",
             "hint": "컴퓨터 화면을 보여 주는 장치",
             "isUnlockTarget": false,
-            "example": "듀얼 ___를 쓰니 작업이 훨씬 편하다."
+            "example": "___의 의견을 수렴해 프로그램의 방향을 수정하였다."
           },
           {
             "id": "down-3",
@@ -1228,7 +1228,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_008",
-    "revision": "rev_afc531a3",
+    "revision": "rev_0ffa1ef1",
     "date": "2027-01-06",
     "score": 31,
     "sharedTags": [
@@ -1286,7 +1286,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "배신감",
             "hint": "믿었던 사람에게 속아 상처받는 마음",
             "isUnlockTarget": false,
-            "example": "믿었던 친구가 거짓말을 해 큰 ___을 느꼈다."
+            "example": "나는 친구가 나를 고발하였다는 ___에 사로잡혀 잠을 이루지 못하였다."
           },
           {
             "id": "down-2",
@@ -1297,7 +1297,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "전세금",
             "hint": "집을 전세로 빌리며 맡기는 보증금",
             "isUnlockTarget": false,
-            "example": "계약이 끝나 집주인에게 ___을 돌려받았다."
+            "example": "이사철을 맞아 신도시 지역의 ___이 오름세를 타고 있다."
           },
           {
             "id": "down-3",
@@ -1308,7 +1308,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "기계음",
             "hint": "기계가 돌아가며 내는 소리",
             "isUnlockTarget": false,
-            "example": "공장 안에서 규칙적인 ___이 울려 퍼졌다."
+            "example": "발굴 장비가 요란한 ___을 내며 돌아가고 있다."
           }
         ]
       },
@@ -1403,7 +1403,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_009",
-    "revision": "rev_56ef3b51",
+    "revision": "rev_848a105b",
     "date": "2027-01-07",
     "score": 30,
     "sharedTags": [
@@ -1485,7 +1485,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "포크",
             "hint": "음식을 찍어 먹는 식기",
             "isUnlockTarget": false,
-            "example": "케이크를 먹을 때 작은 ___를 사용했다."
+            "example": "동생은 과일 접시에서 배 한 조각을 ___로 찍어 입에 넣었다."
           }
         ]
       },
@@ -1580,7 +1580,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_010",
-    "revision": "rev_ff80720e",
+    "revision": "rev_858a38a0",
     "date": "2027-01-08",
     "score": 28,
     "sharedTags": [
@@ -1637,7 +1637,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "테두리",
             "hint": "물건의 바깥쪽 가장자리 선",
             "isUnlockTarget": false,
-            "example": "사진 둘레에 흰 ___를 둘러 꾸몄다."
+            "example": "그는 책의 중요한 부분에 붉은 연필로 ___를 쳐 두었다."
           },
           {
             "id": "down-2",
@@ -1648,7 +1648,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "모니터",
             "hint": "컴퓨터 화면을 보여 주는 장치",
             "isUnlockTarget": false,
-            "example": "듀얼 ___를 쓰니 작업이 훨씬 편하다."
+            "example": "___의 의견을 수렴해 프로그램의 방향을 수정하였다."
           },
           {
             "id": "down-3",
@@ -1754,7 +1754,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_011",
-    "revision": "rev_b5d9f0f0",
+    "revision": "rev_aa15bb1f",
     "date": "2027-01-09",
     "score": 30,
     "sharedTags": [
@@ -1811,7 +1811,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "마카롱",
             "hint": "동그란 머랭 사이에 크림을 넣은 디저트",
             "isUnlockTarget": false,
-            "example": "선물 상자 안에 알록달록한 ___이 들어 있었다."
+            "example": "진열장에 다양한 맛의 ___이 가지런히 진열되어 있었다."
           },
           {
             "id": "down-2",
@@ -1822,7 +1822,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "모니터",
             "hint": "컴퓨터 화면을 보여 주는 장치",
             "isUnlockTarget": false,
-            "example": "듀얼 ___를 쓰니 작업이 훨씬 편하다."
+            "example": "___의 의견을 수렴해 프로그램의 방향을 수정하였다."
           },
           {
             "id": "down-3",
@@ -1928,7 +1928,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_012",
-    "revision": "rev_58b285c3",
+    "revision": "rev_f88084ca",
     "date": "2027-01-10",
     "score": 30,
     "sharedTags": [
@@ -1987,7 +1987,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "새벽",
             "hint": "해가 뜨기 전 이른 아침",
             "isUnlockTarget": false,
-            "example": "___ 공기가 아직 차갑게 느껴졌다."
+            "example": "___을 알리는 닭 울음소리."
           },
           {
             "id": "down-2",
@@ -1998,7 +1998,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "우산",
             "hint": "비 오는 날 펼쳐 쓰는 물건",
             "isUnlockTarget": false,
-            "example": "갑자기 비가 내려 ___을 펼쳤다."
+            "example": "나는 접어 든 ___에 묻은 물을 홱홱 뿌리면서 집으로 돌아왔다."
           },
           {
             "id": "down-3",
@@ -2009,7 +2009,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "깡통",
             "hint": "음료나 식품을 담는 금속 통",
             "isUnlockTarget": false,
-            "example": "다 마신 ___은 찌그러뜨려 분리배출했다."
+            "example": "___에 든 맥주를 마시다."
           }
         ]
       },
@@ -2104,7 +2104,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_013",
-    "revision": "rev_adbdf257",
+    "revision": "rev_f5815fa7",
     "date": "2027-01-11",
     "score": 26,
     "sharedTags": [
@@ -2184,7 +2184,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "널판",
             "hint": "납작하고 넓게 켜낸 나무 판자",
             "isUnlockTarget": false,
-            "example": "목수가 두꺼운 ___을 톱으로 잘랐다."
+            "example": "크고 작은 ___ 조각이며, 오리목 토막이며, 낡은 밀짚 벙거지며, 그러한 것들이 떠내려오기 시작했다."
           }
         ]
       },
@@ -2279,7 +2279,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_014",
-    "revision": "rev_18c930af",
+    "revision": "rev_f9317a0d",
     "date": "2027-01-12",
     "score": 25,
     "sharedTags": [
@@ -2349,7 +2349,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "어머니",
             "hint": "나를 낳고 길러 주신 분",
             "isUnlockTarget": false,
-            "example": "명절에 ___께 감사의 마음을 전했다."
+            "example": "우리 ___께서 주무신다."
           },
           {
             "id": "down-3",
@@ -2360,7 +2360,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "오리",
             "hint": "물 위를 헤엄치는 부리 납작한 새",
             "isUnlockTarget": false,
-            "example": "호수 위에 하얀 ___ 한 마리가 떠 있었다."
+            "example": "그 밑 참나무에 매달린 갖가지 빛깔의 헝겊 ___들이 발아래에서 일제히 흔들렸다."
           }
         ]
       },
@@ -2455,7 +2455,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_015",
-    "revision": "rev_51bbe133",
+    "revision": "rev_0de8d3a5",
     "date": "2027-01-13",
     "score": 26,
     "sharedTags": [
@@ -2513,7 +2513,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "배신감",
             "hint": "믿었던 사람에게 속아 상처받는 마음",
             "isUnlockTarget": false,
-            "example": "믿었던 친구가 거짓말을 해 큰 ___을 느꼈다."
+            "example": "나는 친구가 나를 고발하였다는 ___에 사로잡혀 잠을 이루지 못하였다."
           },
           {
             "id": "down-2",
@@ -2524,7 +2524,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "전세금",
             "hint": "집을 전세로 빌리며 맡기는 보증금",
             "isUnlockTarget": false,
-            "example": "계약이 끝나 집주인에게 ___을 돌려받았다."
+            "example": "이사철을 맞아 신도시 지역의 ___이 오름세를 타고 있다."
           },
           {
             "id": "down-3",
@@ -2535,7 +2535,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "기계음",
             "hint": "기계가 돌아가며 내는 소리",
             "isUnlockTarget": false,
-            "example": "공장 안에서 규칙적인 ___이 울려 퍼졌다."
+            "example": "발굴 장비가 요란한 ___을 내며 돌아가고 있다."
           }
         ]
       },
@@ -2630,7 +2630,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_016",
-    "revision": "rev_7e9b9139",
+    "revision": "rev_06c3a7e8",
     "date": "2027-01-14",
     "score": 26,
     "sharedTags": [
@@ -2688,7 +2688,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "입맛",
             "hint": "음식을 먹고 싶어지는 느낌",
             "isUnlockTarget": false,
-            "example": "감기에 걸렸더니 ___이 뚝 떨어졌다."
+            "example": "___이 떨어지다."
           },
           {
             "id": "down-2",
@@ -2699,7 +2699,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "자동",
             "hint": "스스로 움직이는 방식",
             "isUnlockTarget": false,
-            "example": "문이 ___으로 스르르 열렸다."
+            "example": "이 보일러는 일정한 온도가 되면 ___으로 꺼진다."
           },
           {
             "id": "down-3",
@@ -2710,7 +2710,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "등산",
             "hint": "산 정상까지 걸어 오르는 활동",
             "isUnlockTarget": false,
-            "example": "주말마다 친구와 함께 ___을 다닌다."
+            "example": "나는 주말에 가족들과 ___이나 낚시를 즐긴다."
           }
         ]
       },
@@ -2805,7 +2805,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_018",
-    "revision": "rev_bdeca9ec",
+    "revision": "rev_85e614c3",
     "date": "2027-01-15",
     "score": 22,
     "sharedTags": [
@@ -2864,7 +2864,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "고독감",
             "hint": "홀로 남겨진 듯 쓸쓸하고 외로운 마음",
             "isUnlockTarget": false,
-            "example": "타지에서 혼자 살며 문득 깊은 ___을 느꼈다."
+            "example": "___에 젖어 들다."
           },
           {
             "id": "down-2",
@@ -2875,7 +2875,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "정수기",
             "hint": "물을 깨끗이 걸러 바로 마시게 하는 기기",
             "isUnlockTarget": false,
-            "example": "부엌 ___에서 시원한 물 한 잔을 따랐다."
+            "example": "___에서 물을 거른 후 마시다."
           },
           {
             "id": "down-3",
@@ -2886,7 +2886,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "요리사",
             "hint": "재료를 다듬어 음식을 만드는 직업",
             "isUnlockTarget": false,
-            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
+            "example": "그들은 군에 입대하기 전에는 대개 중국집이나 요릿집에서 ___로 일한 경력들을 가지고 있었다."
           }
         ]
       },
@@ -2981,7 +2981,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_019",
-    "revision": "rev_f2a51d6b",
+    "revision": "rev_fb7a8c1d",
     "date": "2027-01-16",
     "score": 21,
     "sharedTags": [
@@ -3039,7 +3039,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "동해안",
             "hint": "동해와 맞닿아 있는 해안 지역",
             "isUnlockTarget": false,
-            "example": "새해 일출을 보러 ___으로 여행을 떠났다."
+            "example": "미국의 ___에는 여러 도시가 있다."
           },
           {
             "id": "down-2",
@@ -3050,7 +3050,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "행운아",
             "hint": "좋은 일이 자꾸 생기는 복 많은 사람",
             "isUnlockTarget": false,
-            "example": "경품에 세 번이나 당첨되다니 정말 ___구나."
+            "example": "이번 회차 복권 당첨금을 거머쥘 ___가 누구일지 귀추가 주목된다."
           },
           {
             "id": "down-3",
@@ -3061,7 +3061,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "기대감",
             "hint": "좋은 일이 있을 것 같아 부푸는 마음",
             "isUnlockTarget": false,
-            "example": "새 학기를 앞두고 설레는 ___이 커졌다."
+            "example": "승리에 대한 ___을 표시하다."
           }
         ]
       },
@@ -3156,7 +3156,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_020",
-    "revision": "rev_65c9ad1d",
+    "revision": "rev_9fecc57f",
     "date": "2027-01-17",
     "score": 21,
     "sharedTags": [
@@ -3226,7 +3226,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "어머니",
             "hint": "나를 낳고 길러 주신 분",
             "isUnlockTarget": false,
-            "example": "명절에 ___께 감사의 마음을 전했다."
+            "example": "우리 ___께서 주무신다."
           },
           {
             "id": "down-3",
@@ -3237,7 +3237,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "오리",
             "hint": "물 위를 헤엄치는 부리 납작한 새",
             "isUnlockTarget": false,
-            "example": "호수 위에 하얀 ___ 한 마리가 떠 있었다."
+            "example": "그 밑 참나무에 매달린 갖가지 빛깔의 헝겊 ___들이 발아래에서 일제히 흔들렸다."
           }
         ]
       },
@@ -3332,7 +3332,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_027",
-    "revision": "rev_1871f4e7",
+    "revision": "rev_1b392712",
     "date": "2027-01-18",
     "score": 18,
     "sharedTags": [
@@ -3411,7 +3411,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "요리",
             "hint": "재료를 다듬어 음식을 만드는 일",
             "isUnlockTarget": false,
-            "example": "주말 저녁에는 직접 파스타를 ___해 먹었다."
+            "example": "___ 붙을까 조리 붙을까 망설였다."
           }
         ]
       },
@@ -3506,7 +3506,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_022",
-    "revision": "rev_af4d5c4e",
+    "revision": "rev_a52c0f5b",
     "date": "2027-01-19",
     "score": 20,
     "sharedTags": [
@@ -3564,7 +3564,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "고독감",
             "hint": "홀로 남겨진 듯 쓸쓸하고 외로운 마음",
             "isUnlockTarget": false,
-            "example": "타지에서 혼자 살며 문득 깊은 ___을 느꼈다."
+            "example": "___에 젖어 들다."
           },
           {
             "id": "down-2",
@@ -3575,7 +3575,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "정수기",
             "hint": "물을 깨끗이 걸러 바로 마시게 하는 기기",
             "isUnlockTarget": false,
-            "example": "부엌 ___에서 시원한 물 한 잔을 따랐다."
+            "example": "___에서 물을 거른 후 마시다."
           },
           {
             "id": "down-3",
@@ -3586,7 +3586,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "요리사",
             "hint": "재료를 다듬어 음식을 만드는 직업",
             "isUnlockTarget": false,
-            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
+            "example": "그들은 군에 입대하기 전에는 대개 중국집이나 요릿집에서 ___로 일한 경력들을 가지고 있었다."
           }
         ]
       },
@@ -3681,7 +3681,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_026",
-    "revision": "rev_791b4029",
+    "revision": "rev_b62906f4",
     "date": "2027-01-20",
     "score": 17,
     "sharedTags": [
@@ -3762,7 +3762,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "오리",
             "hint": "물 위를 헤엄치는 부리 납작한 새",
             "isUnlockTarget": false,
-            "example": "호수 위에 하얀 ___ 한 마리가 떠 있었다."
+            "example": "그 밑 참나무에 매달린 갖가지 빛깔의 헝겊 ___들이 발아래에서 일제히 흔들렸다."
           }
         ]
       },
@@ -3857,7 +3857,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_017",
-    "revision": "rev_78df5b18",
+    "revision": "rev_fcb055e0",
     "date": "2027-01-21",
     "score": 22,
     "sharedTags": [
@@ -3926,7 +3926,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "요리사",
             "hint": "음식을 전문적으로 만드는 직업",
             "isUnlockTarget": false,
-            "example": "식당 주방에서 ___가 불을 다루며 음식을 볶고 있다."
+            "example": "그들은 군에 입대하기 전에는 대개 중국집이나 요릿집에서 ___로 일한 경력들을 가지고 있었다."
           }
         ]
       },
@@ -4021,7 +4021,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_024",
-    "revision": "rev_e2e81c6a",
+    "revision": "rev_cdb46387",
     "date": "2027-01-22",
     "score": 20,
     "sharedTags": [
@@ -4101,7 +4101,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "요리",
             "hint": "재료를 다듬어 음식을 만드는 일",
             "isUnlockTarget": false,
-            "example": "주말 저녁에는 직접 파스타를 ___해 먹었다."
+            "example": "___ 붙을까 조리 붙을까 망설였다."
           }
         ]
       },
@@ -4196,7 +4196,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_030",
-    "revision": "rev_2f7cd2dc",
+    "revision": "rev_8ff91467",
     "date": "2027-01-23",
     "score": 14,
     "sharedTags": [],
@@ -4273,7 +4273,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "오리",
             "hint": "물 위를 헤엄치는 부리 납작한 새",
             "isUnlockTarget": false,
-            "example": "호수 위에 하얀 ___ 한 마리가 떠 있었다."
+            "example": "그 밑 참나무에 매달린 갖가지 빛깔의 헝겊 ___들이 발아래에서 일제히 흔들렸다."
           }
         ]
       },
@@ -4368,7 +4368,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_021",
-    "revision": "rev_f74913a9",
+    "revision": "rev_2cd104c4",
     "date": "2027-01-24",
     "score": 20,
     "sharedTags": [
@@ -4425,7 +4425,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "전기차",
             "hint": "배터리 힘으로 조용히 달리는 탈것",
             "isUnlockTarget": false,
-            "example": "충전소에서 ___ 배터리를 채운 뒤 출발했다."
+            "example": "우리 동네는 ___를 충전하는 시설이 부족하다."
           },
           {
             "id": "down-2",
@@ -4436,7 +4436,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "수업료",
             "hint": "배움을 위해 학교나 학원에 내는 비용",
             "isUnlockTarget": false,
-            "example": "새 학기 등록 기간에 맞춰 ___를 납부했다."
+            "example": "학교에 ___를 내다."
           }
         ]
       },
@@ -4531,7 +4531,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_023",
-    "revision": "rev_a0bfa847",
+    "revision": "rev_cecf0e02",
     "date": "2027-01-25",
     "score": 19,
     "sharedTags": [
@@ -4588,7 +4588,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "두부",
             "hint": "콩물을 굳혀 만든 하얀 식재료",
             "isUnlockTarget": false,
-            "example": "된장찌개에 부드러운 ___를 깍둑썰기해 넣었다."
+            "example": "___를 넣고 된장국을 끓였다."
           },
           {
             "id": "down-2",
@@ -4599,7 +4599,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "등산",
             "hint": "산 정상까지 걸어 오르는 활동",
             "isUnlockTarget": false,
-            "example": "주말마다 친구와 함께 ___을 다닌다."
+            "example": "나는 주말에 가족들과 ___이나 낚시를 즐긴다."
           }
         ]
       },
@@ -4694,7 +4694,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_028",
-    "revision": "rev_9ca47862",
+    "revision": "rev_65cbc8f0",
     "date": "2027-01-26",
     "score": 16,
     "sharedTags": [
@@ -4762,7 +4762,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "앙금",
             "hint": "액체 바닥에 가라앉은 찌꺼기나 팥소",
             "isUnlockTarget": false,
-            "example": "찐빵 속에 달콤한 팥 ___이 가득 들었다."
+            "example": "클럽의 벽에 남아 있는 그 진흙 ___으로 보아 물은 키를 넘는 높이에까지 들어찼었던 게 분명했다."
           }
         ]
       },
@@ -4857,7 +4857,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_029",
-    "revision": "rev_45a41efb",
+    "revision": "rev_ce7fb200",
     "date": "2027-01-27",
     "score": 16,
     "sharedTags": [
@@ -4915,7 +4915,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "전기차",
             "hint": "배터리 힘으로 조용히 달리는 탈것",
             "isUnlockTarget": false,
-            "example": "충전소에서 ___ 배터리를 채운 뒤 출발했다."
+            "example": "우리 동네는 ___를 충전하는 시설이 부족하다."
           },
           {
             "id": "down-2",
@@ -4926,7 +4926,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "수업료",
             "hint": "배움을 위해 학교나 학원에 내는 비용",
             "isUnlockTarget": false,
-            "example": "새 학기 등록 기간에 맞춰 ___를 납부했다."
+            "example": "학교에 ___를 내다."
           }
         ]
       },
@@ -5021,7 +5021,7 @@ window.PUZZLE_ARCHIVE = [
   },
   {
     "id": "gen_025",
-    "revision": "rev_a194dbaf",
+    "revision": "rev_6554d8fb",
     "date": "2027-01-28",
     "score": 14,
     "sharedTags": [
@@ -5090,7 +5090,7 @@ window.PUZZLE_ARCHIVE = [
             "answer": "앙금",
             "hint": "액체 바닥에 가라앉은 찌꺼기나 팥소",
             "isUnlockTarget": false,
-            "example": "찐빵 속에 달콤한 팥 ___이 가득 들었다."
+            "example": "클럽의 벽에 남아 있는 그 진흙 ___으로 보아 물은 키를 넘는 높이에까지 들어찼었던 게 분명했다."
           }
         ]
       },
