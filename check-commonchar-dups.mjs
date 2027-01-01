@@ -1,25 +1,66 @@
 #!/usr/bin/env node
-// 우리말샘 OpenDict API로 공통 글자 추리(commonChar) 제시어 4개에 복수 정답(다른 1글자)이 있는지 자동 탐지합니다.
+// 우리말샘 OpenDict API 고속 복수 정답 탐지기 (앵커 단어 부분 검색 방식)
+// 120음절 무작위 대입 대신, 3글자 앵커 단어(예: □관문, 음□회) 1건만 부분 검색해 후보 1~10글자만 대조합니다.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { createOpenDictClient } from "./opendict-client.mjs";
+import { createOpenDictClient, loadLocalEnv } from "./opendict-client.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ARCHIVE_PATH = path.join(__dirname, "puzzle-archive.js");
 
-// 공통 글자 추리에서 자주 복수 정답이 되는 고빈도 한자어/고유어 음절 후보
-const TEST_SYLLABLES = Array.from(
-  "가각간감강개거건경고공과관광교구국군귀기김나남내너다단대덕도동두라랑력로리마만말명모무문미민바박반발방배백버변보복부북분비사산상서석선설성세소속손송수숙순술시식신실심아악안암양어업여역연열영오옥온완용우운울원위유육은음의이인일임입자작장재전절정제조종주죽중지진직참창천철청체초총추축춘출치친카타태통파판편평포표풍피하학한합항해행허현형호화환활회효후훈휴"
-);
+loadLocalEnv();
+const API_KEY = process.env.OPENDICT_API_KEY || "";
 
 function loadArchive() {
   const ctx = { window: {} };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(ARCHIVE_PATH, "utf-8"), ctx);
   return ctx.window.PUZZLE_ARCHIVE || [];
+}
+
+async function fetchAnchorCandidates(pattern) {
+  const blankIdx = pattern.indexOf("□");
+  const targetLen = pattern.length;
+  const before = pattern.slice(0, blankIdx);
+  const after = pattern.slice(blankIdx + 1);
+
+  let method = "include";
+  let q = "";
+  if (before && !after) {
+    method = "start";
+    q = before;
+  } else if (!before && after) {
+    method = "end";
+    q = after;
+  } else {
+    q = before.length >= after.length ? before : after;
+  }
+
+  const url =
+    `https://opendict.korean.go.kr/api/search?key=${encodeURIComponent(API_KEY)}` +
+    `&q=${encodeURIComponent(q)}&req_type=json&advanced=y&method=${method}&type1=word&num=100`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+  const items = Array.isArray(data?.channel?.item)
+    ? data.channel.item
+    : data?.channel?.item
+    ? [data.channel.item]
+    : [];
+
+  const chars = new Set();
+  for (const it of items) {
+    const clean = String(it.word || "").replace(/[-^ ]/g, "").normalize("NFC");
+    if (clean.length !== targetLen) continue;
+    if (before && !clean.startsWith(before)) continue;
+    if (after && !clean.endsWith(after)) continue;
+    const cand = clean[blankIdx];
+    if (cand && /^[가-힣]$/.test(cand)) chars.add(cand);
+  }
+  return [...chars];
 }
 
 async function main() {
@@ -30,7 +71,6 @@ async function main() {
   }
 
   const archive = loadArchive();
-  // 고유한 (정답 글자, 제시어 4개) 라운드만 중복 제거해 검사 속도 최적화
   const uniqueRounds = new Map();
   for (const p of archive) {
     for (const r of p.minigames.commonChar.rounds) {
@@ -41,12 +81,21 @@ async function main() {
   }
 
   const ambiguous = [];
+  let anchorCalls = 0;
+
   for (const round of uniqueRounds.values()) {
+    // 가장 긴 단어(3글자 앵커) 우선 선택
+    const anchor = round.words.slice().sort((a, b) => b.length - a.length)[0];
+    const others = round.words.filter((w) => w !== anchor);
+
+    anchorCalls++;
+    const candidates = await fetchAnchorCandidates(anchor);
     const alts = [];
-    for (const ch of TEST_SYLLABLES) {
+
+    for (const ch of candidates) {
       if (ch === round.common) continue;
       let allExist = true;
-      for (const pat of round.words) {
+      for (const pat of others) {
         const w = pat.replaceAll("□", ch);
         const s = await client.searchExact(w);
         if (!s || s.total === 0) {
@@ -58,13 +107,17 @@ async function main() {
         alts.push({ ch, filled: round.words.map((p) => p.replaceAll("□", ch)) });
       }
     }
+
     if (alts.length > 0) {
-      ambiguous.push({ ...round, alts });
+      ambiguous.push({ ...round, anchor, candCount: candidates.length, alts });
     }
   }
 
   client.saveCache();
-  console.log(`[완료] 공통 글자 고유 라운드 ${uniqueRounds.size}개 복수 정답 검사 (API 호출 ${client.getApiCalls()}회)`);
+  console.log(
+    `[완료] 공통 글자 고유 라운드 ${uniqueRounds.size}개 고속 검사 완료 ` +
+      `(앵커 검색 ${anchorCalls}회 + 정밀 확인 ${client.getApiCalls()}회)`
+  );
   if (ambiguous.length === 0) {
     console.log("  ✅ 복수 정답 없음!");
   } else {
